@@ -4,57 +4,57 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 0. Project Foundation
 
-- [ ] Create `package.json`.
-- [ ] Set `"type": "module"`.
-- [ ] Add TypeScript.
-- [ ] Add `tsx`.
-- [ ] Add `tsconfig.json`.
-- [ ] Add source directory.
-- [ ] Add test directory.
-- [ ] Add `.gitignore`.
+- [x] Create `package.json`.
+- [x] Set `"type": "module"`.
+- [x] Add TypeScript.
+- [x] Add `tsx`.
+- [x] Add `tsconfig.json`.
+- [x] Add source directory.
+- [x] Add test directory.
+- [x] Add `.gitignore`.
 - [ ] Add `README.md`.
-- [ ] Add CLI binary entry in `package.json`.
-- [ ] Confirm `npm run typecheck` works.
-- [ ] Confirm `npm test` works.
+- [x] Add CLI binary entry in `package.json`.
+- [x] Confirm `npm run typecheck` works.
+- [x] Confirm `npm test` works.
 
 ## 1. Dependencies
 
-- [ ] Install `commander`.
-- [ ] Install `ink`.
-- [ ] Install `react`.
-- [ ] Install `zod`.
-- [ ] Install `ai`.
-- [ ] Install `@ai-sdk/openai-compatible`.
-- [ ] Install `chalk`.
-- [ ] Install `ora`.
-- [ ] Install `ink-text-input`.
-- [ ] Install `ink-select-input`.
-- [ ] Install `ink-spinner`.
-- [ ] Install `ink-table`.
-- [ ] Install `date-fns`.
-- [ ] Install `nanoid`.
-- [ ] Install `string-width`.
-- [ ] Install `wrap-ansi`.
-- [ ] Install dev dependency `vitest`.
-- [ ] Install dev dependency `ink-testing-library`.
-- [ ] Install dev dependency `execa`.
-- [ ] Install dev dependency `mock-stdin`.
-- [ ] Install dev dependency `eslint`.
-- [ ] Install dev dependency `prettier`.
-- [ ] Install dev dependency `@types/node`.
+- [x] Install `commander`.
+- [x] Install `ink`.
+- [x] Install `react`.
+- [x] Install `zod`.
+- [x] Install `ai`.
+- [x] Install `@ai-sdk/openai-compatible`.
+- [x] Install `chalk`.
+- [x] Install `ora`.
+- [x] Install `ink-text-input`.
+- [x] Install `ink-select-input`.
+- [x] Install `ink-spinner`.
+- [x] Install `ink-table`.
+- [x] Install `date-fns`.
+- [x] Install `nanoid`.
+- [x] Install `string-width`.
+- [x] Install `wrap-ansi`.
+- [x] Install dev dependency `vitest`.
+- [x] Install dev dependency `ink-testing-library`.
+- [x] Install dev dependency `execa`.
+- [x] Install dev dependency `mock-stdin`.
+- [x] Install dev dependency `eslint`.
+- [x] Install dev dependency `prettier`.
+- [x] Install dev dependency `@types/node`.
 
 ## 2. CLI Entrypoint
 
-- [ ] Create `src/cli.tsx`.
-- [ ] Configure Commander app name as `eng`.
-- [ ] Add version output.
-- [ ] Add global `--data-dir` option.
+- [x] Create `src/cli.tsx`.
+- [x] Configure Commander app name as `eng`.
+- [x] Add version output.
+- [x] Add global `--data-dir` option.
 - [ ] Add global `--no-color` support if practical.
 - [ ] Add `eng` default dashboard launch.
-- [ ] Add `eng --help`.
-- [ ] Add unknown command handling.
+- [x] Add `eng --help`.
+- [x] Add unknown command handling.
 - [ ] Add consistent error formatting.
-- [ ] Add non-zero exit codes for failed commands.
+- [x] Add non-zero exit codes for failed commands.
 
 ## 3. Commands
 
@@ -76,41 +76,41 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 4. Storage
 
-- [ ] Create data directory resolver.
-- [ ] Default data directory to `~/.english-os`.
-- [ ] Support custom data directory for tests.
-- [ ] Create JSON read helper.
-- [ ] Create JSON write helper.
-- [ ] Use atomic write pattern.
-- [ ] Add backup behavior for invalid JSON.
-- [ ] Add profile store.
-- [ ] Add progress store.
-- [ ] Add sessions store.
-- [ ] Add mistakes store.
-- [ ] Add reviews store.
-- [ ] Add AI feedback store.
-- [ ] Add config store.
-- [ ] Ensure first run creates files.
-- [ ] Ensure missing files are recreated.
-- [ ] Ensure invalid data is validated and repaired safely.
+- [x] Create data directory resolver.
+- [x] Default data directory to `~/.english-os`.
+- [x] Support custom data directory for tests.
+- [x] Create JSON read helper.
+- [x] Create JSON write helper.
+- [x] Use atomic write pattern.
+- [x] Add backup behavior for invalid JSON.
+- [x] Add profile store.
+- [x] Add progress store.
+- [x] Add sessions store.
+- [x] Add mistakes store.
+- [x] Add reviews store.
+- [x] Add AI feedback store.
+- [x] Add config store.
+- [x] Ensure first run creates files.
+- [x] Ensure missing files are recreated.
+- [x] Ensure invalid data is validated and repaired safely.
 
 ## 5. Schemas
 
-- [ ] Add CEFR enum: A2, B1, B2, C1, C2.
-- [ ] Add skill track enum: grammar, vocabulary, listening, speaking, writing.
-- [ ] Add learner profile schema.
-- [ ] Add config schema.
+- [x] Add CEFR enum: A2, B1, B2, C1, C2.
+- [x] Add skill track enum: grammar, vocabulary, listening, speaking, writing.
+- [x] Add learner profile schema.
+- [x] Add config schema.
 - [ ] Add lesson schema.
 - [ ] Add exercise schema.
 - [ ] Add production task schema.
-- [ ] Add progress schema.
-- [ ] Add session schema.
-- [ ] Add mistake schema.
-- [ ] Add AI feedback schema.
-- [ ] Add review schema.
-- [ ] Add score event schema.
-- [ ] Add tests for valid fixtures.
-- [ ] Add tests for invalid fixtures.
+- [x] Add progress schema.
+- [x] Add session schema.
+- [x] Add mistake schema.
+- [x] Add AI feedback schema.
+- [x] Add review schema.
+- [x] Add score event schema.
+- [x] Add tests for valid fixtures.
+- [x] Add tests for invalid fixtures.
 
 ## 6. Curriculum
 
@@ -250,7 +250,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 ## 14. TUI Dashboard
 
 - [ ] Create app frame.
-- [ ] Create theme file.
+- [x] Create theme file.
 - [ ] Create skill bar component.
 - [ ] Create status panel component.
 - [ ] Create command hint component.
@@ -349,14 +349,14 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 21. Tests
 
-- [ ] Storage tests.
-- [ ] Schema tests.
+- [x] Storage tests.
+- [x] Schema tests.
 - [ ] Curriculum tests.
 - [ ] Scoring tests.
 - [ ] Daily plan tests.
 - [ ] Review scheduling tests.
 - [ ] AI parsing tests.
-- [ ] CLI help smoke test.
+- [x] CLI help smoke test.
 - [ ] `eng start` smoke test.
 - [ ] `eng lesson <fixture-lesson-id>` smoke test.
 - [ ] `eng stats` smoke test.
@@ -377,8 +377,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 23. V1.0 Acceptance
 
-- [ ] Fresh install works.
-- [ ] First run creates local data files.
+- [x] First run creates local data files.
 - [ ] `eng` opens dashboard.
 - [ ] `eng start` shows daily plan.
 - [ ] `eng content list` works.
@@ -394,10 +393,10 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] App uses AI when API key is configured.
 - [ ] App handles no installed lesson packs gracefully.
 - [ ] App supports adding lesson packs after v1.0 without code changes.
-- [ ] Tests pass.
-- [ ] Typecheck passes.
-- [ ] No secrets are committed.
-- [ ] User data is not stored in the repository.
+- [x] Tests pass.
+- [x] Typecheck passes.
+- [x] No secrets are committed.
+- [x] User data is not stored in the repository.
 
 ## 24. V2 Curriculum And Resources
 

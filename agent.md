@@ -248,20 +248,20 @@ Recommended manifest:
 
 ```ts
 type ContentPackManifest = {
-  id: string;
-  name: string;
-  version: string;
-  description: string;
-  author?: string;
-  license?: string;
-  levels: CefrLevel[];
-  tracks: SkillTrack[];
-  lessonCount: number;
-  resourceCount?: number;
-  minAppVersion: string;
-  createdAt: string;
-  updatedAt: string;
-};
+  id: string
+  name: string
+  version: string
+  description: string
+  author?: string
+  license?: string
+  levels: CefrLevel[]
+  tracks: SkillTrack[]
+  lessonCount: number
+  resourceCount?: number
+  minAppVersion: string
+  createdAt: string
+  updatedAt: string
+}
 ```
 
 Content pack rules:
@@ -277,36 +277,36 @@ Recommended content entity:
 
 ```ts
 type Lesson = {
-  id: string;
-  title: string;
-  level: 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
-  track: 'grammar' | 'vocabulary' | 'listening' | 'speaking' | 'writing';
-  estimatedMinutes: number;
-  tags: string[];
-  prerequisites: string[];
+  id: string
+  title: string
+  level: 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+  track: 'grammar' | 'vocabulary' | 'listening' | 'speaking' | 'writing'
+  estimatedMinutes: number
+  tags: string[]
+  prerequisites: string[]
   explanation: {
-    english: string;
-    russianHint?: string;
-  };
+    english: string
+    russianHint?: string
+  }
   examples: Array<{
-    english: string;
-    note?: string;
-  }>;
+    english: string
+    note?: string
+  }>
   checklist: Array<{
-    id: string;
-    label: string;
-    required: boolean;
-  }>;
-  exercises: Exercise[];
-  productionTask?: ProductionTask;
-};
+    id: string
+    label: string
+    required: boolean
+  }>
+  exercises: Exercise[]
+  productionTask?: ProductionTask
+}
 ```
 
 Recommended exercise entity:
 
 ```ts
 type Exercise = {
-  id: string;
+  id: string
   type:
     | 'multiple-choice'
     | 'fill-blank'
@@ -315,25 +315,25 @@ type Exercise = {
     | 'free-answer'
     | 'shadowing'
     | 'monologue'
-    | 'writing';
-  prompt: string;
-  answer?: string | string[];
-  explanation?: string;
-  skillWeights: Partial<Record<SkillTrack, number>>;
-};
+    | 'writing'
+  prompt: string
+  answer?: string | string[]
+  explanation?: string
+  skillWeights: Partial<Record<SkillTrack, number>>
+}
 ```
 
 Recommended production task:
 
 ```ts
 type ProductionTask = {
-  id: string;
-  mode: 'speaking' | 'writing';
-  prompt: string;
-  minWords?: number;
-  minSeconds?: number;
-  feedbackRubric: string[];
-};
+  id: string
+  mode: 'speaking' | 'writing'
+  prompt: string
+  minWords?: number
+  minSeconds?: number
+  feedbackRubric: string[]
+}
 ```
 
 ## Progress Model
@@ -354,53 +354,53 @@ Recommended learner profile:
 
 ```ts
 type LearnerProfile = {
-  id: string;
-  displayName: string;
-  nativeLanguage: 'ru';
-  targetLanguage: 'en';
-  currentLevel: CefrLevel;
-  skillLevels: Record<SkillTrack, CefrLevel>;
-  skillScores: Record<SkillTrack, number>;
-  dailyGoalMinutes: number;
-  createdAt: string;
-  updatedAt: string;
-};
+  id: string
+  displayName: string
+  nativeLanguage: 'ru'
+  targetLanguage: 'en'
+  currentLevel: CefrLevel
+  skillLevels: Record<SkillTrack, CefrLevel>
+  skillScores: Record<SkillTrack, number>
+  dailyGoalMinutes: number
+  createdAt: string
+  updatedAt: string
+}
 ```
 
 Recommended session log:
 
 ```ts
 type StudySession = {
-  id: string;
-  date: string;
-  durationMinutes: number;
-  tracks: SkillTrack[];
-  lessonIds: string[];
-  speakingMinutes: number;
-  writingWords: number;
-  mistakesCount: number;
-  outputDone: boolean;
-  notes?: string;
-  createdAt: string;
-};
+  id: string
+  date: string
+  durationMinutes: number
+  tracks: SkillTrack[]
+  lessonIds: string[]
+  speakingMinutes: number
+  writingWords: number
+  mistakesCount: number
+  outputDone: boolean
+  notes?: string
+  createdAt: string
+}
 ```
 
 Recommended mistake:
 
 ```ts
 type Mistake = {
-  id: string;
-  date: string;
-  track: SkillTrack;
-  level: CefrLevel;
-  topicId?: string;
-  original: string;
-  correction: string;
-  explanation: string;
-  patternTags: string[];
-  severity: 'low' | 'medium' | 'high';
-  resolved: boolean;
-};
+  id: string
+  date: string
+  track: SkillTrack
+  level: CefrLevel
+  topicId?: string
+  original: string
+  correction: string
+  explanation: string
+  patternTags: string[]
+  severity: 'low' | 'medium' | 'high'
+  resolved: boolean
+}
 ```
 
 ## Storage
@@ -472,25 +472,24 @@ Default values:
 Recommended provider module:
 
 ```ts
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 
 export function createEnglishModel() {
-  const apiKey = process.env.ENGLISH_OS_API_KEY;
-  const baseURL =
-    process.env.ENGLISH_OS_AI_BASE_URL ?? 'https://opencode.ai/zen/go/v1';
-  const modelId = process.env.ENGLISH_OS_AI_MODEL ?? 'deepseek-v4-flash';
+  const apiKey = process.env.ENGLISH_OS_API_KEY
+  const baseURL = process.env.ENGLISH_OS_AI_BASE_URL ?? 'https://opencode.ai/zen/go/v1'
+  const modelId = process.env.ENGLISH_OS_AI_MODEL ?? 'deepseek-v4-flash'
 
   if (!apiKey) {
-    return null;
+    return null
   }
 
   const provider = createOpenAICompatible({
     name: 'english-os',
     apiKey,
     baseURL,
-  });
+  })
 
-  return provider(modelId);
+  return provider(modelId)
 }
 ```
 
@@ -854,19 +853,13 @@ Example score event:
 
 ```ts
 type ScoreEvent = {
-  id: string;
-  date: string;
-  skill: SkillTrack;
-  delta: number;
-  reason: string;
-  source:
-    | 'lesson'
-    | 'practice'
-    | 'speaking'
-    | 'writing'
-    | 'review'
-    | 'manual-log';
-};
+  id: string
+  date: string
+  skill: SkillTrack
+  delta: number
+  reason: string
+  source: 'lesson' | 'practice' | 'speaking' | 'writing' | 'review' | 'manual-log'
+}
 ```
 
 ## Development Rules For Future Agents

@@ -1,0 +1,76 @@
+import { describe, it, expect } from 'vitest'
+import { execSync } from 'node:child_process'
+
+// Helper to run the CLI
+function runCli(args: string): string {
+  try {
+    const output = execSync(`npx tsx src/cli.tsx ${args}`, {
+      encoding: 'utf-8',
+      timeout: 5000,
+    })
+    return output
+  } catch (err: unknown) {
+    const e = err as { stdout?: string; stderr?: string }
+    return e.stdout || e.stderr || ''
+  }
+}
+
+function runCliWithCode(args: string): { output: string; exitCode: number } {
+  try {
+    const output = execSync(`npx tsx src/cli.tsx ${args}`, {
+      encoding: 'utf-8',
+      timeout: 5000,
+    })
+    return { output, exitCode: 0 }
+  } catch (err: unknown) {
+    const e = err as { stdout?: string; stderr?: string; status?: number }
+    return {
+      output: e.stdout || e.stderr || '',
+      exitCode: e.status ?? 1,
+    }
+  }
+}
+
+describe('CLI smoke tests', () => {
+  it('shows help with --help', () => {
+    const output = runCli('--help')
+    expect(output).toContain('eng')
+    expect(output).toContain('English OS')
+    expect(output).toContain('start')
+    expect(output).toContain('lesson')
+    expect(output).toContain('practice')
+    expect(output).toContain('speak')
+    expect(output).toContain('write')
+    expect(output).toContain('stats')
+    expect(output).toContain('review')
+    expect(output).toContain('content')
+  })
+
+  it('shows version with --version', () => {
+    const output = runCli('--version')
+    expect(output).toContain('1.0.0')
+  })
+
+  it('shows content subcommands in help', () => {
+    const output = runCli('content --help')
+    expect(output).toContain('list')
+    expect(output).toContain('validate')
+    expect(output).toContain('import')
+    expect(output).toContain('info')
+  })
+
+  it('runs eng start', () => {
+    const output = runCli('start')
+    expect(output).toContain('coming soon')
+  })
+
+  it('exits non-zero for unknown command', () => {
+    const { exitCode } = runCliWithCode('unknown-command')
+    expect(exitCode).not.toBe(0)
+  })
+
+  it('runs eng content list', () => {
+    const output = runCli('content list')
+    expect(output).toContain('coming soon')
+  })
+})

@@ -876,6 +876,7 @@ When implementing this project:
 - Treat AI output as untrusted input and validate it.
 - Never store API keys in project files.
 - Keep user data outside the repository by default.
+- Use context-mode strictly for ALL commands that may produce large output. Only use Bash for file mutations (`mkdir`, `mv`, `cp`, `rm`, `touch`), git writes (`add`, `commit`, `push`, `checkout`), navigation (`cd`, `pwd`), package management (`npm install`), and simple echo output. For test runs, git reads (`log`, `diff`), build output, CLI commands, API calls, data inspection, and any command where output may exceed 20 lines — use `ctx_execute`, `ctx_execute_file`, or `ctx_fetch_and_index` instead. Every KB of unnecessary context reduces response quality and speed.
 
 ## First Implementation Target
 

@@ -61,8 +61,8 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Implement `eng start`.
 - [x] Implement `eng lesson <topic>`.
 - [x] Implement `eng practice [track]`.
-- [ ] Implement `eng speak`.
-- [ ] Implement `eng write`.
+- [x] Implement `eng speak`.
+- [x] Implement `eng write`.
 - [x] Implement `eng log`.
 - [x] Implement `eng stats`.
 - [ ] Implement `eng review`.
@@ -133,34 +133,34 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 7. Lesson Experience
 
-- [ ] Render lesson title.
-- [ ] Render CEFR level.
-- [ ] Render skill track.
-- [ ] Render estimated minutes.
-- [ ] Render English explanation.
-- [ ] Render Russian hint when available.
-- [ ] Render examples.
+- [x] Render lesson title.
+- [x] Render CEFR level.
+- [x] Render skill track.
+- [x] Render estimated minutes.
+- [x] Render English explanation.
+- [x] Render Russian hint when available.
+- [x] Render examples.
 - [x] Render exercises.
-- [ ] Allow checklist completion.
-- [ ] Save checklist state.
+- [x] Allow checklist completion with state persistence.
+- [x] Save checklist state.
 - [x] Save exercise attempts via `--done` flag.
 - [x] Update score after lesson work.
 - [x] Handle unknown topic with suggestions.
 
 ## 8. Daily Plan
 
-- [ ] Generate plan from profile and progress.
+- [x] Generate plan from profile and progress.
 - [ ] Include grammar task.
 - [ ] Include vocabulary task.
-- [ ] Include review task.
-- [ ] Include speaking or writing output.
-- [ ] Include estimated minutes.
-- [ ] Prefer weak skills.
-- [ ] Prefer due reviews.
-- [ ] Persist today’s plan.
-- [ ] Reuse plan on same day unless refreshed.
-- [ ] Add `--refresh` option to regenerate plan.
-- [ ] Test that plan always includes output.
+- [x] Include review task (when mistakes are due).
+- [x] Include speaking or writing output.
+- [x] Include estimated minutes.
+- [x] Prefer weak skills.
+- [x] Prefer due reviews.
+- [x] Persist today’s plan to plan.json.
+- [x] Reuse plan on same day unless refreshed.
+- [x] Add `--refresh` option to regenerate plan.
+- [x] Test that plan always includes output.
 
 ## 9. Progress And Scoring
 
@@ -181,40 +181,40 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 10. Speaking Mode
 
-- [ ] Select speaking prompt by level.
-- [ ] Select speaking prompt by weak topic.
-- [ ] Show preparation instructions.
-- [ ] Show timer target.
-- [ ] Implement timer.
-- [ ] Accept transcript input.
-- [ ] Save transcript metadata.
-- [ ] Call AI feedback when configured.
-- [ ] Show offline fallback when no API key exists.
-- [ ] Parse AI feedback.
-- [ ] Store AI feedback.
-- [ ] Extract mistakes.
-- [ ] Update speaking score.
-- [ ] Mark daily output as done.
-- [ ] Test missing API key flow.
-- [ ] Test AI feedback success flow with mock.
-- [ ] Test AI failure flow with mock.
+- [x] Select speaking prompt by level.
+- [x] Select speaking prompt by weak topic.
+- [x] Show preparation instructions.
+- [x] Show timer target.
+- [x] Implement timer.
+- [x] Accept transcript input.
+- [x] Save transcript metadata.
+- [x] Call AI feedback when configured.
+- [x] Show offline fallback when no API key exists.
+- [x] Parse AI feedback.
+- [x] Store AI feedback.
+- [x] Extract mistakes.
+- [x] Update speaking score.
+- [x] Mark daily output as done.
+- [x] Test missing API key flow.
+- [x] Test AI feedback success flow with mock.
+- [x] Test AI failure flow with mock.
 
 ## 11. Writing Mode
 
-- [ ] Select writing prompt by level.
-- [ ] Support short answer input.
-- [ ] Support multi-line input.
-- [ ] Save writing response.
-- [ ] Call AI correction when configured.
-- [ ] Show corrected version.
-- [ ] Show top issues.
-- [ ] Show vocabulary upgrades.
-- [ ] Extract mistakes.
-- [ ] Update writing score.
-- [ ] Count writing words.
-- [ ] Mark daily output as done.
-- [ ] Test offline flow.
-- [ ] Test AI correction flow with mock.
+- [x] Select writing prompt by level.
+- [x] Support short answer input.
+- [x] Support multi-line input.
+- [x] Save writing response.
+- [x] Call AI correction when configured.
+- [x] Show corrected version.
+- [x] Show top issues.
+- [x] Show vocabulary upgrades.
+- [x] Extract mistakes.
+- [x] Update writing score.
+- [x] Count writing words.
+- [x] Mark daily output as done.
+- [x] Test offline flow.
+- [x] Test AI correction flow with mock.
 
 ## 12. Mistakes
 
@@ -227,24 +227,24 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Store pattern tags.
 - [x] Store resolved state.
 - [ ] Add mistake list view.
-- [ ] Add mistake review prompt.
+- [x] Add mistake review prompt (via `eng review --interactive`).
 - [x] Allow resolving mistakes (via API).
 - [x] Surface repeated mistake patterns (via API).
-- [ ] Include mistakes in weekly review.
+- [x] Include mistakes in weekly review.
 
 ## 13. Review System
 
-- [ ] Add due date calculation.
-- [ ] Add review intervals.
-- [ ] Add due mistake selector.
+- [x] Add due date calculation (isDue with severity-based intervals).
+- [x] Add review intervals (1/3/7 days for high/medium/low).
+- [x] Add due mistake selector (getDueItems by isDue).
 - [ ] Add due topic selector.
-- [ ] Add quick recall review.
-- [ ] Add weekly summary.
-- [ ] Add output-days summary.
-- [ ] Add weak-skill summary.
-- [ ] Add next-week recommendation.
-- [ ] Save review result.
-- [ ] Test due item selection.
+- [x] Add quick recall review (interactive mistake walk-through with R/A prompts).
+- [x] Add weekly summary (generateWeeklySummary with recommendations).
+- [x] Add output-days summary.
+- [x] Add weak-skill summary.
+- [x] Add next-week recommendation.
+- [x] Save review result (reviews.json with resolved/failed IDs).
+- [x] Test due item selection.
 
 ## 14. TUI Dashboard
 
@@ -295,56 +295,56 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 17. AI Provider
 
-- [ ] Create provider module.
-- [ ] Read `ENGLISH_OS_API_KEY`.
-- [ ] Read `ENGLISH_OS_AI_BASE_URL`.
-- [ ] Read `ENGLISH_OS_AI_MODEL`.
-- [ ] Default base URL to `https://opencode.ai/zen/go/v1`.
-- [ ] Default model to `deepseek-v4-flash`.
-- [ ] Return disabled state when key is missing.
-- [ ] Add provider health command or config display.
-- [ ] Normalize AI errors.
-- [ ] Never log API key.
+- [x] Create provider module.
+- [x] Read `ENGLISH_OS_API_KEY`.
+- [x] Read `ENGLISH_OS_AI_BASE_URL`.
+- [x] Read `ENGLISH_OS_AI_MODEL`.
+- [x] Default base URL to `https://opencode.ai/zen/go/v1`.
+- [x] Default model to `deepseek-v4-flash`.
+- [x] Return disabled state when key is missing.
+- [x] Add provider health command or config display.
+- [x] Normalize AI errors.
+- [x] Never log API key.
 
 ## 18. AI Prompts
 
-- [ ] Create speaking feedback prompt.
-- [ ] Create writing feedback prompt.
-- [ ] Create grammar explanation prompt.
-- [ ] Create weekly review prompt.
-- [ ] Ask for structured JSON.
-- [ ] Validate AI JSON with Zod.
-- [ ] Add fallback parser or fallback message.
-- [ ] Render feedback as friendly terminal output.
-- [ ] Test invalid JSON.
-- [ ] Test partial JSON.
+- [x] Create speaking feedback prompt.
+- [x] Create writing feedback prompt.
+- [x] Create grammar explanation prompt.
+- [x] Create weekly review prompt.
+- [x] Ask for structured JSON.
+- [x] Validate AI JSON with Zod.
+- [x] Add fallback parser or fallback message.
+- [x] Render feedback as friendly terminal output.
+- [x] Test invalid JSON.
+- [x] Test partial JSON.
 
 ## 19. Stats
 
-- [ ] Show overall CEFR level.
-- [ ] Show CEFR level per skill.
-- [ ] Show 0-100 skill scores.
-- [ ] Show completed topics.
-- [ ] Show in-progress topics.
-- [ ] Show streak.
-- [ ] Show weekly minutes.
-- [ ] Show output days this week.
-- [ ] Show speaking minutes.
-- [ ] Show writing words.
-- [ ] Show top weak topics.
-- [ ] Show recommended next action.
+- [x] Show overall CEFR level.
+- [x] Show CEFR level per skill.
+- [x] Show 0-100 skill scores.
+- [x] Show completed topics.
+- [x] Show in-progress topics.
+- [x] Show streak.
+- [x] Show weekly minutes.
+- [x] Show output days this week.
+- [x] Show speaking minutes.
+- [x] Show writing words.
+- [x] Show top weak topics.
+- [x] Show recommended next action.
 
 ## 20. Config
 
-- [ ] Show current config.
-- [ ] Set daily goal minutes.
-- [ ] Set AI enabled.
-- [ ] Set AI base URL.
-- [ ] Set AI model.
-- [ ] Set UI language mode.
-- [ ] Show data directory.
-- [ ] Validate config changes.
-- [ ] Avoid writing secrets to config.
+- [x] Show current config.
+- [x] Set daily goal minutes.
+- [x] Set AI enabled.
+- [x] Set AI base URL.
+- [x] Set AI model.
+- [x] Set UI language mode.
+- [x] Show data directory.
+- [x] Validate config changes.
+- [x] Avoid writing secrets to config.
 
 ## 21. Tests
 
@@ -352,9 +352,9 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Schema tests.
 - [x] Curriculum tests.
 - [x] Scoring tests.
-- [ ] Daily plan tests.
-- [ ] Review scheduling tests.
-- [ ] AI parsing tests.
+- [x] Daily plan tests (12 tests in tests/planner/generate.test.ts).
+- [x] Review scheduling tests (21 tests in tests/review/intervals.test.ts + scheduler.test.ts).
+- [x] AI parsing tests.
 - [x] TUI component tests.
 - [x] Mistakes module tests.
 - [x] Exercise runner tests.
@@ -389,12 +389,12 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] `eng content import <path>` works.
 - [x] `eng lesson <lesson-id-from-installed-pack>` opens a lesson from an imported pack.
 - [x] `eng practice grammar` works.
-- [ ] `eng speak` completes transcript flow.
-- [ ] `eng write` completes writing flow.
-- [ ] `eng log` saves manual session.
-- [ ] `eng stats` shows updated progress.
-- [ ] App works without API key.
-- [ ] App uses AI when API key is configured.
+- [x] `eng speak` completes transcript flow.
+- [x] `eng write` completes writing flow.
+- [x] `eng log` saves manual session.
+- [x] `eng stats` shows updated progress.
+- [x] App works without API key.
+- [x] App uses AI when API key is configured.
 - [ ] App handles no installed lesson packs gracefully.
 - [ ] App supports adding lesson packs after v1.0 without code changes.
 - [x] Tests pass.

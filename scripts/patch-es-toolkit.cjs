@@ -1,12 +1,3 @@
-/**
- * Post-install patch for es-toolkit.
- *
- * Ink 7.0.2 imports { throttle } from 'es-toolkit/compat'.
- * es-toolkit v1.46.1 ships broken ESM modules under dist/compat/ —
- * individual .mjs files are missing or have unresolvable internal imports.
- *
- * This script writes a minimal throttle shim so Ink's import resolves.
- */
 const fs = require('fs');
 const path = require('path');
 
@@ -21,34 +12,74 @@ if (!fs.existsSync(dir)) {
 }
 
 const shim = `// Minimal shim — Ink 7.0.2 imports { throttle } from 'es-toolkit/compat'
-export function throttle(func, wait = 0) {
-  let lastTime = 0;
+export function throttle(func, wait = 0, options = {}) {
   let timer = null;
-  return function(...args) {
-    const now = Date.now();
-    const remaining = wait - (now - lastTime);
-    if (remaining <= 0) {
-      if (timer) { clearTimeout(timer); timer = null; }
-      lastTime = now;
-      func.apply(this, args);
-    } else if (!timer) {
-      timer = setTimeout(() => {
-        lastTime = Date.now();
-        timer = null;
-        func.apply(this, args);
-      }, remaining);
+  let lastArgs = null;
+  let lastThis = null;
+  let lastInvoked = 0;
+  const { leading = true, trailing = true } = options;
+
+  function invoke() {
+    lastInvoked = Date.now();
+    if (lastArgs) {
+      func.apply(lastThis, lastArgs);
+      lastArgs = null;
+      lastThis = null;
     }
+    timer = null;
+  }
+
+  function throttled(...args) {
+    const now = Date.now();
+
+    if (!lastInvoked && leading) {
+      lastInvoked = now;
+      func.apply(this, args);
+      return;
+    }
+
+    lastArgs = args;
+    lastThis = this;
+
+    if (!timer && trailing) {
+      const elapsed = now - (lastInvoked || now);
+      const remaining = Math.max(wait - elapsed, 0);
+      timer = setTimeout(invoke, remaining);
+    }
+  }
+
+  throttled.flush = function () {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (lastArgs) {
+      func.apply(lastThis, lastArgs);
+      lastArgs = null;
+      lastThis = null;
+    }
+    lastInvoked = Date.now();
   };
+
+  throttled.cancel = function () {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    lastArgs = null;
+    lastThis = null;
+  };
+
+  return throttled;
 }
 `;
 
 try {
   const existing = fs.readFileSync(indexPath, 'utf-8');
   if (existing === shim) {
-    // Already patched, nothing to do
     process.exit(0);
   }
-} catch { /* file doesn't exist, will create */ }
+} catch { /* file does not exist, will create */ }
 
 fs.writeFileSync(indexPath, shim, 'utf-8');
-console.log('[patch-es-toolkit] throttle shim written');
+console.log('[patch-es-toolkit] throttle shim updated with flush/cancel/leading-trailing');

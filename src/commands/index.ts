@@ -2,10 +2,10 @@ import { Command } from 'commander'
 import process from 'node:process'
 import chalk from 'chalk'
 import ora from 'ora'
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { getDataDir, getContentDir } from '../core/storage/paths.js'
-import { discoverPacks, loadManifest, loadLesson } from '../core/content/packs.js'
+import { discoverPacks } from '../core/content/packs.js'
 import { validatePack } from '../core/content/validate.js'
 
 export function registerCommands(program: Command): void {

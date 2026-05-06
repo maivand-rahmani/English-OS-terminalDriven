@@ -71,6 +71,6 @@ describe('CLI smoke tests', () => {
 
   it('runs eng content list', () => {
     const output = runCli('content list')
-    expect(output).toContain('coming soon')
+    expect(output).toContain('No lesson packs installed yet')
   })
 })

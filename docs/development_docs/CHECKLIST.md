@@ -60,7 +60,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 - [x] Implement `eng start`.
 - [x] Implement `eng lesson <topic>`.
-- [ ] Implement `eng practice [track]`.
+- [x] Implement `eng practice [track]`.
 - [ ] Implement `eng speak`.
 - [ ] Implement `eng write`.
 - [x] Implement `eng log`.
@@ -140,13 +140,12 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] Render English explanation.
 - [ ] Render Russian hint when available.
 - [ ] Render examples.
-- [ ] Render exercises.
-- [ ] Render checklist.
+- [x] Render exercises.
 - [ ] Allow checklist completion.
 - [ ] Save checklist state.
-- [ ] Save exercise attempts.
-- [ ] Update score after lesson work.
-- [ ] Handle unknown topic with suggestions.
+- [x] Save exercise attempts via `--done` flag.
+- [x] Update score after lesson work.
+- [x] Handle unknown topic with suggestions.
 
 ## 8. Daily Plan
 
@@ -219,18 +218,18 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 12. Mistakes
 
-- [ ] Store mistake original text.
-- [ ] Store correction.
-- [ ] Store explanation.
-- [ ] Store skill track.
-- [ ] Store topic ID when known.
-- [ ] Store severity.
-- [ ] Store pattern tags.
-- [ ] Store resolved state.
+- [x] Store mistake original text.
+- [x] Store correction.
+- [x] Store explanation.
+- [x] Store skill track.
+- [x] Store topic ID when known.
+- [x] Store severity.
+- [x] Store pattern tags.
+- [x] Store resolved state.
 - [ ] Add mistake list view.
 - [ ] Add mistake review prompt.
-- [ ] Allow resolving mistakes.
-- [ ] Surface repeated mistake patterns.
+- [x] Allow resolving mistakes (via API).
+- [x] Surface repeated mistake patterns (via API).
 - [ ] Include mistakes in weekly review.
 
 ## 13. Review System
@@ -357,10 +356,14 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] Review scheduling tests.
 - [ ] AI parsing tests.
 - [x] TUI component tests.
+- [x] Mistakes module tests.
+- [x] Exercise runner tests.
 - [x] CLI help smoke test.
 - [x] `eng start` smoke test.
 - [x] `eng lesson <fixture-lesson-id>` smoke test.
 - [x] `eng stats` smoke test.
+- [x] `eng practice` smoke test.
+- [x] `eng lesson --done` smoke test.
 - [ ] Dashboard snapshot test.
 - [ ] Narrow terminal snapshot test.
 
@@ -385,7 +388,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] `eng content validate <path>` works.
 - [x] `eng content import <path>` works.
 - [x] `eng lesson <lesson-id-from-installed-pack>` opens a lesson from an imported pack.
-- [ ] `eng practice grammar` works.
+- [x] `eng practice grammar` works.
 - [ ] `eng speak` completes transcript flow.
 - [ ] `eng write` completes writing flow.
 - [ ] `eng log` saves manual session.

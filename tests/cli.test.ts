@@ -1,5 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterAll } from 'vitest'
 import { execSync } from 'node:child_process'
+import { mkdtempSync, rmSync, mkdirSync, cpSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 // Helper to run the CLI
 function runCli(args: string): string {
@@ -82,5 +85,47 @@ describe('CLI smoke tests', () => {
   it('runs eng content list', () => {
     const output = runCli('content list')
     expect(output).toContain('No lesson packs installed yet')
+  })
+})
+
+describe('CLI practice command', () => {
+  const fixtureDir = mkdtempSync(join(tmpdir(), 'eng-test-practice-'))
+  const contentDir = join(fixtureDir, 'content')
+
+  afterAll(() => {
+    rmSync(fixtureDir, { recursive: true, force: true })
+  })
+
+  it('shows available tracks when no track is specified', () => {
+    mkdirSync(contentDir, { recursive: true })
+    cpSync('src/content/test-pack', join(contentDir, 'test-pack'), { recursive: true })
+    const output = runCli(`--data-dir ${fixtureDir} practice`)
+    expect(output).toContain('Available practice tracks')
+    expect(output).toContain('grammar')
+    // Should show lesson and exercise counts
+    expect(output).toContain('lessons')
+  })
+
+  it('rejects invalid track name', () => {
+    const { exitCode, output } = runCliWithCode(`--data-dir ${fixtureDir} practice invalid-track`)
+    expect(exitCode).toBe(1)
+    expect(output).toContain('Invalid track')
+  })
+})
+
+describe('CLI lesson command', () => {
+  const fixtureDir = mkdtempSync(join(tmpdir(), 'eng-test-lesson-'))
+  const contentDir = join(fixtureDir, 'content')
+
+  afterAll(() => {
+    rmSync(fixtureDir, { recursive: true, force: true })
+  })
+
+  it('marks a lesson as completed with --done flag', () => {
+    mkdirSync(contentDir, { recursive: true })
+    cpSync('src/content/test-pack', join(contentDir, 'test-pack'), { recursive: true })
+    const output = runCli(`--data-dir ${fixtureDir} lesson present-simple --done`)
+    expect(output).toContain('Lesson marked as complete')
+    expect(output).toContain('Grammar score: 10')
   })
 })

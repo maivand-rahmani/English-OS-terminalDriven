@@ -95,3 +95,43 @@ export function findLessonById(contentDir: string, lessonId: string): { pack: Li
 
   return null
 }
+
+export function loadLessonsByTrack(contentDir: string, track: string): Lesson[] {
+  const packs = discoverPacks(contentDir)
+  const results: Lesson[] = []
+
+  for (const pack of packs) {
+    const packDir = join(contentDir, pack.packId)
+    const tracksDir = join(packDir, 'lessons')
+    let trackDirs: string[]
+    try {
+      trackDirs = readdirSync(tracksDir, { withFileTypes: true })
+        .filter(d => d.isDirectory())
+        .map(d => d.name)
+    } catch {
+      continue
+    }
+
+    if (!trackDirs.includes(track)) continue
+
+    const lessonDir = join(tracksDir, track)
+    let lessonFiles: string[]
+    try {
+      lessonFiles = readdirSync(lessonDir).filter(f => f.endsWith('.json'))
+    } catch {
+      continue
+    }
+
+    for (const file of lessonFiles) {
+      try {
+        const raw = readFileSync(join(lessonDir, file), 'utf-8')
+        const parsed = JSON.parse(raw)
+        results.push(LessonSchema.parse(parsed))
+      } catch {
+        // Skip invalid lesson files
+      }
+    }
+  }
+
+  return results
+}

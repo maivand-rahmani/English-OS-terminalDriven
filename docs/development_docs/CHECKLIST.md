@@ -100,9 +100,9 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Add skill track enum: grammar, vocabulary, listening, speaking, writing.
 - [x] Add learner profile schema.
 - [x] Add config schema.
-- [ ] Add lesson schema.
-- [ ] Add exercise schema.
-- [ ] Add production task schema.
+- [x] Add lesson schema.
+- [x] Add exercise schema.
+- [x] Add production task schema.
 - [x] Add progress schema.
 - [x] Add session schema.
 - [x] Add mistake schema.
@@ -114,22 +114,22 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 6. Curriculum
 
-- [ ] Create curriculum registry.
-- [ ] Create content pack manifest schema.
-- [ ] Create content pack loader.
-- [ ] Create content pack validator.
-- [ ] Create content pack import flow.
+- [x] Create curriculum registry.
+- [x] Create content pack manifest schema.
+- [x] Create content pack loader.
+- [x] Create content pack validator.
+- [x] Create content pack import flow.
 - [ ] Create content pack update strategy.
-- [ ] Add topic alias lookup.
-- [ ] Add prerequisite lookup.
-- [ ] Add level filtering.
-- [ ] Add track filtering.
+- [x] Add topic alias lookup.
+- [x] Add prerequisite lookup.
+- [x] Add level filtering.
+- [x] Add track filtering.
 - [ ] Add weak-skill lesson selector.
 - [ ] Add due review selector.
-- [ ] Add empty-library state when no packs are installed.
-- [ ] Add internal test fixtures for lesson/practice tests.
-- [ ] Ensure test fixtures are not marketed as product curriculum.
-- [ ] Add lesson content validation test.
+- [x] Add empty-library state when no packs are installed.
+- [x] Add internal test fixtures for lesson/practice tests.
+- [x] Ensure test fixtures are not marketed as product curriculum.
+- [x] Add lesson content validation test.
 
 ## 7. Lesson Experience
 
@@ -351,7 +351,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 - [x] Storage tests.
 - [x] Schema tests.
-- [ ] Curriculum tests.
+- [x] Curriculum tests.
 - [ ] Scoring tests.
 - [ ] Daily plan tests.
 - [ ] Review scheduling tests.
@@ -380,9 +380,9 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] First run creates local data files.
 - [ ] `eng` opens dashboard.
 - [ ] `eng start` shows daily plan.
-- [ ] `eng content list` works.
-- [ ] `eng content validate <path>` works.
-- [ ] `eng content import <path>` works.
+- [x] `eng content list` works.
+- [x] `eng content validate <path>` works.
+- [x] `eng content import <path>` works.
 - [ ] `eng lesson <lesson-id-from-installed-pack>` opens an imported lesson.
 - [ ] `eng practice grammar` works.
 - [ ] `eng speak` completes transcript flow.

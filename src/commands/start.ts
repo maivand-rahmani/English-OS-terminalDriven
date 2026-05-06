@@ -3,28 +3,56 @@ import process from 'node:process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import chalk from 'chalk'
+import { z } from 'zod'
 import { format } from 'date-fns'
-import { getDataDir } from '../core/storage/paths.js'
+import { getDataDir, getContentDir } from '../core/storage/paths.js'
 import { readJSON, writeJSON } from '../core/storage/jsonStore.js'
 import { defaultProfile, defaultProgress } from '../core/storage/defaults.js'
 import { ProfileSchema } from '../core/schemas/profile.js'
 import type { Profile } from '../core/schemas/profile.js'
-import { ProgressSchema } from '../core/schemas/progress.js'
+import { ProgressSchema, StudySessionSchema, MistakeSchema } from '../core/schemas/progress.js'
 import { findWeakestSkill } from '../core/progress/weakSpots.js'
 import { overallLevel } from '../core/progress/levels.js'
+import { generatePlan, savePlan, loadPlan } from '../core/planner/generate.js'
+import { loadLessonsByTrack } from '../core/content/packs.js'
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+function loadAllLessons(contentDir: string) {
+  const tracks = ['grammar', 'vocabulary', 'listening', 'speaking', 'writing'] as const
+  const lessons: ReturnType<typeof loadLessonsByTrack> = []
+  for (const track of tracks) {
+    lessons.push(...loadLessonsByTrack(contentDir, track))
+  }
+  return lessons
+}
+
+function formatTaskBadge(type: string): string {
+  switch (type) {
+    case 'review':
+      return chalk.yellow('[REVIEW]')
+    case 'lesson':
+      return chalk.cyan('[LESSON]')
+    case 'output':
+      return chalk.green('[OUTPUT]')
+    default:
+      return `[${type.toUpperCase()}]`
+  }
 }
 
 export function register(program: Command, options?: { dataDir?: string }): void {
   program
     .command('start')
     .description("Show or create today's learning plan")
-    .action(async () => {
+    .option('--json', 'Output plan as JSON')
+    .option('--refresh', 'Force regenerate the plan')
+    .action(async (opts) => {
       try {
         const resolvedDataDir = getDataDir(program.opts().dataDir ?? options?.dataDir)
         const profilePath = join(resolvedDataDir, 'profile.json')
+        const contentDir = getContentDir(resolvedDataDir)
 
         let profile: Profile
         if (existsSync(profilePath)) {
@@ -40,26 +68,55 @@ export function register(program: Command, options?: { dataDir?: string }): void
           defaultProgress(),
         )
 
-        const level = overallLevel(progress.skillScores)
-        const weakest = findWeakestSkill(progress.skillScores)
-        const completedTopicsCount = progress.completedTopics.length
+        const sessions = await readJSON(
+          join(resolvedDataDir, 'sessions.json'),
+          z.array(StudySessionSchema),
+          [],
+        )
 
-        console.log(chalk.bold("Today's Plan"))
+        const mistakes = await readJSON(
+          join(resolvedDataDir, 'mistakes.json'),
+          z.array(MistakeSchema),
+          [],
+        )
+
+        let plan = opts.refresh ? null : await loadPlan(resolvedDataDir)
+        let hasNoContent = false
+
+        if (!plan) {
+          const allLessons = loadAllLessons(contentDir)
+          hasNoContent = allLessons.length === 0
+          plan = generatePlan({ profile, progress, sessions, mistakes, lessons: allLessons })
+          await savePlan(resolvedDataDir, plan)
+        }
+
+        if (opts.json) {
+          console.log(JSON.stringify(plan))
+          process.exit(0)
+        }
+
+        const weakest = findWeakestSkill(progress.skillScores)
+        const level = overallLevel(progress.skillScores)
+
+        console.log(chalk.bold(`Today's Plan — ${format(new Date(), 'EEE, MMM d')}`))
         console.log()
-        console.log(format(new Date(), 'EEE, MMM d'))
+
+        if (hasNoContent) {
+          console.log(chalk.yellow('No content packs installed.'))
+          console.log(chalk.yellow("Run 'eng content import' to install lesson packs."))
+          console.log()
+        }
+
+        console.log(`Level: ${level}  |  Weakest: ${capitalize(weakest.skill)}  |  Goal: ${profile.dailyGoalMinutes} min`)
         console.log()
-        console.log(`Level: ${level}`)
-        console.log(`Weakest track: ${capitalize(weakest.skill)}`)
-        console.log(`Completed topics: ${completedTopicsCount}`)
+
+        plan.tasks.forEach((task, i) => {
+          console.log(
+            `${i + 1}. ${formatTaskBadge(task.type)}  ${task.description}${chalk.dim(`  ${task.estimatedMinutes} min`)}`,
+          )
+        })
         console.log()
-        console.log("Today's tasks:")
-        console.log(`1. Practice your weakest skill: ${capitalize(weakest.skill)}`)
-        console.log('2. Study a lesson')
-        console.log('3. Produce output (speaking or writing)')
-        console.log('4. Log your session')
-        console.log()
-        console.log('Estimated time: 60 min')
-        console.log('Output required today!')
+        console.log(chalk.dim(`Total: ~${plan.estimatedMinutes} min`))
 
         process.exit(0)
       } catch (err) {

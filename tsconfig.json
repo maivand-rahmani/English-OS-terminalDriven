@@ -13,6 +13,7 @@
     "declarationMap": true,
     "sourceMap": true,
     "forceConsistentCasingInFileNames": true,
+    "jsx": "react-jsx",
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,
     "types": ["node"]

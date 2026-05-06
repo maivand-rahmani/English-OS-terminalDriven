@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/patch-es-toolkit.cjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.46",
@@ -38,6 +39,7 @@
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "eslint": "^10.3.0",
+    "ink-testing-library": "^4.0.0",
     "prettier": "^3.8.3",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",

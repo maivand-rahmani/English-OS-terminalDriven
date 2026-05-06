@@ -50,7 +50,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Add version output.
 - [x] Add global `--data-dir` option.
 - [ ] Add global `--no-color` support if practical.
-- [ ] Add `eng` default dashboard launch.
+- [x] Add `eng` default dashboard launch.
 - [x] Add `eng --help`.
 - [x] Add unknown command handling.
 - [ ] Add consistent error formatting.
@@ -249,19 +249,19 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 14. TUI Dashboard
 
-- [ ] Create app frame.
+- [x] Create app frame.
 - [x] Create theme file.
-- [ ] Create skill bar component.
-- [ ] Create status panel component.
-- [ ] Create command hint component.
-- [ ] Create today plan component.
-- [ ] Create weak spot component.
-- [ ] Create due review component.
-- [ ] Create output status component.
-- [ ] Support keyboard navigation.
-- [ ] Support `q` to quit.
-- [ ] Support Ctrl+C.
-- [ ] Render dashboard at launch.
+- [x] Create skill bar component.
+- [x] Create status panel component.
+- [x] Create command hint component.
+- [x] Create today plan component.
+- [x] Create weak spot component.
+- [x] Create due review component.
+- [x] Create output status component.
+- [x] Support keyboard navigation.
+- [x] Support `q` to quit.
+- [x] Support Ctrl+C.
+- [x] Render dashboard at launch.
 - [ ] Test dashboard snapshot.
 - [ ] Test narrow terminal snapshot.
 
@@ -356,6 +356,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] Daily plan tests.
 - [ ] Review scheduling tests.
 - [ ] AI parsing tests.
+- [x] TUI component tests.
 - [x] CLI help smoke test.
 - [x] `eng start` smoke test.
 - [x] `eng lesson <fixture-lesson-id>` smoke test.
@@ -378,7 +379,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 ## 23. V1.0 Acceptance
 
 - [x] First run creates local data files.
-- [ ] `eng` opens dashboard.
+- [x] `eng` opens dashboard.
 - [x] `eng start` shows daily plan.
 - [x] `eng content list` works.
 - [x] `eng content validate <path>` works.

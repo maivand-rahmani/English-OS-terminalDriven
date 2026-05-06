@@ -60,8 +60,18 @@ describe('CLI smoke tests', () => {
   })
 
   it('runs eng start', () => {
-    const output = runCli('start')
-    expect(output).toContain('coming soon')
+    const output = runCli('--data-dir /tmp/eng-test-cli start')
+    expect(output).toContain("Today's Plan")
+  })
+
+  it('runs eng config', () => {
+    const output = runCli('--data-dir /tmp/eng-test-cli config')
+    expect(output).toContain('Daily goal')
+  })
+
+  it('shows eng stats needs profile', () => {
+    const output = runCli('--data-dir /tmp/eng-test-cli-stats stats')
+    expect(output).toContain('Run')
   })
 
   it('exits non-zero for unknown command', () => {

@@ -58,20 +58,20 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 3. Commands
 
-- [ ] Implement `eng start`.
-- [ ] Implement `eng lesson <topic>`.
+- [x] Implement `eng start`.
+- [x] Implement `eng lesson <topic>`.
 - [ ] Implement `eng practice [track]`.
 - [ ] Implement `eng speak`.
 - [ ] Implement `eng write`.
-- [ ] Implement `eng log`.
-- [ ] Implement `eng stats`.
+- [x] Implement `eng log`.
+- [x] Implement `eng stats`.
 - [ ] Implement `eng review`.
-- [ ] Implement `eng config`.
-- [ ] Implement `eng content list`.
-- [ ] Implement `eng content validate <path>`.
-- [ ] Implement `eng content import <path>`.
-- [ ] Implement `eng content info <pack-id>`.
-- [ ] Add help text for every command.
+- [x] Implement `eng config`.
+- [x] Implement `eng content list`.
+- [x] Implement `eng content validate <path>`.
+- [x] Implement `eng content import <path>`.
+- [x] Implement `eng content info <pack-id>`.
+- [x] Add help text for every command.
 - [ ] Add examples for every command.
 
 ## 4. Storage
@@ -357,9 +357,9 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] Review scheduling tests.
 - [ ] AI parsing tests.
 - [x] CLI help smoke test.
-- [ ] `eng start` smoke test.
-- [ ] `eng lesson <fixture-lesson-id>` smoke test.
-- [ ] `eng stats` smoke test.
+- [x] `eng start` smoke test.
+- [x] `eng lesson <fixture-lesson-id>` smoke test.
+- [x] `eng stats` smoke test.
 - [ ] Dashboard snapshot test.
 - [ ] Narrow terminal snapshot test.
 
@@ -379,11 +379,11 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 - [x] First run creates local data files.
 - [ ] `eng` opens dashboard.
-- [ ] `eng start` shows daily plan.
+- [x] `eng start` shows daily plan.
 - [x] `eng content list` works.
 - [x] `eng content validate <path>` works.
 - [x] `eng content import <path>` works.
-- [ ] `eng lesson <lesson-id-from-installed-pack>` opens an imported lesson.
+- [x] `eng lesson <lesson-id-from-installed-pack>` opens a lesson from an imported pack.
 - [ ] `eng practice grammar` works.
 - [ ] `eng speak` completes transcript flow.
 - [ ] `eng write` completes writing flow.

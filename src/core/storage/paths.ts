@@ -13,3 +13,13 @@ export function getDataDir(customPath?: string): string {
   mkdirSync(resolved, { recursive: true })
   return resolved
 }
+
+/**
+ * Resolve the content packs directory inside the data directory.
+ * Creates the directory if it doesn't exist.
+ */
+export function getContentDir(dataDir: string): string {
+  const contentDir = resolve(dataDir, 'content')
+  mkdirSync(contentDir, { recursive: true })
+  return contentDir
+}

@@ -1,0 +1,63 @@
+import { z } from 'zod'
+import { CefrLevelSchema, SkillTrackSchema } from '../schemas/common.js'
+
+// A single exercise item within a lesson
+export const ExerciseSchema = z.object({
+  id: z.string(),
+  type: z.enum(['multiple-choice', 'fill-blank', 'rewrite', 'translate', 'free-answer', 'shadowing', 'monologue', 'writing']),
+  prompt: z.string(),
+  answer: z.union([z.string(), z.array(z.string())]).optional(),
+  explanation: z.string().optional(),
+  skillWeights: z.record(z.string(), z.number()).optional(),
+}).describe('A single exercise item within a lesson')
+
+export type Exercise = z.infer<typeof ExerciseSchema>
+
+// A production (output-focused) task for speaking or writing
+export const ProductionTaskSchema = z.object({
+  id: z.string(),
+  mode: z.enum(['speaking', 'writing']),
+  prompt: z.string(),
+  minWords: z.number().int().positive().optional(),
+  minSeconds: z.number().int().positive().optional(),
+  feedbackRubric: z.array(z.string()),
+}).describe('A production (output-focused) task for speaking or writing')
+
+export type ProductionTask = z.infer<typeof ProductionTaskSchema>
+
+// A lesson combining explanation, examples, checklist, exercises, and optional production task
+export const LessonSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  level: CefrLevelSchema,
+  track: SkillTrackSchema,
+  estimatedMinutes: z.number().int().positive(),
+  tags: z.array(z.string()),
+  prerequisites: z.array(z.string()),
+  explanation: z.object({ english: z.string(), russianHint: z.string().optional() }),
+  examples: z.array(z.object({ english: z.string(), note: z.string().optional() })),
+  checklist: z.array(z.object({ id: z.string(), label: z.string(), required: z.boolean() })),
+  exercises: z.array(ExerciseSchema),
+  productionTask: ProductionTaskSchema.optional(),
+}).describe('A lesson combining explanation, examples, checklist, exercises, and optional production task')
+
+export type Lesson = z.infer<typeof LessonSchema>
+
+// A full content-pack manifest describing a downloadable curriculum package
+export const ContentPackManifestSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  version: z.string(),
+  description: z.string(),
+  author: z.string().optional(),
+  license: z.string().optional(),
+  levels: z.array(CefrLevelSchema),
+  tracks: z.array(SkillTrackSchema),
+  lessonCount: z.number().int().min(0),
+  resourceCount: z.number().int().min(0).optional(),
+  minAppVersion: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+}).describe('A full content-pack manifest describing a downloadable curriculum package')
+
+export type ContentPackManifest = z.infer<typeof ContentPackManifestSchema>

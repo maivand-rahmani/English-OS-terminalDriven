@@ -13,6 +13,8 @@ export interface DashboardScreenProps {
   progress: Progress | null
   sessions: StudySession[]
   _config?: Config
+  isCreatingProfile?: boolean
+  onboardingCommand?: string
 }
 
 function capitalize(s: string): string {
@@ -64,6 +66,8 @@ export function DashboardScreen({
   profile,
   progress,
   sessions,
+  isCreatingProfile = false,
+  onboardingCommand = 'Run eng start from your terminal if you prefer setup outside the TUI.',
 }: DashboardScreenProps) {
   const { columns } = useWindowSize()
   const isWide = columns >= 100
@@ -77,9 +81,16 @@ export function DashboardScreen({
           <Text bold>English OS 2.0</Text>
           <Text color="gray">{todayStr}</Text>
         </Box>
-        <Box marginTop={1} paddingX={1} borderStyle="round" borderColor="gray">
+        <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor="gray">
           <Text>Welcome to English OS!</Text>
-          <Text>Run eng start to create your learner profile and begin.</Text>
+          <Text>Press Enter to create your learner profile here and open today's plan.</Text>
+          <Text>{onboardingCommand}</Text>
+          {isCreatingProfile && (
+            <Text color={theme.warning}>Creating your learner profile...</Text>
+          )}
+        </Box>
+        <Box marginTop={1}>
+          <Text color={theme.secondary}>[Enter] Create profile  [Q] Quit</Text>
         </Box>
       </Box>
     )

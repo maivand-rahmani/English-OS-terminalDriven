@@ -1,0 +1,15 @@
+{
+  "id": "test-pack",
+  "name": "Test Pack (Internal Fixture — Not Curriculum)",
+  "version": "1.0.0",
+  "description": "Minimal test fixture for automated tests. Not a real curriculum product.",
+  "author": "english-os",
+  "license": "MIT",
+  "levels": ["A2", "B1"],
+  "tracks": ["grammar", "speaking"],
+  "lessonCount": 2,
+  "resourceCount": 0,
+  "minAppVersion": "1.0.0",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

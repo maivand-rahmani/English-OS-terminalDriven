@@ -8,6 +8,8 @@ import { ConfigSchema, type Config } from '../core/schemas/config.js'
 import { defaultConfig } from '../core/storage/defaults.js'
 
 const UI_LANGUAGE_LABELS: Record<string, string> = {
+  'en': 'English only',
+  'ru': 'Russian only',
   'en-ru-hints': 'English with Russian hints',
 }
 
@@ -34,6 +36,7 @@ export function register(program: Command, options?: { dataDir?: string }): void
     .option('--ai-enabled <boolean>', 'Enable or disable AI features')
     .option('--ai-base-url <url>', 'Set AI API base URL')
     .option('--ai-model <model>', 'Set AI model identifier')
+    .option('--ui-language <code>', 'Set UI language mode (en, ru, en-ru-hints)')
     .action(async (opts) => {
       const dataDirOpt = program.opts()['dataDir'] ?? options?.dataDir
       const rawDataDir = dataDirOpt ?? '~/.english-os'
@@ -46,7 +49,8 @@ export function register(program: Command, options?: { dataDir?: string }): void
         opts.dailyGoalMinutes !== undefined ||
         opts.aiEnabled !== undefined ||
         opts.aiBaseUrl !== undefined ||
-        opts.aiModel !== undefined
+        opts.aiModel !== undefined ||
+        opts.uiLanguage !== undefined
 
       if (!hasChanges) {
         showConfig(config, rawDataDir)
@@ -75,11 +79,30 @@ export function register(program: Command, options?: { dataDir?: string }): void
       }
 
       if (opts.aiBaseUrl !== undefined) {
+        try {
+          new URL(opts.aiBaseUrl)
+        } catch {
+          console.error(chalk.red('Error: AI base URL must be a valid URL'))
+          process.exit(1)
+        }
         config.ai.baseUrl = opts.aiBaseUrl
       }
 
       if (opts.aiModel !== undefined) {
+        if (opts.aiModel.trim().length === 0) {
+          console.error(chalk.red('Error: AI model must not be empty'))
+          process.exit(1)
+        }
         config.ai.model = opts.aiModel
+      }
+
+      if (opts.uiLanguage !== undefined) {
+        const validLanguages = ['en', 'ru', 'en-ru-hints'] as const
+        if (!validLanguages.includes(opts.uiLanguage)) {
+          console.error(chalk.red('Error: UI language must be en, ru, or en-ru-hints'))
+          process.exit(1)
+        }
+        config.uiLanguage = opts.uiLanguage
       }
 
       await writeJSON(configPath, config, ConfigSchema)

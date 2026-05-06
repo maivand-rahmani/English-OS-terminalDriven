@@ -1,10 +1,11 @@
 #!/usr/bin/env node
+import 'dotenv/config'
 import { program } from 'commander'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
 import { registerCommands } from './commands/index.js'
-import { getDataDir } from './core/storage/paths.js'
+import { getContentDir, getDataDir } from './core/storage/paths.js'
 import { readJSON } from './core/storage/jsonStore.js'
 import { defaultProfile, defaultProgress } from './core/storage/defaults.js'
 import { ProfileSchema } from './core/schemas/profile.js'
@@ -34,6 +35,7 @@ program
     try {
       const rawDir = program.opts().dataDir
       const dataDir = getDataDir(rawDir)
+      const contentDir = getContentDir(dataDir)
 
       const profilePath = join(dataDir, 'profile.json')
       let profile: Profile | null = null
@@ -64,7 +66,13 @@ program
       const { TuiApp } = await import('./tui/App.js')
 
       const { waitUntilExit } = render(
-        <TuiApp profile={profile} progress={progress} sessions={sessions} />,
+        <TuiApp
+          profile={profile}
+          progress={progress}
+          sessions={sessions}
+          dataDir={dataDir}
+          contentDir={contentDir}
+        />,
         { exitOnCtrlC: true, patchConsole: false },
       )
 

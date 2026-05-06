@@ -113,6 +113,20 @@ describe('CLI practice command', () => {
   })
 })
 
+describe('CLI speak and write help', () => {
+  it('shows speak command in help', () => {
+    const output = runCli('speak --help')
+    expect(output).toContain('speak')
+    expect(output).toContain('transcript')
+  })
+
+  it('shows write command in help', () => {
+    const output = runCli('write --help')
+    expect(output).toContain('write')
+    expect(output).toContain('practice')
+  })
+})
+
 describe('CLI lesson command', () => {
   const fixtureDir = mkdtempSync(join(tmpdir(), 'eng-test-lesson-'))
   const contentDir = join(fixtureDir, 'content')
@@ -127,5 +141,47 @@ describe('CLI lesson command', () => {
     const output = runCli(`--data-dir ${fixtureDir} lesson present-simple --done`)
     expect(output).toContain('Lesson marked as complete')
     expect(output).toContain('Grammar score: 10')
+  })
+})
+
+describe('CLI config command', () => {
+  it('eng config --ui-language sets the language correctly', () => {
+    const output = runCli('--data-dir /tmp/eng-test-cli-config-ui config --ui-language en')
+    expect(output).toContain('English only')
+  })
+
+  it('eng config --ui-language invalid rejects with error', () => {
+    const { exitCode, output } = runCliWithCode('--data-dir /tmp/eng-test-cli-config-ui-invalid config --ui-language fr')
+    expect(exitCode).toBe(1)
+    expect(output).toContain('UI language must be en, ru, or en-ru-hints')
+  })
+
+  it('eng config --ai-base-url invalid rejects with error', () => {
+    const { exitCode, output } = runCliWithCode('--data-dir /tmp/eng-test-cli-config-url config --ai-base-url "not a url"')
+    expect(exitCode).toBe(1)
+    expect(output).toContain('AI base URL must be a valid URL')
+  })
+})
+
+describe('CLI stats command', () => {
+  const fixtureDir = mkdtempSync(join(tmpdir(), 'eng-test-stats-'))
+  const contentDir = join(fixtureDir, 'content')
+
+  afterAll(() => {
+    rmSync(fixtureDir, { recursive: true, force: true })
+  })
+
+  it('shows all stats sections when profile and data exist', () => {
+    mkdirSync(contentDir, { recursive: true })
+    cpSync('src/content/test-pack', join(contentDir, 'test-pack'), { recursive: true })
+    runCli(`--data-dir ${fixtureDir} start`)
+
+    const output = runCli(`--data-dir ${fixtureDir} stats`)
+
+    expect(output).toContain('Progress')
+    expect(output).toContain('Grammar')
+    expect(output).toContain('This week')
+    expect(output).toContain('Minutes:')
+    expect(output).toContain('Next action')
   })
 })

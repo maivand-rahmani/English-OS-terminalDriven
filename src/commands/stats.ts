@@ -7,9 +7,19 @@ import { z } from 'zod'
 import { getDataDir } from '../core/storage/paths.js'
 import { readJSON } from '../core/storage/jsonStore.js'
 import { defaultProgress } from '../core/storage/defaults.js'
-import { ProgressSchema, StudySessionSchema } from '../core/schemas/progress.js'
+import { ProgressSchema, StudySessionSchema, MistakeSchema } from '../core/schemas/progress.js'
 import { scoreToCefr } from '../core/progress/levels.js'
 import { findWeakestSkill } from '../core/progress/weakSpots.js'
+import {
+  computeStreak,
+  getWeeklyMinutes,
+  getOutputDaysThisWeek,
+  getWeeklySpeakingMinutes,
+  getWeeklyWritingWords,
+  getInProgressTopics,
+  getTopWeakTopics,
+  getRecommendedAction,
+} from '../core/stats/metrics.js'
 
 const SKILL_ORDER = ['grammar', 'vocabulary', 'listening', 'speaking', 'writing'] as const
 
@@ -52,6 +62,12 @@ export function register(program: Command, options?: { dataDir?: string }): void
           [],
         )
 
+        const mistakes = await readJSON(
+          join(resolvedDataDir, 'mistakes.json'),
+          z.array(MistakeSchema),
+          [],
+        )
+
         console.log(chalk.bold('Progress'))
         console.log()
 
@@ -66,24 +82,67 @@ export function register(program: Command, options?: { dataDir?: string }): void
 
         console.log()
 
-        const totalMinutes = sessions.reduce((sum, s) => sum + s.durationMinutes, 0)
-        const totalSessions = sessions.length
+        const inProgressTopics = getInProgressTopics(sessions, progress.completedTopics)
+        console.log(chalk.bold('Topics'))
+        console.log()
+        console.log(
+          `${chalk.cyan('Completed:')} ${chalk.white(String(progress.completedTopics.length))}   ${chalk.cyan('In progress:')} ${chalk.white(String(inProgressTopics.length))}`,
+        )
+        console.log()
+
+        const weeklyMinutes = getWeeklyMinutes(sessions)
+        const outputDays = getOutputDaysThisWeek(sessions)
+        const speakingMinutes = getWeeklySpeakingMinutes(sessions)
+        const writingWords = getWeeklyWritingWords(sessions)
 
         console.log(chalk.bold('This week'))
         console.log()
-        console.log(`Total sessions: ${totalSessions}`)
-        console.log(`Total minutes: ${totalMinutes}`)
+        console.log(
+          `${chalk.cyan('Minutes:')} ${chalk.white(String(weeklyMinutes))}   ${chalk.cyan('Output days:')} ${chalk.white(`${outputDays}/7`)}`,
+        )
+        console.log(
+          `${chalk.cyan('Speaking:')} ${chalk.white(`${speakingMinutes} min`)}   ${chalk.cyan('Writing:')} ${chalk.white(`${writingWords} words`)}`,
+        )
+        console.log()
+
+        const streak = computeStreak(sessions)
+        console.log(chalk.bold('Streak'))
+        console.log()
+        console.log(chalk.white(`${streak} ${streak === 1 ? 'day' : 'days'}`))
+        console.log()
+
+        console.log(chalk.bold('Weak topics'))
+        console.log()
+        const topWeak = getTopWeakTopics(mistakes, 3)
+        if (topWeak.length === 0) {
+          console.log(chalk.gray('No recurring mistakes yet.'))
+        } else {
+          for (const { pattern, count } of topWeak) {
+            console.log(
+              `${chalk.white(pattern)}: ${chalk.white(String(count))} ${count === 1 ? 'mistake' : 'mistakes'}`,
+            )
+          }
+        }
         console.log()
 
         const weakest = findWeakestSkill(progress.skillScores)
-        console.log(chalk.bold('Weak spot'))
-        console.log()
-        console.log(`${capitalize(weakest.skill)} (${weakest.score})`)
-        console.log()
+        const dueMistakesCount = mistakes.filter((m) => !m.resolved).length
+        const todayStr = new Date().toISOString().slice(0, 10)
+        const outputDoneToday = sessions.some(
+          (s) => s.date.slice(0, 10) === todayStr && s.outputDone,
+        )
 
-        console.log(chalk.bold('Next'))
+        const { suggestion } = getRecommendedAction({
+          weakestSkill: weakest.skill,
+          skillScore: weakest.score,
+          dueMistakesCount,
+          outputDoneToday,
+          inProgressTopics,
+        })
+
+        console.log(chalk.bold('Next action'))
         console.log()
-        console.log('Practice grammar to improve your scores.')
+        console.log(chalk.white(suggestion))
 
         process.exit(0)
       } catch (err) {

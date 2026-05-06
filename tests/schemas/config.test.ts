@@ -55,6 +55,28 @@ describe('ConfigSchema', () => {
   it('rejects negative dailyGoalMinutes', () => {
     expect(() => ConfigSchema.parse({ dailyGoalMinutes: -10 })).toThrow()
   })
+
+  it('rejects invalid uiLanguage value', () => {
+    expect(() => ConfigSchema.parse({ uiLanguage: 'fr' })).toThrow()
+  })
+
+  it('accepts valid uiLanguage values', () => {
+    expect(ConfigSchema.parse({ uiLanguage: 'en' }).uiLanguage).toBe('en')
+    expect(ConfigSchema.parse({ uiLanguage: 'ru' }).uiLanguage).toBe('ru')
+    expect(ConfigSchema.parse({ uiLanguage: 'en-ru-hints' }).uiLanguage).toBe('en-ru-hints')
+  })
+
+  it('defaults uiLanguage to en-ru-hints', () => {
+    expect(ConfigSchema.parse({}).uiLanguage).toBe('en-ru-hints')
+  })
+
+  it('rejects non-URL baseUrl', () => {
+    expect(() => ConfigSchema.parse({ ai: { baseUrl: 'not-a-url' } })).toThrow()
+  })
+
+  it('rejects empty model', () => {
+    expect(() => ConfigSchema.parse({ ai: { model: '' } })).toThrow()
+  })
 })
 
 describe('AiConfigSchema', () => {

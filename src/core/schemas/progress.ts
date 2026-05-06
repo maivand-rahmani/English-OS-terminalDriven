@@ -51,6 +51,7 @@ export const ProgressSchema = z.object({
     writing: 5,
   }),
   completedTopics: z.array(z.string()).default([]),
+  lessonChecklistState: z.record(z.string(), z.array(z.string())).default({}),
   scoreEvents: z.array(ScoreEventSchema).default([]),
 })
 

@@ -54,6 +54,7 @@ export function defaultProgress(): Progress {
       writing: 5,
     },
     completedTopics: [],
+    lessonChecklistState: {},
     scoreEvents: [],
   }
 }

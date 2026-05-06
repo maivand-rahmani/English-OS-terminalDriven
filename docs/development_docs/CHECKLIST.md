@@ -165,20 +165,20 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 9. Progress And Scoring
 
-- [ ] Add score event model.
-- [ ] Add score calculation.
-- [ ] Add checklist completion scoring.
-- [ ] Add exercise accuracy scoring.
-- [ ] Add speaking output scoring.
-- [ ] Add writing output scoring.
-- [ ] Add review scoring.
-- [ ] Add mistake severity impact.
-- [ ] Add score clamping between 0 and 100.
-- [ ] Add CEFR level estimate per skill.
-- [ ] Add overall level estimate.
-- [ ] Add weak spot detection.
-- [ ] Add explanation for score changes.
-- [ ] Test all scoring paths.
+- [x] Add score event model.
+- [x] Add score calculation.
+- [x] Add checklist completion scoring.
+- [x] Add exercise accuracy scoring.
+- [x] Add speaking output scoring.
+- [x] Add writing output scoring.
+- [x] Add review scoring.
+- [x] Add mistake severity impact.
+- [x] Add score clamping between 0 and 100.
+- [x] Add CEFR level estimate per skill.
+- [x] Add overall level estimate.
+- [x] Add weak spot detection.
+- [x] Add explanation for score changes.
+- [x] Test all scoring paths.
 
 ## 10. Speaking Mode
 
@@ -352,7 +352,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Storage tests.
 - [x] Schema tests.
 - [x] Curriculum tests.
-- [ ] Scoring tests.
+- [x] Scoring tests.
 - [ ] Daily plan tests.
 - [ ] Review scheduling tests.
 - [ ] AI parsing tests.

@@ -176,4 +176,10 @@ export function register(program: Command, _options?: { dataDir?: string }): voi
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng review')}             Show due mistakes
+  ${chalk.green('eng review --interactive')} Walk through due mistakes interactively
+  ${chalk.green('eng review --summary')}     Show weekly review summary only
+`)
 }

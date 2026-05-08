@@ -3,6 +3,7 @@ import 'dotenv/config'
 import { program } from 'commander'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import chalk from 'chalk'
 import { z } from 'zod'
 import { registerCommands } from './commands/index.js'
 import { getContentDir, getDataDir } from './core/storage/paths.js'
@@ -31,7 +32,11 @@ program
   .description('English OS 2.0 — terminal-driven English learning')
   .version('1.0.0')
   .option('--data-dir <path>', 'custom data directory path')
+  .option('--no-color', 'disable colored output')
   .action(async () => {
+    if (!program.opts().color) {
+      chalk.level = 0
+    }
     try {
       const rawDir = program.opts().dataDir
       const dataDir = getDataDir(rawDir)
@@ -84,5 +89,22 @@ program
   })
 
 registerCommands(program)
+
+program.addHelpText('after', `
+Examples:
+  ${chalk.green('eng')}                           Launch interactive dashboard
+  ${chalk.green('eng start')}                     Show today's learning plan
+  ${chalk.green('eng start --refresh')}           Regenerate today's plan
+  ${chalk.green('eng lesson <topic>')}            Open a lesson by topic ID
+  ${chalk.green('eng practice')}                  Show available practice tracks
+  ${chalk.green('eng practice grammar')}          Start grammar practice
+  ${chalk.green('eng speak')}                     Start speaking exercise
+  ${chalk.green('eng write')}                     Start writing practice
+  ${chalk.green('eng log --minutes 30')}          Log a 30-minute study session
+  ${chalk.green('eng stats')}                     Show progress and statistics
+  ${chalk.green('eng review')}                    Review due mistakes
+  ${chalk.green('eng config')}                    View current settings
+  ${chalk.green('eng content list')}              List installed content packs
+`)
 
 program.parse()

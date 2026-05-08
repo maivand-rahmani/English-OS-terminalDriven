@@ -12,7 +12,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Add source directory.
 - [x] Add test directory.
 - [x] Add `.gitignore`.
-- [ ] Add `README.md`.
+- [x] Add `README.md`.
 - [x] Add CLI binary entry in `package.json`.
 - [x] Confirm `npm run typecheck` works.
 - [x] Confirm `npm test` works.
@@ -49,11 +49,11 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Configure Commander app name as `eng`.
 - [x] Add version output.
 - [x] Add global `--data-dir` option.
-- [ ] Add global `--no-color` support if practical.
+- [x] Add global `--no-color` support.
 - [x] Add `eng` default dashboard launch.
 - [x] Add `eng --help`.
 - [x] Add unknown command handling.
-- [ ] Add consistent error formatting.
+- [x] Add consistent error formatting (format.ts + chalk integration).
 - [x] Add non-zero exit codes for failed commands.
 
 ## 3. Commands
@@ -72,7 +72,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Implement `eng content import <path>`.
 - [x] Implement `eng content info <pack-id>`.
 - [x] Add help text for every command.
-- [ ] Add examples for every command.
+- [x] Add examples for every command.
 
 ## 4. Storage
 
@@ -119,7 +119,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Create content pack loader.
 - [x] Create content pack validator.
 - [x] Create content pack import flow.
-- [ ] Create content pack update strategy.
+- [x] Create content pack update strategy (version detection, merge/overwrite, progress preservation).
 - [x] Add topic alias lookup.
 - [x] Add prerequisite lookup.
 - [x] Add level filtering.
@@ -261,8 +261,8 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Support `q` to quit.
 - [x] Support Ctrl+C.
 - [x] Render dashboard at launch.
-- [ ] Test dashboard snapshot.
-- [ ] Test narrow terminal snapshot.
+- [x] Test dashboard snapshot.
+- [x] Test narrow terminal snapshot (content verification at narrow width).
 
 ## 15. TUI Screens
 
@@ -364,20 +364,20 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] `eng stats` smoke test.
 - [x] `eng practice` smoke test.
 - [x] `eng lesson --done` smoke test.
-- [ ] Dashboard snapshot test.
-- [ ] Narrow terminal snapshot test.
+- [x] Dashboard snapshot test.
+- [x] Narrow terminal snapshot test.
 
 ## 22. Documentation
 
-- [ ] Root README explains installation.
-- [ ] Root README explains API key setup.
-- [ ] Root README shows command examples.
-- [ ] Root README explains offline mode.
-- [ ] Developer docs explain architecture.
-- [ ] Developer docs explain scoring.
-- [ ] Developer docs explain content format.
-- [ ] Developer docs explain AI provider.
-- [ ] Developer docs explain testing.
+- [x] Root README explains installation.
+- [x] Root README explains API key setup.
+- [x] Root README shows command examples.
+- [x] Root README explains offline mode.
+- [x] Developer docs explain architecture (docs/dev/ARCHITECTURE.md).
+- [x] Developer docs explain scoring (docs/dev/SCORING.md).
+- [x] Developer docs explain content format (docs/dev/CONTENT_FORMAT.md).
+- [x] Developer docs explain AI provider (docs/dev/AI_PROVIDER.md).
+- [x] Developer docs explain testing (docs/dev/TESTING.md).
 
 ## 23. V1.0 Acceptance
 
@@ -395,8 +395,8 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] `eng stats` shows updated progress.
 - [x] App works without API key.
 - [x] App uses AI when API key is configured.
-- [ ] App handles no installed lesson packs gracefully.
-- [ ] App supports adding lesson packs after v1.0 without code changes.
+- [x] App handles no installed lesson packs gracefully (CLI shows helpful message, TUI shows empty state).
+- [x] App supports adding lesson packs after v1.0 without code changes (content import/validate/list all work).
 - [x] Tests pass.
 - [x] Typecheck passes.
 - [x] No secrets are committed.

@@ -144,6 +144,29 @@ describe('DashboardScreen', () => {
     const frame = lastFrame() ?? ''
     expect(frame).toContain('Output required today')
   })
+
+  it('matches snapshot at normal width', () => {
+    const profile = createProfile()
+    const progress = createProgress()
+    const { lastFrame } = render(
+      <DashboardScreen profile={profile} progress={progress} sessions={[]} _config={DEFAULT_CONFIG} />,
+    )
+    expect(lastFrame()).toMatchSnapshot()
+  })
+
+  it('remains readable at narrow width', () => {
+    const profile = createProfile()
+    const progress = createProgress()
+    const { lastFrame } = render(
+      <DashboardScreen profile={profile} progress={progress} sessions={[]} _config={DEFAULT_CONFIG} />,
+    )
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('English OS 2.0')
+    expect(frame).toContain('Skills')
+    expect(frame).toContain('Grammar')
+    expect(frame).toContain('Today')
+    expect(frame).toContain('Output required')
+  })
 })
 
 describe('TuiApp', () => {

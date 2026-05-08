@@ -124,4 +124,9 @@ export function register(program: Command, options?: { dataDir?: string }): void
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng start')}          Show today's learning plan
+  ${chalk.green('eng start --refresh')} Force regenerate the plan
+`)
 }

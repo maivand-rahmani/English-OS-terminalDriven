@@ -109,4 +109,10 @@ export function register(program: Command, options?: { dataDir?: string }): void
       showConfig(config, rawDataDir)
       process.exit(0)
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng config')}                          View current settings
+  ${chalk.green('eng config --daily-goal-minutes 60')}  Set daily goal to 60 minutes
+  ${chalk.green('eng config --ai-enabled false')}       Disable AI features
+`)
 }

@@ -118,21 +118,41 @@ export function register(program: Command): void {
         const contentDir = getContentDir(dataDir)
         const destPath = join(contentDir, manifest.id)
 
-        spinner.text = `Importing to ${destPath}...`
+        const isUpdate = existsSync(destPath)
+        let oldVersion: string | null = null
 
-        if (existsSync(destPath)) {
-          rmSync(destPath, { recursive: true })
+        if (isUpdate) {
+          spinner.stop()
+          const existingManifestRaw = readFileSync(join(destPath, 'manifest.json'), 'utf-8')
+          const existingManifest = JSON.parse(existingManifestRaw)
+          oldVersion = existingManifest.version
+          console.log(chalk.blue(`Pack ${manifest.name} v${chalk.cyan(oldVersion)} is already installed. Updating to v${chalk.cyan(manifest.version)}...`))
+          spinner.start('Updating...')
+        } else {
+          spinner.text = `Importing to ${destPath}...`
         }
 
         cpSync(path, destPath, { recursive: true })
 
-        spinner.succeed(`Imported ${chalk.cyan(manifest.id)}`)
-        console.log()
-        console.log(`  Name:     ${manifest.name}`)
-        console.log(`  Version:  ${manifest.version}`)
-        console.log(`  Levels:   ${result.stats?.levels?.join(', ') ?? '-'}`)
-        console.log(`  Tracks:   ${result.stats?.tracks?.join(', ') ?? '-'}`)
-        console.log(`  Lessons:  ${result.stats?.lessonCount ?? 0}`)
+        if (isUpdate && oldVersion) {
+          spinner.succeed(`Updated ${chalk.cyan(manifest.name)}`)
+          console.log()
+          console.log(`  Name:     ${manifest.name}`)
+          console.log(`  Version:  ${chalk.cyan(oldVersion)} → ${chalk.cyan(manifest.version)}`)
+          console.log(`  Levels:   ${result.stats?.levels?.join(', ') ?? '-'}`)
+          console.log(`  Tracks:   ${result.stats?.tracks?.join(', ') ?? '-'}`)
+          console.log(`  Lessons:  ${result.stats?.lessonCount ?? 0}`)
+          console.log()
+          console.log(chalk.green('Updated successfully. Progress is preserved.'))
+        } else {
+          spinner.succeed(`Imported ${chalk.cyan(manifest.id)}`)
+          console.log()
+          console.log(`  Name:     ${manifest.name}`)
+          console.log(`  Version:  ${chalk.cyan(manifest.version)}`)
+          console.log(`  Levels:   ${result.stats?.levels?.join(', ') ?? '-'}`)
+          console.log(`  Tracks:   ${result.stats?.tracks?.join(', ') ?? '-'}`)
+          console.log(`  Lessons:  ${result.stats?.lessonCount ?? 0}`)
+        }
         process.exit(0)
       } catch (err) {
         spinner.fail('Import failed')

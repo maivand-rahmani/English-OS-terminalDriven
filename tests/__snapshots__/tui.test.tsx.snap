@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DashboardScreen > matches snapshot at normal width 1`] = `
+"English OS 2.0                                                                            Fri, May 8
+Level A2  Streak 0 days  Output today: missing
+
+╭─────────────────────────────────────────╮  ╭───────────────────────────────────────────╮
+│ Skills                                  │  │ Today                                     │
+│ Grammar    A2   10 ██░░░░░░░░░░░░░░░░░░ │  │ 1. Practice your weakest skill: Listening │
+│ Vocabulary A2   10 ██░░░░░░░░░░░░░░░░░░ │  │ 2. Study a lesson                         │
+│ Listening  A2    5 █░░░░░░░░░░░░░░░░░░░ │  │ 3. Produce output (speaking or writing)   │
+│ Speaking   A2    5 █░░░░░░░░░░░░░░░░░░░ │  │ 4. Log your session                       │
+│ Writing    A2    5 █░░░░░░░░░░░░░░░░░░░ │  │ Estimated: 60 min                         │
+│                                         │  │ Output required today!                    │
+│                                         │  │ Press Enter to run: start                 │
+╰─────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
+
+╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Weak spots                                                                                       │
+│ Listening: 5 pts — eng practice listening                                                        │
+│ Open ":" and type the command exactly as shown to run it here.                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[Enter] Run start  [:] Command  [L] Lessons  [S] Speak  [W] Write  [T] Stats  [R] Review  [C] Config
+  [G] Log  [Q] Quit"
+`;

@@ -288,4 +288,10 @@ export function register(program: Command): void {
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng write')}                    Start writing practice
+  ${chalk.green('eng write --topic <id>')}       Use specific writing topic
+  ${chalk.green('eng write --level B1')}         Filter by CEFR level
+`)
 }

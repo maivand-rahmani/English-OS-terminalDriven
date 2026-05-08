@@ -214,4 +214,9 @@ export function register(program: Command): void {
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng practice')}          Show available practice tracks
+  ${chalk.green('eng practice grammar')}  Start grammar practice
+`)
 }

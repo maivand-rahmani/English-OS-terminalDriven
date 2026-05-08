@@ -136,4 +136,9 @@ export function register(program: Command): void {
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng lesson <topic>')}      Open a lesson by topic ID
+  ${chalk.green('eng lesson <topic> --done')} Mark lesson as completed
+`)
 }

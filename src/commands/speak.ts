@@ -241,4 +241,10 @@ export function register(program: Command): void {
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng speak')}                    Start speaking exercise
+  ${chalk.green('eng speak --topic <id>')}       Use specific topic
+  ${chalk.green('eng speak --minutes 5')}        Set target duration
+`)
 }

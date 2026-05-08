@@ -150,4 +150,8 @@ export function register(program: Command, options?: { dataDir?: string }): void
         process.exit(1)
       }
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng stats')}          Show progress and statistics
+`)
 }

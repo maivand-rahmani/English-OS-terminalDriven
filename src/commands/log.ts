@@ -90,4 +90,10 @@ export function register(program: Command, options?: { dataDir?: string }): void
       console.log(`  ${chalk.cyan('Output:')}   ${chalk.white(session.outputDone ? 'yes' : 'no')}`)
       process.exit(0)
     })
+    .addHelpText('after', `
+Examples:
+  ${chalk.green('eng log --minutes 30 --tracks grammar')}              Log 30 minutes of grammar study
+  ${chalk.green('eng log --minutes 60 --tracks grammar,speaking')}     Log 60 minutes with multiple tracks
+  ${chalk.green('eng log --minutes 45 --tracks writing --writing-words 200')}  Log writing session with word count
+`)
 }

@@ -125,7 +125,7 @@ describe('generatePlan', () => {
       expect(lessonTask).toBeUndefined()
     })
 
-    it('falls back to any lesson when weakest track has none — picks from another track when weakest has no uncompleted lessons', () => {
+    it('skips main lesson when weakest track has none — but adds grammar and vocabulary practice tasks', () => {
       const profile = makeProfile({ skillScores: { grammar: 50, vocabulary: 50, listening: 5, speaking: 5, writing: 30 } })
       const progress = makeProgress()
       // weakest skill is listening (score 5), but no listening lessons
@@ -133,9 +133,22 @@ describe('generatePlan', () => {
 
       const plan = generatePlan({ profile, progress, sessions: [], mistakes: [], lessons })
 
+      // No main lesson since weakest track has no uncompleted lessons
       const lessonTask = plan.tasks.find((t) => t.type === 'lesson')
-      expect(lessonTask).toBeDefined()
-      expect(lessonTask!.track).toBe('grammar')
+      expect(lessonTask).toBeUndefined()
+
+      // But grammar practice is still present (has lessons)
+      const grammarPractice = plan.tasks.find(
+        (t) => t.type === 'practice' && t.track === 'grammar',
+      )
+      expect(grammarPractice).toBeDefined()
+      expect(grammarPractice!.lessonId).toBe('b1-grammar-1')
+
+      // Vocabulary practice falls back to recall prompt (no vocab lessons)
+      const vocabPractice = plan.tasks.find(
+        (t) => t.type === 'practice' && t.track === 'vocabulary',
+      )
+      expect(vocabPractice).toBeDefined()
     })
 
     it('output only when no lessons — when lessons array is empty, plan has output but no lesson tasks', () => {

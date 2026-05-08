@@ -65,7 +65,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Implement `eng write`.
 - [x] Implement `eng log`.
 - [x] Implement `eng stats`.
-- [ ] Implement `eng review`.
+- [x] Implement `eng review`.
 - [x] Implement `eng config`.
 - [x] Implement `eng content list`.
 - [x] Implement `eng content validate <path>`.
@@ -124,8 +124,8 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Add prerequisite lookup.
 - [x] Add level filtering.
 - [x] Add track filtering.
-- [ ] Add weak-skill lesson selector.
-- [ ] Add due review selector.
+- [x] Add weak-skill lesson selector.
+- [x] Add due review selector (getDueTopics).
 - [x] Add empty-library state when no packs are installed.
 - [x] Add internal test fixtures for lesson/practice tests.
 - [x] Ensure test fixtures are not marketed as product curriculum.
@@ -150,8 +150,8 @@ Use this checklist as the implementation tracker for English OS 2.0.
 ## 8. Daily Plan
 
 - [x] Generate plan from profile and progress.
-- [ ] Include grammar task.
-- [ ] Include vocabulary task.
+- [x] Include grammar practice task.
+- [x] Include vocabulary practice task.
 - [x] Include review task (when mistakes are due).
 - [x] Include speaking or writing output.
 - [x] Include estimated minutes.
@@ -226,7 +226,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Store severity.
 - [x] Store pattern tags.
 - [x] Store resolved state.
-- [ ] Add mistake list view.
+- [x] Add mistake list view (eng review + TUI ReviewScreen).
 - [x] Add mistake review prompt (via `eng review --interactive`).
 - [x] Allow resolving mistakes (via API).
 - [x] Surface repeated mistake patterns (via API).
@@ -237,7 +237,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Add due date calculation (isDue with severity-based intervals).
 - [x] Add review intervals (1/3/7 days for high/medium/low).
 - [x] Add due mistake selector (getDueItems by isDue).
-- [ ] Add due topic selector.
+- [x] Add due topic selector (getDueTopics in selectors.ts).
 - [x] Add quick recall review (interactive mistake walk-through with R/A prompts).
 - [x] Add weekly summary (generateWeeklySummary with recommendations).
 - [x] Add output-days summary.

@@ -4,12 +4,15 @@ import { existsSync } from 'node:fs'
 import type { Profile } from '../schemas/profile.js'
 import type { Progress, StudySession, Mistake } from '../schemas/progress.js'
 import type { Lesson } from '../content/schemas.js'
-import type { CefrLevel } from '../schemas/common.js'
+import type { SkillTrack } from '../schemas/common.js'
 import type { DailyPlan, PlanTask } from './schema.js'
 import { getDueMistakes } from '../progress/mistakes.js'
-import { findWeakestSkill } from '../progress/weakSpots.js'
 import { overallLevel } from '../progress/levels.js'
-import { filterByTrack } from '../content/selectors.js'
+import {
+  selectWeakSkillLesson,
+  selectPracticeLessons,
+  findWeakestSkill,
+} from '../content/selectors.js'
 
 // ---------------------------------------------------------------------------
 // Public interface
@@ -23,7 +26,7 @@ export interface PlanInput {
   lessons: Lesson[]
 }
 
-const LEVEL_ORDER: CefrLevel[] = ['A2', 'B1', 'B2', 'C1', 'C2']
+const PRACTICE_TRACKS: SkillTrack[] = ['grammar', 'vocabulary']
 
 // ---------------------------------------------------------------------------
 // Plan generation
@@ -39,6 +42,7 @@ export function generatePlan(input: PlanInput): DailyPlan {
   let totalMinutes = 0
   const today = new Date()
   const todayStr = today.toISOString().slice(0, 10)
+  const profileLevel = overallLevel(progress.skillScores)
 
   // 1. Review — include when there are unresolved mistakes from the last 14 days
   const dueMistakes = getDueMistakes(mistakes, 14)
@@ -54,66 +58,69 @@ export function generatePlan(input: PlanInput): DailyPlan {
     totalMinutes += reviewMinutes
   }
 
-  // 2. Lesson — prefer weakest skill track, then at/below level, then any
-  const weakest = findWeakestSkill(progress.skillScores)
-  const trackLessons = filterByTrack(lessons, weakest.skill)
-  const uncompleted = trackLessons.filter(
-    (l) => !progress.completedTopics.includes(l.id),
+  // 2. Main lesson — weakest skill track
+  const { lesson: mainLesson, track: mainTrack } = selectWeakSkillLesson(
+    lessons,
+    progress.skillScores,
+    progress.completedTopics,
+    profileLevel,
   )
-  const profileLevel = overallLevel(progress.skillScores)
 
-  let chosenLesson: Lesson | undefined
-
-  // Prefer lessons at or below profile level, sorted by estimatedMinutes (shortest first)
-  const available = uncompleted
-    .filter(
-      (l) => LEVEL_ORDER.indexOf(l.level) <= LEVEL_ORDER.indexOf(profileLevel),
-    )
-    .sort((a, b) => a.estimatedMinutes - b.estimatedMinutes)
-
-  if (available.length > 0) {
-    chosenLesson = available[0]
-  } else if (uncompleted.length > 0) {
-    // Fallback: any uncompleted lesson in the weakest track (even above level)
-    chosenLesson = uncompleted.sort(
-      (a, b) => a.estimatedMinutes - b.estimatedMinutes,
-    )[0]
-  }
-
-  if (chosenLesson) {
+  if (mainLesson) {
     tasks.push({
-      id: `lesson-${chosenLesson.id}`,
+      id: `lesson-${mainLesson.id}`,
       type: 'lesson',
-      description: `${chosenLesson.title} (${chosenLesson.track})`,
-      track: chosenLesson.track,
-      lessonId: chosenLesson.id,
-      estimatedMinutes: chosenLesson.estimatedMinutes,
+      description: `${mainLesson.title} (${mainLesson.track})`,
+      track: mainLesson.track,
+      lessonId: mainLesson.id,
+      estimatedMinutes: mainLesson.estimatedMinutes,
       priority: 'medium',
     })
-    totalMinutes += chosenLesson.estimatedMinutes
-  } else {
-    // No lesson in weakest track — pick any uncompleted lesson from all tracks
-    const anyUncompleted = lessons.filter(
-      (l) => !progress.completedTopics.includes(l.id),
+    totalMinutes += mainLesson.estimatedMinutes
+  }
+
+  // 3. Grammar and vocabulary practice — only if not already covered by the main lesson
+  const lessonTracks = new Set<SkillTrack>()
+  if (mainLesson) lessonTracks.add(mainLesson.track)
+
+  for (const track of PRACTICE_TRACKS) {
+    if (lessonTracks.has(track)) continue
+
+    const practiceLessons = selectPracticeLessons(
+      lessons,
+      track,
+      progress.completedTopics,
+      1,
     )
-    if (anyUncompleted.length > 0) {
-      const fallback = anyUncompleted.sort(
-        (a, b) => a.estimatedMinutes - b.estimatedMinutes,
-      )[0]
+
+    if (practiceLessons.length > 0) {
+      const practice = practiceLessons[0]
+      const practiceMinutes = Math.min(practice.estimatedMinutes, 10)
       tasks.push({
-        id: `lesson-${fallback.id}`,
-        type: 'lesson',
-        description: `${fallback.title} (${fallback.track})`,
-        track: fallback.track,
-        lessonId: fallback.id,
-        estimatedMinutes: fallback.estimatedMinutes,
+        id: `practice-${track}-${todayStr}`,
+        type: 'practice',
+        description: `${track.charAt(0).toUpperCase() + track.slice(1)}: ${practice.title}`,
+        track: track as SkillTrack,
+        lessonId: practice.id,
+        estimatedMinutes: practiceMinutes,
         priority: 'medium',
       })
-      totalMinutes += fallback.estimatedMinutes
+      totalMinutes += practiceMinutes
+    } else {
+      // No available lesson — add a lightweight recall prompt
+      tasks.push({
+        id: `practice-${track}-${todayStr}`,
+        type: 'practice',
+        track: track as SkillTrack,
+        description: `${track.charAt(0).toUpperCase() + track.slice(1)} recall: review recent ${track} notes`,
+        estimatedMinutes: 5,
+        priority: 'low',
+      })
+      totalMinutes += 5
     }
   }
 
-  // 3. Output — always include speaking or writing (alternates by day parity)
+  // 4. Output — always include speaking or writing (alternates by day parity)
   const outputDay = today.getDay() // 0 = Sunday, 6 = Saturday
   const outputType = outputDay % 2 === 0 ? 'speaking' : 'writing'
   tasks.push({
@@ -125,7 +132,7 @@ export function generatePlan(input: PlanInput): DailyPlan {
   })
   totalMinutes += 15
 
-  // 4. Cap total at profile daily goal (floor at 1 so schema validation passes)
+  // 5. Cap total at profile daily goal (floor at 1 so schema validation passes)
   const cappedMinutes = Math.max(
     1,
     Math.min(totalMinutes, profile.dailyGoalMinutes),

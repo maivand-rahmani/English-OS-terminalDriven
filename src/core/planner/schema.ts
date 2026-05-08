@@ -4,7 +4,7 @@ import { SkillTrackSchema } from '../schemas/common.js'
 // A single task in the daily plan
 export const PlanTaskSchema = z.object({
   id: z.string(),
-  type: z.enum(['review', 'lesson', 'output']),
+  type: z.enum(['review', 'lesson', 'output', 'practice']),
   description: z.string(),
   track: SkillTrackSchema.optional(),
   lessonId: z.string().optional(),

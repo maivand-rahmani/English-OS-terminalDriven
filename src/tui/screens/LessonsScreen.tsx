@@ -31,7 +31,7 @@ export function LessonsScreen({ lessons, onSelectLesson }: LessonsScreenProps) {
     <Box flexDirection="column" paddingX={1}>
       <Box justifyContent="space-between">
         <Text bold>English OS 2.0</Text>
-        <Text color="gray">{todayStr}</Text>
+        <Text color={theme.secondary}>{todayStr}</Text>
       </Box>
 
       <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor={theme.secondary}>
@@ -42,7 +42,7 @@ export function LessonsScreen({ lessons, onSelectLesson }: LessonsScreenProps) {
         {lessons.length === 0 ? (
           <>
             <Text>No lesson packs are installed yet.</Text>
-            <Text color={theme.warning}>Use eng content import &lt;path&gt; from your terminal to add lessons.</Text>
+            <Text color={theme.warning}>Type content import &lt;path&gt; here to add lessons.</Text>
           </>
         ) : (
           <>
@@ -62,7 +62,7 @@ export function LessonsScreen({ lessons, onSelectLesson }: LessonsScreenProps) {
 
       <Box marginTop={1}>
         <Text color={theme.secondary}>
-          [B] Dashboard  [Enter] Plan  [S] Speak  [W] Write  [Q] Quit
+          [1-9] Open lesson  [:] Command  [B] Dashboard  [Enter] Run start  [S] Speak  [W] Write  [Q] Quit
         </Text>
       </Box>
     </Box>

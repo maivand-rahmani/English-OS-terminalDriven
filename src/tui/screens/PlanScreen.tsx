@@ -23,7 +23,7 @@ export function PlanScreen({ profile, progress }: PlanScreenProps) {
     <Box flexDirection="column" paddingX={1}>
       <Box justifyContent="space-between">
         <Text bold>English OS 2.0</Text>
-        <Text color="gray">{todayStr}</Text>
+        <Text color={theme.secondary}>{todayStr}</Text>
       </Box>
 
       <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor={theme.secondary}>
@@ -32,18 +32,19 @@ export function PlanScreen({ profile, progress }: PlanScreenProps) {
         </Text>
         <Text>Daily goal: {profile.dailyGoalMinutes} min</Text>
         <Text>1. Practice your weakest skill: {weakestTrack}</Text>
-        <Text color={theme.focus}>   eng practice {weakest.skill}</Text>
+        <Text color={theme.focus}>   practice {weakest.skill}</Text>
         <Text>2. Study a lesson</Text>
-        <Text color={theme.focus}>   Press L to browse lessons, then run eng lesson &lt;lesson-id&gt;</Text>
+        <Text color={theme.focus}>   Press L to browse lessons, then run lesson &lt;lesson-id&gt;</Text>
         <Text>3. Produce output</Text>
-        <Text color={theme.focus}>   Press S for speaking or W for writing guidance</Text>
+        <Text color={theme.focus}>   Press S then Enter for speak, or W then Enter for write</Text>
         <Text>4. Log your session</Text>
-        <Text color={theme.focus}>   eng log</Text>
+        <Text color={theme.focus}>   log --minutes 30 --tracks speaking</Text>
+        <Text color={theme.secondary}>Press Enter to run start again or use ":" for any exact command.</Text>
       </Box>
 
       <Box marginTop={1}>
         <Text color={theme.secondary}>
-          [B] Dashboard  [L] Lessons  [S] Speak  [W] Write  [Q] Quit
+          [Enter] Run start  [:] Command  [B] Dashboard  [L] Lessons  [S] Speak  [W] Write  [Q] Quit
         </Text>
       </Box>
     </Box>

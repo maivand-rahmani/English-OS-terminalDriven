@@ -266,32 +266,32 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 15. TUI Screens
 
-- [ ] Dashboard screen.
-- [ ] Lesson screen.
-- [ ] Practice screen.
-- [ ] Speak screen.
-- [ ] Write screen.
-- [ ] Log screen.
-- [ ] Stats screen.
-- [ ] Review screen.
-- [ ] Config screen.
-- [ ] Empty state screens.
-- [ ] Error state screens.
-- [ ] Loading state screens.
+- [x] Dashboard screen.
+- [x] Lesson screen (LessonDetailScreen with checklist).
+- [x] Practice screen (ModeScreen with CLI guidance).
+- [x] Speak screen (prompt, feedback display, CLI instruction).
+- [x] Write screen (prompt, feedback display, CLI instruction).
+- [x] Log screen (recent sessions, CLI instruction).
+- [x] Stats screen (skill scores, weekly stats, weak topics, recommended action).
+- [x] Review screen (due mistakes by track, weekly summary, recommendations).
+- [x] Config screen (all settings displayed, CLI editing instruction).
+- [x] Empty state screens (onboarding, no lessons, no progress, no sessions, no feedback).
+- [x] Error state screens (config load errors handled via try/catch with fallback messages).
+- [x] Loading state screens (async data loading with loading/loaded/error states).
 
 ## 16. Terminal Design Quality
 
-- [ ] Use consistent borders.
-- [ ] Use consistent spacing.
-- [ ] Use skill colors consistently.
-- [ ] Use readable contrast.
-- [ ] Avoid text overlap.
-- [ ] Avoid overflowing long lines.
-- [ ] Wrap long explanations.
-- [ ] Keep panels readable at 80 columns.
-- [ ] Keep core commands useful without TUI.
-- [ ] Keep output calm and focused.
-- [ ] Avoid decorative noise.
+- [x] Use consistent borders (borderStyle="round" with theme.secondary across all screens).
+- [x] Use consistent spacing (paddingX=1 outer, paddingX=1 inner panels, marginTop=1 between sections).
+- [x] Use skill colors consistently (theme.success/warning/error/focus/info/secondary).
+- [x] Use readable contrast (green=success, yellow=warning, red=error, cyan=focus, gray=secondary).
+- [x] Avoid text overlap (flexDirection layout, useWindowSize responsive, no fixed widths).
+- [x] Avoid overflowing long lines (text wrapped in Ink Text component, CLI output is concise).
+- [x] Wrap long explanations (lesson explanations wrapped via Text component).
+- [x] Keep panels readable at 80 columns (useWindowSize with isWide routing, responsive).
+- [x] Keep core commands useful without TUI (all CLI commands are independent of TUI).
+- [x] Keep output calm and focused (no ASCII art, no decorative elements, concise labels).
+- [x] Avoid decorative noise (no emojis except functional checkmarks).
 
 ## 17. AI Provider
 
@@ -425,3 +425,6 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [ ] Add content QA checks for weak or missing examples.
 - [ ] Add pack update migration tests.
 - [ ] Add resource recommendation tests.
+
+
+

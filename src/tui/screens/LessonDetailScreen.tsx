@@ -115,7 +115,7 @@ export function LessonDetailScreen({
       {/* Header */}
       <Box justifyContent="space-between">
         <Text bold>English OS 2.0</Text>
-        <Text color="gray">{todayStr}</Text>
+        <Text color={theme.secondary}>{todayStr}</Text>
       </Box>
 
       {/* Lesson title and metadata */}
@@ -137,7 +137,7 @@ export function LessonDetailScreen({
         {/* Russian hint */}
         {lesson.explanation.russianHint && (
           <Box marginBottom={1}>
-            <Text color="gray">{lesson.explanation.russianHint}</Text>
+            <Text color={theme.secondary}>{lesson.explanation.russianHint}</Text>
           </Box>
         )}
 
@@ -157,7 +157,7 @@ export function LessonDetailScreen({
             {lesson.examples.map((ex, i) => (
               <Text key={i}>
                 {'  '}{i + 1}. {ex.english}
-                {ex.note && <Text color="gray"> ({ex.note})</Text>}
+                {ex.note && <Text color={theme.secondary}> ({ex.note})</Text>}
               </Text>
             ))}
           </Box>
@@ -173,7 +173,7 @@ export function LessonDetailScreen({
               const isChecked = checkedItems.has(item.id)
               const keyLabel = i < 9 ? `${i + 1}` : ' '
               return (
-                <Text key={item.id} color={isChecked ? 'green' : undefined}>
+                <Text key={item.id}   color={isChecked ? theme.success : undefined}>
                   {'  '}[{isChecked ? '\u2713' : ' '}] {keyLabel}. {item.label}
                   {item.required ? ' (required)' : ''}
                 </Text>
@@ -185,14 +185,14 @@ export function LessonDetailScreen({
         {/* No checklist fallback */}
         {checklistLen === 0 && (
           <Box marginBottom={1}>
-            <Text color="gray">No checklist items for this lesson.</Text>
+            <Text color={theme.secondary}>No checklist items for this lesson.</Text>
           </Box>
         )}
 
         {/* Completed marker */}
         {isCompleted && (
           <Box marginTop={1}>
-            <Text color="green">{'\u2713'} This lesson is marked as completed!</Text>
+            <Text color={theme.success}>{'\u2713'} This lesson is marked as completed!</Text>
           </Box>
         )}
       </Box>

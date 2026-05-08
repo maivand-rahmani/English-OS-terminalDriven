@@ -1,4 +1,5 @@
 import { Text } from 'ink'
+import { theme } from '../theme.js'
 
 interface SkillBarProps {
   name: string
@@ -8,9 +9,9 @@ interface SkillBarProps {
 }
 
 function barColor(score: number): string {
-  if (score >= 60) return 'green'
-  if (score >= 30) return 'yellow'
-  return 'red'
+  if (score >= 60) return theme.success
+  if (score >= 30) return theme.warning
+  return theme.error
 }
 
 export function SkillBar({ name, level, score, barWidth = 20 }: SkillBarProps) {

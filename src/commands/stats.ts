@@ -86,7 +86,7 @@ export function register(program: Command, options?: { dataDir?: string }): void
         console.log(chalk.bold('Topics'))
         console.log()
         console.log(
-          `${chalk.cyan('Completed:')} ${chalk.white(String(progress.completedTopics.length))}   ${chalk.cyan('In progress:')} ${chalk.white(String(inProgressTopics.length))}`,
+          `${chalk.blue('Completed:')} ${chalk.white(String(progress.completedTopics.length))}   ${chalk.blue('In progress:')} ${chalk.white(String(inProgressTopics.length))}`,
         )
         console.log()
 
@@ -98,10 +98,10 @@ export function register(program: Command, options?: { dataDir?: string }): void
         console.log(chalk.bold('This week'))
         console.log()
         console.log(
-          `${chalk.cyan('Minutes:')} ${chalk.white(String(weeklyMinutes))}   ${chalk.cyan('Output days:')} ${chalk.white(`${outputDays}/7`)}`,
+          `${chalk.blue('Minutes:')} ${chalk.white(String(weeklyMinutes))}   ${chalk.blue('Output days:')} ${chalk.white(`${outputDays}/7`)}`,
         )
         console.log(
-          `${chalk.cyan('Speaking:')} ${chalk.white(`${speakingMinutes} min`)}   ${chalk.cyan('Writing:')} ${chalk.white(`${writingWords} words`)}`,
+          `${chalk.blue('Speaking:')} ${chalk.white(`${speakingMinutes} min`)}   ${chalk.blue('Writing:')} ${chalk.white(`${writingWords} words`)}`,
         )
         console.log()
 

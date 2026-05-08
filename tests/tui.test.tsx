@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest'
 import { render } from 'ink-testing-library'
 import { SkillBar } from '../src/tui/components/SkillBar.js'
 import { TuiApp } from '../src/tui/App.js'
+import type { CommandRunner } from '../src/tui/commandRunner.js'
 import { DashboardScreen } from '../src/tui/screens/DashboardScreen.js'
 import { LessonDetailScreen } from '../src/tui/screens/LessonDetailScreen.js'
 import type { Lesson } from '../src/core/content/schemas.js'
@@ -113,7 +114,7 @@ describe('DashboardScreen', () => {
     expect(frame).toContain('Welcome')
     expect(frame).toContain('Press Enter to create')
     expect(frame).toContain("open today's plan")
-    expect(frame).toContain('eng start')
+    expect(frame).toContain('command line')
     expect(frame).toContain('[Enter] Create profile')
   })
 
@@ -130,7 +131,7 @@ describe('DashboardScreen', () => {
     expect(frame).toContain('Today')
     expect(frame).toContain('Grammar')
     expect(frame).toContain('Weak spots')
-    expect(frame).toContain('[Enter] Start plan')
+    expect(frame).toContain('[Enter] Run start')
   })
 
   it('shows output missing when no sessions today', () => {
@@ -146,6 +147,18 @@ describe('DashboardScreen', () => {
 })
 
 describe('TuiApp', () => {
+  const fakeRunner: CommandRunner = ({ args, onOutput, onExit }) => {
+    onOutput(`ran ${args.join(' ')}\n`)
+    return {
+      sendInput(input: string) {
+        onOutput(`stdin ${input}`)
+      },
+      kill() {
+        onExit(130)
+      },
+    }
+  }
+
   it('creates a learner profile in-app when Enter is pressed', async () => {
     const dataDir = mkdtempSync(join(tmpdir(), 'english-os-'))
     const { lastFrame, stdin } = render(
@@ -203,12 +216,55 @@ describe('TuiApp', () => {
     stdin.write('s')
     await new Promise((resolve) => setTimeout(resolve, 20))
     expect(lastFrame() ?? '').toContain('Speaking Mode')
-    expect(lastFrame() ?? '').toContain('eng speak')
+    expect(lastFrame() ?? '').toContain('Press Enter to run: speak')
 
     stdin.write('w')
     await new Promise((resolve) => setTimeout(resolve, 20))
     expect(lastFrame() ?? '').toContain('Writing Mode')
-    expect(lastFrame() ?? '').toContain('eng write')
+    expect(lastFrame() ?? '').toContain('Press Enter to run: write')
+  })
+
+  it('shows the in-app command line hint on the dashboard', async () => {
+    const dataDir = mkdtempSync(join(tmpdir(), 'english-os-'))
+    const { lastFrame } = render(
+      <TuiApp
+        profile={createProfile()}
+        progress={createProgress()}
+        sessions={[]}
+        dataDir={dataDir}
+        contentDir={CONTENT_DIR}
+        commandRunner={fakeRunner}
+      />,
+    )
+
+    await new Promise((resolve) => setTimeout(resolve, 20))
+
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('Command Line')
+    expect(frame).toContain('Press ":" to open the command line')
+  })
+
+  it('runs the screen action with Enter for speaking', async () => {
+    const dataDir = mkdtempSync(join(tmpdir(), 'english-os-'))
+    const { lastFrame, stdin } = render(
+      <TuiApp
+        profile={createProfile()}
+        progress={createProgress()}
+        sessions={[]}
+        dataDir={dataDir}
+        contentDir={CONTENT_DIR}
+        commandRunner={fakeRunner}
+      />,
+    )
+
+    stdin.write('s')
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    stdin.write('\r')
+    await new Promise((resolve) => setTimeout(resolve, 20))
+
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('Terminal')
+    expect(frame).toContain('ran speak')
   })
 })
 

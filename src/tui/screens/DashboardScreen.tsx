@@ -67,7 +67,7 @@ export function DashboardScreen({
   progress,
   sessions,
   isCreatingProfile = false,
-  onboardingCommand = 'Run eng start from your terminal if you prefer setup outside the TUI.',
+  onboardingCommand = 'Press Enter here or type start in the TUI command line.',
 }: DashboardScreenProps) {
   const { columns } = useWindowSize()
   const isWide = columns >= 100
@@ -79,7 +79,7 @@ export function DashboardScreen({
       <Box flexDirection="column" paddingX={1}>
         <Box justifyContent="space-between">
           <Text bold>English OS 2.0</Text>
-          <Text color="gray">{todayStr}</Text>
+          <Text color={theme.secondary}>{todayStr}</Text>
         </Box>
         <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor="gray">
           <Text>Welcome to English OS!</Text>
@@ -90,7 +90,7 @@ export function DashboardScreen({
           )}
         </Box>
         <Box marginTop={1}>
-          <Text color={theme.secondary}>[Enter] Create profile  [Q] Quit</Text>
+          <Text color={theme.secondary}>[Enter] Create profile  [:] Command  [Q] Quit</Text>
         </Box>
       </Box>
     )
@@ -107,11 +107,11 @@ export function DashboardScreen({
       <Box flexDirection="column" marginBottom={1}>
         <Box justifyContent="space-between">
           <Text bold>English OS 2.0</Text>
-          <Text color="gray">{todayStr}</Text>
+          <Text color={theme.secondary}>{todayStr}</Text>
         </Box>
         <Text>
           Level {level}  Streak {streak} day{streak === 1 ? '' : 's'}  Output today:{' '}
-          <Text color={outputToday ? 'green' : 'red'}>
+          <Text color={outputToday ? theme.success : theme.error}>
             {outputToday ? 'done' : 'missing'}
           </Text>
         </Text>
@@ -147,7 +147,8 @@ export function DashboardScreen({
           <Text>3. Produce output (speaking or writing)</Text>
           <Text>4. Log your session</Text>
           <Text dimColor>Estimated: 60 min</Text>
-          <Text color="yellow">Output required today!</Text>
+          <Text color={theme.warning}>Output required today!</Text>
+          <Text color={theme.focus}>Press Enter to run: start</Text>
         </Box>
       </Box>
 
@@ -160,12 +161,13 @@ export function DashboardScreen({
           {capitalize(weakest.skill)}: {weakest.score} pts —{' '}
           <Text color={theme.focus}>eng practice {weakest.skill}</Text>
         </Text>
+        <Text color={theme.secondary}>Open ":" and type the command exactly as shown to run it here.</Text>
       </Box>
 
       {/* --- Footer --- */}
       <Box marginTop={1}>
         <Text color={theme.secondary}>
-          [Enter] Start plan  [L] Lessons  [S] Speak  [W] Write  [Q] Quit
+          [Enter] Run start  [:] Command  [L] Lessons  [S] Speak  [W] Write  [T] Stats  [R] Review  [C] Config  [G] Log  [Q] Quit
         </Text>
       </Box>
     </Box>

@@ -16,7 +16,7 @@ export function ModeScreen({ title, description, command, footer }: ModeScreenPr
     <Box flexDirection="column" paddingX={1}>
       <Box justifyContent="space-between">
         <Text bold>English OS 2.0</Text>
-        <Text color="gray">{todayStr}</Text>
+        <Text color={theme.secondary}>{todayStr}</Text>
       </Box>
 
       <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor={theme.secondary}>
@@ -24,7 +24,7 @@ export function ModeScreen({ title, description, command, footer }: ModeScreenPr
           {title}
         </Text>
         <Text>{description}</Text>
-        <Text color={theme.focus}>Use {command} from your terminal for the current command flow.</Text>
+        <Text color={theme.focus}>Use {command} directly inside the TUI command line for the current command flow.</Text>
       </Box>
 
       <Box marginTop={1}>

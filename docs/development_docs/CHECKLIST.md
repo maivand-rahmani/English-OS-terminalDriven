@@ -1,4 +1,14 @@
-# Development Checklist
+# English OS 2.0 — Development Checklist
+
+> ## 🟢 V1.0: Complete ✓
+> All V1.0 system engine features are implemented and verified.
+> V1.0 Acceptance criteria (Section 23) are fully met.
+
+> ## 🟡 V2.0: Active Development
+> V2.0 transforms English OS from a lesson runner into a programmable adaptive language-learning operating system.
+> See Section 24 for the full V2.0 plan.
+
+---
 
 Use this checklist as the implementation tracker for English OS 2.0.
 
@@ -379,7 +389,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Developer docs explain AI provider (docs/dev/AI_PROVIDER.md).
 - [x] Developer docs explain testing (docs/dev/TESTING.md).
 
-## 23. V1.0 Acceptance
+## 23. V1.0 Acceptance (Complete ✓)
 
 - [x] First run creates local data files.
 - [x] `eng` opens dashboard.
@@ -404,27 +414,994 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 ## 24. V2 Curriculum And Resources
 
-- [ ] Create full A2 grammar pack.
-- [ ] Create full B1 grammar pack.
-- [ ] Create full B2 grammar pack.
-- [ ] Create full C1 grammar pack.
-- [ ] Create full C2 grammar pack.
-- [ ] Create A2-C2 vocabulary packs.
-- [ ] Create developer English vocabulary pack.
-- [ ] Create speaking prompt packs.
-- [ ] Create writing prompt packs.
-- [ ] Create listening resource packs.
-- [ ] Add external resource schema.
-- [ ] Add resource quality fields: source, CEFR, duration, transcript, task type.
-- [ ] Add resource scheduling into daily plans.
-- [ ] Add CEFR coverage dashboard.
-- [ ] Add content authoring template.
-- [ ] Add content QA checks for duplicate IDs.
-- [ ] Add content QA checks for missing checklists.
-- [ ] Add content QA checks for missing production tasks.
-- [ ] Add content QA checks for weak or missing examples.
-- [ ] Add pack update migration tests.
-- [ ] Add resource recommendation tests.
+## English OS 2.0 — Master Architecture Plan
 
+> From a lesson runner → to a programmable adaptive language-learning operating system.
+
+---
+
+## Strategic Vision
+
+English OS V2 is not a traditional language-learning app.
+
+It is:
+
+* a curriculum engine
+* a concept-driven learning system
+* an adaptive planner
+* a knowledge graph
+* a modular content platform
+* an AI-augmented educational operating system
+
+The goal is NOT:
+
+* flashy gamification
+* infinite AI chats
+* random exercises
+* “Duolingo but terminal”
+
+The goal IS:
+
+* measurable mastery
+* scalable curriculum infrastructure
+* adaptive learning
+* high-quality educational architecture
+* long-term knowledge retention
+* modular extensibility
+
+---
+
+## Core Architectural Philosophy
+
+### V1 Mental Model
+
+Lesson → Completion → Progress
+
+This is shallow progress tracking.
+
+---
+
+### V2 Mental Model
+
+Concept → Mastery → Retention → Adaptation
+
+Lessons become:
+
+* delivery vehicles
+* containers
+* interfaces to concepts
+
+The system must understand:
+
+* what the learner knows
+* what the learner struggles with
+* what is forgotten
+* what is prerequisite knowledge
+* what should be reviewed next
+
+---
+
+## V2 System Architecture
+
+```txt
+┌──────────────────────────────┐
+│        CONTENT PACKS         │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│       CONTENT REGISTRY       │
+│ lessonsById                  │
+│ conceptsById                 │
+│ exercisesByConcept           │
+│ lessonsByTrack               │
+│ lessonsByLevel               │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│        CONCEPT GRAPH         │
+│ prerequisite edges           │
+│ reinforcement edges          │
+│ contrast relationships       │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│       ADAPTIVE PLANNER       │
+│ mastery gaps                 │
+│ forgetting prediction        │
+│ spaced repetition            │
+│ weak skill targeting         │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│    AI ENHANCED EXERCISES     │
+│ semantic validation          │
+│ adaptive difficulty          │
+│ dynamic generation           │
+└──────────────────────────────┘
+```
+
+---
+
+## Phase Map
+
+| Phase | Name                     | Priority     | Goal                                |
+| ----- | ------------------------ | ------------ | ----------------------------------- |
+| 1     | Foundation Stabilization | � Critical  | Make architecture scalable          |
+| 2     | Concept System           | � Critical  | Replace lesson-centric logic        |
+| 3     | Curriculum Production    | � Critical  | Build actual educational content    |
+| 4     | Planner Intelligence     | � High      | Adaptive scheduling                 |
+| 5     | AI Validation            | � High      | Semantic correctness checking       |
+| 6     | Resource System          | ⚡ Medium     | Listening/video/article integration |
+| 7     | Analytics & Calibration  | ⚡ Medium     | Real mastery tracking               |
+| 8     | Authoring Ecosystem      | � Long-term | Multi-author curriculum creation    |
+
+---
+
+## ✅ Phase 1 — Foundation Stabilization
+
+## Objective
+
+Transform the architecture from:
+
+```txt
+disk-scanned static content
+```
+
+into:
+
+```txt
+indexed scalable content infrastructure
+```
+
+---
+
+### 1.1 Build Content Registry
+
+## Goal
+
+Eliminate O(n) full content scans.
+
+---
+
+## Required Structures
+
+```ts
+class ContentRegistry {
+  packsById
+  lessonsById
+  conceptsById
+  lessonsByTrack
+  lessonsByLevel
+  lessonsByConcept
+  exercisesByLesson
+}
+```
+
+---
+
+## Checklist
+
+* [x] Create in-memory registry
+* [x] Load once at startup
+* [x] Rebuild on import/remove
+* [ ] Add lazy loading (deferred — lightweight build is fast enough for CLI startup)
+* [x] Add cache invalidation (staleness check via packRegistry.ts)
+* [x] Add startup index generation
+* [x] Add integrity verification (integrityCheck method)
+* [x] Add duplicate ID protection (packId must match manifest.id)
+* [x] Add registry serialization (toSnapshot + saveRegistryToCache)
+
+---
+
+### 1.2 Add Pack Registry
+
+## Goal
+
+Fast startup + metadata indexing.
+
+---
+
+## registry.json
+
+```json
+{
+  "packs": [],
+  "lessonCounts": {},
+  "tracks": {},
+  "levels": {}
+}
+```
+
+---
+
+## Checklist
+
+* [x] Auto-generate registry (serialized from ContentRegistry)
+* [x] Update on import/remove (rebuild after import in content.ts)
+* [x] Track installed versions
+* [x] Track pack dependencies (stored in registry snapshot)
+* [x] Track lesson totals
+* [ ] Track concept coverage (waiting on Phase 2 concept system)
+
+---
+
+### 1.3 Circular Dependency Detection
+
+## Goal
+
+Prevent invalid prerequisite graphs.
+
+---
+
+## Tasks
+
+* [x] DFS cycle detection (3-color algorithm in dependencyCheck.ts)
+* [x] Cross-pack dependency checks (detectCrossPackDeps with pack-level analysis)
+* [x] Missing concept validation (placeholder via detectMissingConcepts with knownConceptIds set)
+* [x] Missing prerequisite detection (detectMissingPrereqs via graph edge analysis)
+* [x] Warning vs error classification (cycles→error, missing/cross-pack→warning)
+
+---
+
+### 1.4 Controlled Vocabulary System
+
+## Goal
+
+Replace free-form tags.
+
+---
+
+## Example
+
+```txt
+grammar/verb-tense/present-simple
+function/self-introduction
+topic/travel
+vocabulary/workplace
+```
+
+---
+
+## Checklist
+
+* [x] Create taxonomy registry (TaxonomyRegistry class with CRUD + indexing)
+* [x] Add normalized IDs (Map-based, case-sensitive canonical IDs)
+* [x] Add parent-child hierarchy (getChildren/getParent/getAncestors/getDescendants/getRoots)
+* [x] Add aliases/synonyms (resolveAlias with first-registered-wins)
+* [x] Add validation rules (orphan detection, self-reference, cycle detection)
+* [x] Add topic search indexing (indexLesson/indexAllLessons with tag→taxonomy matching)
+* [x] Add topic analytics (getTopicCoverage/getUncoveredTopics/getUntaggedLessons)
+
+---
+
+## Phase 2 — Concept System
+
+## Objective
+
+Move from lessons → concepts.
+
+This is the pivotal architectural transition.
+
+---
+
+### 2.1 Create Concept Graph
+
+## Concept Schema
+
+```ts
+{
+  id,
+  name,
+  taxonomy,
+  level,
+  prerequisites,
+  reinforces,
+  contrasts,
+  difficulty
+}
+```
+
+---
+
+## Checklist
+
+* [ ] Create Concept schema
+* [ ] Create concept registry
+* [ ] Add prerequisite edges
+* [ ] Add reinforcement edges
+* [ ] Add relationship validation
+* [ ] Add graph traversal utilities
+* [ ] Add topological ordering
+* [ ] Add concept lookup APIs
+
+---
+
+### 2.2 Add Lesson ↔ Concept Mapping
+
+## Goal
+
+Lessons should cover concepts.
+
+NOT merely exist independently.
+
+---
+
+## Example
+
+```json
+{
+  "concepts": [
+    "grammar/present-simple",
+    "function/routines"
+  ]
+}
+```
+
+---
+
+## Checklist
+
+* [ ] Add concepts field to lessons
+* [ ] Validate concept existence
+* [ ] Index lessons by concept
+* [ ] Add concept coverage metrics
+* [ ] Add concept density analysis
+
+---
+
+### 2.3 Mastery Tracking
+
+## Goal
+
+Track real knowledge.
+
+---
+
+## Example
+
+```json
+{
+  "concept": "grammar/present-perfect",
+  "mastery": 0.74,
+  "confidence": 0.62,
+  "forgettingRisk": 0.48
+}
+```
+
+---
+
+## Checklist
+
+* [ ] Add mastery scores
+* [ ] Add confidence scores
+* [ ] Add decay logic
+* [ ] Add retention modeling
+* [ ] Add per-concept history
+* [ ] Add review urgency scoring
+
+---
+
+## Phase 3 — Curriculum Production
+
+## Objective
+
+Build actual educational infrastructure.
+
+Currently:
+
+```txt
+The engine exists.
+The school does not.
+```
+
+---
+
+### 3.1 Build Curriculum Blueprint
+
+## CEFR Structure
+
+```txt
+A1
+A2
+B1
+B2
+C1
+C2
+```
+
+Each level needs:
+
+* grammar concepts
+* vocabulary domains
+* communication functions
+* listening objectives
+* speaking objectives
+* writing objectives
+
+---
+
+## Checklist
+
+* [ ] Create CEFR roadmap
+* [ ] Define concept ordering
+* [ ] Define level boundaries
+* [ ] Define progression requirements
+* [ ] Define review intervals
+* [ ] Define skill weighting
+
+---
+
+### 3.2 Create Lesson Standards
+
+## Every lesson must include
+
+* explanation
+* examples
+* checklist
+* minimum exercises
+* production task
+* review hooks
+* concept coverage
+* difficulty distribution
+
+---
+
+## Checklist
+
+* [ ] Minimum 5 exercises
+* [ ] Minimum 3 examples
+* [ ] Required production task
+* [ ] Required common mistakes
+* [ ] Required concept references
+* [ ] Required estimated duration
+* [ ] Required difficulty spread
+
+---
+
+### 3.3 Build Exercise Templates
+
+## Templates
+
+* grammar drill
+* transformation
+* translation
+* comprehension
+* listening
+* pronunciation
+* speaking
+* writing
+
+---
+
+## Checklist
+
+* [ ] Create reusable templates
+* [ ] Add difficulty metadata
+* [ ] Add concept metadata
+* [ ] Add validation metadata
+* [ ] Add answer alternatives
+* [ ] Add distractor support
+
+---
+
+## Phase 4 — Planner Intelligence
+
+## Objective
+
+Replace primitive lesson selection.
+
+---
+
+### 4.1 Adaptive Planner
+
+## Inputs
+
+* mastery
+* confidence
+* forgetting risk
+* weak skills
+* recent mistakes
+* learner goals
+* available time
+
+---
+
+## Planner Pipeline
+
+```txt
+1. Calculate concept gaps
+2. Predict forgetting risk
+3. Prioritize weak concepts
+4. Respect prerequisites
+5. Select lessons/resources
+6. Generate balanced session
+7. Schedule review
+```
+
+---
+
+## Checklist
+
+* [ ] Add prerequisite enforcement
+* [ ] Add mastery-aware planning
+* [ ] Add review prioritization
+* [ ] Add interleaving
+* [ ] Add session balancing
+* [ ] Add fatigue control
+* [ ] Add learning goal weighting
+* [ ] Add streak-independent scheduling
+
+---
+
+### 4.2 Difficulty Calibration
+
+## Goal
+
+Avoid:
+
+* content too easy
+* content too hard
+* repetitive drills
+
+---
+
+## Checklist
+
+* [ ] Add exercise difficulty
+* [ ] Track success rate
+* [ ] Track response time
+* [ ] Add adaptive difficulty scaling
+* [ ] Add challenge targeting
+
+---
+
+## Phase 5 — AI Validation & Generation
+
+## Objective
+
+Use AI where deterministic systems fail.
+
+NOT everywhere.
+
+---
+
+### 5.1 Semantic Validation
+
+## AI should validate
+
+* rewrite
+* translation
+* writing
+* speaking
+* free-answer
+
+---
+
+## Deterministic systems should validate
+
+* multiple choice
+* exact grammar drills
+* constrained fill blanks
+
+---
+
+## Checklist
+
+* [ ] Add semantic rewrite evaluation
+* [ ] Add translation equivalence checking
+* [ ] Add grammar-aware scoring
+* [ ] Add typo tolerance
+* [ ] Add semantic similarity scoring
+* [ ] Add confidence thresholds
+
+---
+
+### 5.2 AI Exercise Generation
+
+## AI can generate
+
+* examples
+* distractors
+* fill blanks
+* rewrite prompts
+* vocabulary drills
+* conversation prompts
+
+---
+
+## Checklist
+
+* [ ] Generate MCQ distractors
+* [ ] Generate examples
+* [ ] Generate paraphrases
+* [ ] Generate practice variants
+* [ ] Generate review exercises
+* [ ] Add human review pipeline
+
+---
+
+## Phase 6 — Resource System
+
+## Objective
+
+Integrate external learning materials.
+
+---
+
+### 6.1 Resource Schema
+
+```ts
+{
+  id,
+  type,
+  title,
+  url,
+  transcript,
+  level,
+  concepts,
+  duration
+}
+```
+
+---
+
+## Resource Types
+
+* YouTube
+* article
+* podcast
+* audio
+* transcript
+* dialogue
+* pronunciation sample
+
+---
+
+## Checklist
+
+* [ ] Create Resource schema
+* [ ] Create resource packs
+* [ ] Add lesson-resource mapping
+* [ ] Add transcript support
+* [ ] Add listening exercises
+* [ ] Add resource indexing
+* [ ] Add watch/read scheduling
+
+---
+
+## Phase 7 — Analytics & Retention
+
+## Objective
+
+Measure actual learning.
+
+---
+
+### 7.1 Spaced Repetition Engine
+
+## Move beyond fixed intervals.
+
+Need:
+
+* ease factor
+* forgetting curve
+* adaptive intervals
+* confidence modeling
+
+---
+
+## Checklist
+
+* [ ] Add repetition count
+* [ ] Add recall quality scores
+* [ ] Add interval scaling
+* [ ] Add forgetting prediction
+* [ ] Add concept review queue
+
+---
+
+### 7.2 Learning Analytics
+
+## Metrics
+
+* concept mastery
+* failure frequency
+* response speed
+* confidence trends
+* retention trends
+* curriculum bottlenecks
+
+---
+
+## Checklist
+
+* [ ] Build analytics pipeline
+* [ ] Add concept heatmaps
+* [ ] Add weak area detection
+* [ ] Add trend visualization
+* [ ] Add curriculum diagnostics
+
+---
+
+## Phase 8 — Authoring Ecosystem
+
+## Objective
+
+Enable scalable curriculum production.
+
+---
+
+### ✍️ 8.1 Content Authoring System
+
+## Needs
+
+* author tooling
+* lesson templates
+* validation UI
+* curriculum review
+* pack publishing
+
+---
+
+## Checklist
+
+* [ ] Create lesson generator
+* [ ] Create schema editor
+* [ ] Create preview tooling
+* [ ] Create validation dashboard
+* [ ] Create author guidelines
+* [ ] Create review workflow
+
+---
+
+### ✍️ 8.2 Content Quality Gates
+
+## Automatic checks
+
+* missing explanations
+* insufficient examples
+* low exercise count
+* invalid concepts
+* duplicate content
+* difficulty imbalance
+
+---
+
+## Checklist
+
+* [ ] Add quality validator
+* [ ] Add content scoring
+* [ ] Add educational heuristics
+* [ ] Add duplicate detection
+* [ ] Add readability checks
+
+---
+
+## Schema Refactor Plan
+
+# Lesson Schema V2
+
+```ts
+{
+  id,
+  title,
+  level,
+  track,
+  concepts,
+  topics,
+  estimatedMinutes,
+  difficulty,
+  explanation,
+  examples,
+  exercises,
+  productionTask,
+  resources,
+  reviewHooks,
+  metadata
+}
+```
+
+---
+
+# Exercise Schema V2
+
+```ts
+{
+  id,
+  type,
+  concepts,
+  difficulty,
+  prompt,
+  answers,
+  validation,
+  explanation,
+  hints,
+  skillWeights,
+  aiValidation
+}
+```
+
+---
+
+## Recommended Folder Architecture
+
+```txt
+content/
+  packs/
+    core-a1/
+    core-a2/
+    grammar-b1/
+    listening-b2/
+
+  registry/
+    packs.json
+    concepts.json
+    taxonomy.json
+
+  resources/
+    youtube/
+    podcasts/
+    dialogues/
+
+  concepts/
+    grammar/
+    vocabulary/
+    functions/
+```
+
+---
+
+## Critical Architectural Rules
+
+## NEVER
+
+* tie progress to lessons only
+* use free-form tags at scale
+* rely purely on string comparison
+* make AI responsible for pedagogy
+* scan entire disk repeatedly
+* allow uncontrolled metadata
+
+---
+
+## ALWAYS
+
+* track concept mastery
+* validate curriculum structure
+* normalize taxonomy
+* separate deterministic vs AI logic
+* preserve modular pack architecture
+* treat lessons as concept containers
+
+---
+
+## Immediate Execution Order
+
+## Infrastructure
+
+* [x] ContentRegistry
+* [x] pack registry
+* [x] taxonomy system
+* [ ] concept schema
+* [ ] concept indexing
+
+---
+
+## Curriculum Core
+
+* [ ] CEFR roadmap
+* [ ] concept graph
+* [ ] lesson standards
+* [ ] exercise standards
+* [ ] prerequisite system
+
+---
+
+
+## Planner Evolution
+
+* [ ] mastery tracking
+* [ ] prerequisite-aware planner
+* [ ] review prioritization
+* [ ] adaptive difficulty
+
+---
+
+
+## AI Systems
+
+* [ ] semantic validation
+* [ ] rewrite evaluation
+* [ ] translation evaluation
+* [ ] exercise generation
+
+---
+
+
+## Scaling Layer
+
+* [ ] analytics
+* [ ] author tooling
+* [ ] quality gates
+* [ ] resource ecosystem
+* [ ] publishing system
+
+---
+
+## Final Vision
+
+English OS V2 should eventually become:
+
+```txt
+A programmable adaptive language-learning infrastructure
+```
+
+NOT:
+
+```txt
+A prettier flashcard app
+```
+
+The differentiator is NOT AI.
+
+The differentiator is:
+
+* concept architecture
+* curriculum intelligence
+* adaptive planning
+* educational systems design
+* scalable content infrastructure
+
+AI is an enhancement layer.
+
+The architecture is the actual product.
+
+---
+
+## Final Strategic Priority Ranking
+
+| System                | Importance |
+| --------------------- | ---------- |
+| Concept Graph         | � 10/10   |
+| Content Registry      | � 10/10   |
+| Curriculum Production | � 10/10   |
+| Controlled Taxonomy   | � 9.5/10  |
+| Adaptive Planner      | � 9.5/10  |
+| Semantic Validation   | � 9/10    |
+| Resource System       | � 8/10    |
+| Analytics             | ⚡ 7.5/10   |
+| Authoring Tools       | ⚡ 7/10     |
+| Gamification          | ❄️ 2/10    |
+
+---
+
+## ✅ Definition of Success
+
+The system succeeds when:
+
+* lessons are modular
+* concepts are measurable
+* planning is adaptive
+* review is intelligent
+* curriculum scales cleanly
+* AI enhances rather than replaces pedagogy
+* new packs can be installed safely
+* learners receive the right challenge at the right time
+
+At that point English OS stops being:
+
+```txt
+a CLI English project
+```
+
+and becomes:
+
+```txt
+an educational operating system
+```
 
 

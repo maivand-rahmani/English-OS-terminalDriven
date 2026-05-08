@@ -2,6 +2,10 @@
 
 This document explains how English OS calculates skill scores, tracks progress, and maps scores to CEFR levels. The scoring system is deterministic and transparent. You can always see why your score changed.
 
+> **V2.0 Update**: V2.0 adds concept-level mastery tracking, confidence scores, 
+> forgetting risk prediction, and an SM-2 style spaced repetition engine.
+> V1.0 skill scoring (0-100 per track) is fully retained and supplemented by concept mastery.
+
 ## Skill Score Model
 
 Each of the five skills has a score from 0 to 100:
@@ -148,6 +152,118 @@ New learners start with conservative defaults:
 ```
 
 These defaults assume minimal prior study. The app does not pretend you are advanced before evidence exists.
+
+## V2.0 Concept Mastery
+
+V2.0 introduces concept-level mastery tracking. Each concept has:
+
+```json
+{
+  "concept": "grammar/verb-tense/present-perfect",
+  "mastery": 0.74,
+  "confidence": 0.62,
+  "forgettingRisk": 0.48,
+  "lastReviewed": "2026-05-01T10:30:00Z",
+  "reviewCount": 5,
+  "successCount": 4,
+  "failCount": 1
+}
+```
+
+### Mastery Score (0.0-1.0)
+
+Mastery represents the estimated knowledge level:
+- 0.0-0.3: New/struggling
+- 0.3-0.6: Developing
+- 0.6-0.8: Competent
+- 0.8-0.95: Proficient
+- 0.95-1.0: Mastered
+
+Mastery is calculated from: exercise accuracy, review performance, output quality, and time since last practice.
+
+### Confidence Score (0.0-1.0)
+
+Confidence measures how reliable the mastery estimate is:
+- Low confidence (0.0-0.3): Not enough data points
+- Medium (0.3-0.7): Some evidence
+- High (0.7-1.0): Strong evidence across multiple contexts
+
+### Forgetting Risk (0.0-1.0)
+
+Forgetting risk predicts how likely the learner is to forget:
+- < 0.3: Low risk, recently reviewed
+- 0.3-0.6: Medium risk, due for review
+- > 0.6: High risk, needs immediate review
+
+Forgetting risk increases based on: days since last review, number of previous failures, concept difficulty, and learner's overall retention trend.
+
+## V2.0 Spaced Repetition Engine
+
+V2.0 replaces fixed review intervals with an SM-2 inspired algorithm:
+
+### Review Workflow
+
+1. A concept is due for review
+2. Learner is prompted to recall or apply the concept
+3. Quality of recall is scored (0-5):
+   - 5: Perfect recall, instant response
+   - 4: Correct after some hesitation
+   - 3: Correct with difficulty
+   - 2: Incorrect but remembered after seeing answer
+   - 1: Incorrect but familiar
+   - 0: Complete forget
+
+### Interval Calculation
+
+```typescript
+function calculateNextInterval(repetitions: number, quality: number, easeFactor: number): {
+  interval: number,    // Days until next review
+  easeFactor: number,  // Updated ease factor
+  repetitions: number  // Updated repetition count
+} {
+  if (quality < 3) {
+    // Reset: concept needs reteaching
+    return { interval: 1, easeFactor: Math.max(1.3, easeFactor - 0.2), repetitions: 0 }
+  }
+  
+  if (repetitions === 0) {
+    return { interval: 1, easeFactor, repetitions: 1 }
+  }
+  if (repetitions === 1) {
+    return { interval: 6, easeFactor, repetitions: 2 }
+  }
+  
+  const newEaseFactor = Math.max(1.3, easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)))
+  const interval = Math.round(6 * Math.pow(newEaseFactor / 100, repetitions - 1))
+  
+  return { interval, easeFactor: newEaseFactor, repetitions: repetitions + 1 }
+}
+```
+
+### Review Queue Prioritization
+
+Review items are prioritized by:
+1. Forgetting risk (highest first)
+2. Due date (overdue items first)
+3. Concept prerequisites (foundational concepts first)
+4. Learner's available time
+
+For complete details, see the Concept Graph and Adaptive Planner documentation.
+
+## V2.0 Mastery vs V1.0 Skill Scores
+
+V1.0 and V2.0 scoring coexist:
+
+| Dimension | V1.0 | V2.0 |
+|-----------|------|------|
+| Granularity | 5 skill tracks | Per-concept |
+| Range | 0-100 | 0.0-1.0 |
+| Changes | +1 to +5 per action | Gradual Bayesian update |
+| Purpose | Quick progress signal | Precision mastery model |
+| Display | Skill bars, CEFR levels | Heatmap, mastery graph |
+
+V1.0 scores remain the primary user-facing progress indicator.
+V2.0 mastery powers the adaptive planner and spaced repetition.
 
 ## Topic Completion
 

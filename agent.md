@@ -4,7 +4,7 @@
 
 English OS 2.0 is a fully terminal-driven English learning system. It should feel like a focused personal operating system for learning English: structured, stylish, fast, and useful every day.
 
-Version 1.0 must deliver the full learning system engine, not a thin demo. Version 2.0 will focus on scaling the actual lesson library, resource database, and curated CEFR learning paths.
+Version 1.0 delivered the full learning system engine — complete and verified. Version 2.0 is now in active development: transforming the engine into a concept-driven, adaptive, curriculum-rich educational operating system.
 
 The product teaches through five independent CEFR-aligned tracks:
 
@@ -40,9 +40,9 @@ The system must reduce confusion. The learner should always know:
 
 ## Release Strategy
 
-### V1.0: Full System Engine
+### V1.0: Full System Engine (Complete ✓)
 
-V1.0 is responsible for the complete app platform:
+V1.0 delivered the complete app platform:
 
 - Full-screen terminal dashboard.
 - Direct command system.
@@ -58,27 +58,39 @@ V1.0 is responsible for the complete app platform:
 - Weekly review.
 - Scoring and weak-spot detection.
 - Content-pack import, validation, listing, and lookup.
-- Empty-library states when no lesson pack is installed.
+- Empty-library states when no lesson pack is installed (all complete).
 
-V1.0 may use internal fixtures for tests, but it must not present itself as a curriculum release. Its job is to make the system ready for serious content packs.
+V1.0 used internal fixtures for tests, but did not present itself as a curriculum release. Its job was to make the system ready for serious content packs.
 
-### V2.0: Lessons, Resources, And Curriculum Depth
+### V2.0: Concept-Driven Learning OS (Active Development)
 
-V2.0 is responsible for content expansion:
+V2.0 is now in active development. The transformation follows 8 phases:
 
-- Full A2-C2 lesson packs.
-- Grammar lessons with deep examples and drills.
-- Vocabulary packs by CEFR, topic, frequency, collocation, and developer context.
-- Speaking prompt packs.
-- Writing prompt packs.
-- Listening resource packs.
-- External resources such as videos, podcasts, articles, documentation, and exercises.
-- CEFR coverage dashboards.
-- Resource scheduling inside daily plans.
-- Content authoring templates.
-- Content QA and review workflows.
+#### Phase 1: Foundation Stabilization
+Content Registry, Pack Registry, Circular Dependency Detection, Controlled Vocabulary
 
-The v1.0 architecture must make v2.0 possible without rewriting commands, scoring, or TUI screens.
+#### Phase 2: Concept System
+Concept Graph, Lesson↔Concept Mapping, Mastery Tracking
+
+#### Phase 3: Curriculum Production
+CEFR Blueprint, Lesson Standards, Exercise Templates, Full A2-C2 Curriculum
+
+#### Phase 4: Planner Intelligence
+Adaptive Planner, Prerequisite Enforcement, Mastery-Aware Scheduling, Difficulty Calibration
+
+#### Phase 5: AI Validation & Generation
+Semantic Validation, AI Exercise Generation, Human Review Pipeline
+
+#### Phase 6: Resource System
+Resource Schema, Resource Packs, Lesson-Resource Mapping, Listening/Reading Scheduling
+
+#### Phase 7: Analytics & Retention
+Spaced Repetition Engine, Concept Mastery Analytics, Forgetting Prediction, Learning Trends
+
+#### Phase 8: Authoring Ecosystem
+Content Authoring Tools, Quality Gates, Publishing System, Multi-Author Workflow
+
+The v1.0 architecture was designed to make v2.0 possible without rewriting commands, scoring, or TUI screens. This is now being realized.
 
 ## Core Principles
 
@@ -226,7 +238,9 @@ AI can correct writing and store recurring mistakes.
 
 Curriculum should be stored as versioned local content files inside the project. Prefer JSON or TypeScript data modules validated by Zod.
 
-V1.0 must support content packs. A content pack is an installable directory or archive that contains a manifest, lessons, exercises, prompts, and optional resource metadata. The app must be able to validate and import a pack after release without changing application code.
+V1.0 supports content packs. V2.0 extends this with concept metadata, taxonomy validation, and resource packs.
+
+A content pack is an installable directory or archive that contains a manifest, lessons, exercises, prompts, and optional resource metadata. The app can validate and import a pack without changing application code.
 
 Recommended content pack structure:
 
@@ -243,6 +257,8 @@ pack-name/
   resources/
   reviews/
 ```
+
+**V2.0 additions:** Concept taxonomy files, concept graph metadata, resource packs with indexed external content, lesson-to-concept mappings.
 
 Recommended manifest:
 

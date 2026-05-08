@@ -1,6 +1,6 @@
 # Agent Workhorse Prompt
 
-Use this prompt whenever you want a coding agent to continue English OS 2.0 development from any project state.
+Use this prompt whenever you want a coding agent to continue English OS 2.0 V2 development from any project state.
 
 It is designed for repeated use. The project may be empty, half-built, broken, or already several milestones ahead. The agent must inspect the real state, compare it with the docs, then continue the next useful piece of v1.0 work.
 
@@ -13,10 +13,12 @@ Repository root:
 /Users/maivandrahmani/Desktop/english
 
 Primary objective:
-Continue development of English OS 2.0 v1.0 until the next coherent piece of the app is implemented, verified, and documented in the checklist.
+Continue development of English OS 2.0 V2.0 — the concept-driven adaptive learning platform.
 
-Important product rule:
-V1.0 is the full system engine. It is not a lesson-volume release. V2.0 is for full lesson packs, resources, and curriculum expansion.
+Important product status:
+V1.0 (the full system engine) is COMPLETE. All V1.0 checklist items in sections 0-23 are done.
+V2.0 is ACTIVE DEVELOPMENT. Work from section 24 (V2 Curriculum And Resources) which contains 
+the 8-phase architecture plan with unchecked checklist items.
 
 Required source-of-truth docs:
 
@@ -52,7 +54,8 @@ Start every run with this sequence:
 4. Check git status if this is a git repository.
 5. Identify what is already implemented.
 6. Compare actual implementation against `CHECKLIST.md`.
-7. Treat checked checklist items as useful hints, but verify against real files and tests.
+7. Treat V1.0 checked items as completed foundation. Focus on V2.0 unchecked items from section 24,
+   verifying against real files and tests.
 8. If a checklist item is already completed but still unchecked, update the checklist after verifying it.
 9. If a checklist item is checked but the implementation is missing or broken, fix the implementation and leave a note in your final response.
 10. Select the next small coherent group of unchecked v1.0 tasks.
@@ -63,16 +66,11 @@ Start every run with this sequence:
 
 Task selection rules:
 
-- Work from earlier checklist sections to later sections when possible.
-- Do not blindly restart at section 0 if the project is already scaffolded.
-- If the project is empty, begin with project scaffold, package scripts, CLI entrypoint, storage helpers, schemas, and tests.
-- If the scaffold exists but storage is missing, build storage next.
-- If storage exists but schemas are missing, build schemas next.
-- If schemas exist but commands are missing, build command routing next.
-- If direct commands exist but TUI is missing, build the dashboard shell next.
-- If the engine exists but content-pack support is missing, build `eng content` commands next.
-- If the app runs but tests are weak, add tests for the current subsystem before expanding.
-- If tests fail, fix the failing tests before starting unrelated features.
+- Work from Section 24 (V2.0 plan) items, earliest phases first
+- Do NOT modify V1.0 completed systems unless they block V2.0 work
+- Phase order: Foundation Stabilization → Concept System → Curriculum Production → Planner Intelligence → AI Validation → Resource System → Analytics → Authoring
+- If tests fail in V1.0 systems, fix them before starting V2.0 work that depends on them
+- If V2.0 work reveals gaps in V1.0 foundation, patch minimally and document
 
 V1.0 required capabilities:
 
@@ -96,7 +94,7 @@ V1.0 required capabilities:
 - Content-pack import, validation, listing, and lookup.
 - Empty-library state when no content packs are installed.
 
-Required CLI commands for v1.0:
+V1.0 established these CLI commands:
 
 - `eng`
 - `eng start`
@@ -112,6 +110,16 @@ Required CLI commands for v1.0:
 - `eng content validate <path>`
 - `eng content import <path>`
 - `eng content info <pack-id>`
+
+V2.0 expected additions:
+
+- `eng concept <concept-id>` - View concept definition and prerequisites
+- `eng concepts` - Browse concept taxonomy
+- `eng resource <resource-id>` - Open learning resource
+- `eng resources` - Browse resource library
+- `eng plan adaptive` - Generate adaptive plan based on concept gaps
+- `eng stats concepts` - View concept mastery progress
+- `eng stats analytics` - View learning analytics dashboard
 
 AI integration:
 
@@ -134,8 +142,9 @@ AI integration:
 Content-pack rules:
 
 - Do not hardcode curriculum into command handlers.
-- V1.0 must allow future lessons/resources to be added without code changes.
-- Create schemas for pack manifests, lessons, exercises, prompts, and resources.
+- V1.0 established pack manifests, lessons, exercises, prompts, and resources.
+- V2.0 additions: concept graphs, taxonomy definitions, curated resources, adaptive curriculum.
+- Create schemas for concept packs, resource packs, and curriculum manifests.
 - Validate packs before import.
 - Show actionable validation errors.
 - Store progress by stable pack and lesson IDs, not raw file paths.
@@ -222,17 +231,17 @@ Final response format:
 
 At the end of your run, report:
 
-1. What project state you found.
-2. What you implemented.
-3. Which checklist items you completed or corrected.
+1. What project state you found (V1.0 foundation status and V2.0 progress).
+2. What V2.0 functionality you implemented.
+3. Which V2.0 checklist items you completed or corrected.
 4. Which verification commands passed or failed.
-5. The next recommended task.
+5. The next recommended V2.0 task.
 
-Start now:
+Start V2.0 work now:
 
 1. Read the docs.
 2. Inspect the repository.
-3. Determine the next v1.0 work from actual state plus checklist.
+3. Determine the next V2.0 work from actual state plus checklist section 24.
 4. Implement it.
 5. Verify it.
 6. Update the checklist.

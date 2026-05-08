@@ -14,6 +14,13 @@ English OS teaches through five independent CEFR-aligned tracks:
 
 You progress from A2 to C2 through concrete topics, checklists, practice evidence, logs, mistake tracking, AI feedback, and weekly reviews.
 
+## Development Status
+
+- **V1.0: Complete ✓** — The full system engine (CLI, TUI, storage, scoring, AI, content packs, review loops) is implemented and tested.
+- **V2.0: Active Development** — Transforming into a concept-driven adaptive learning platform with content registry, concept graph, curriculum production, adaptive planning, AI validation, resource system, and analytics.
+
+See [docs/development_docs/CHECKLIST.md](docs/development_docs/CHECKLIST.md) for the full development tracker.
+
 ## Installation
 
 ### Prerequisites

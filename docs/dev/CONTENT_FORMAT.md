@@ -2,6 +2,10 @@
 
 This document describes how to create content packs for English OS. Content packs contain lessons, exercises, and resources that learners study. They can be shared, versioned, and imported without changing the application code.
 
+> **V2.0 Update**: Content packs now support concept-based learning, controlled taxonomy tags,
+> external resources, and V2 exercise schemas with difficulty metadata and AI validation.
+> All V1.0 content formats remain valid. V2.0 fields are optional for backward compatibility.
+
 ## Content Pack Structure
 
 A content pack is a directory with this structure:
@@ -183,6 +187,36 @@ Each lesson is a JSON file with this structure:
 |-------|------|-------------|
 | `productionTask` | object | Speaking or writing output task |
 
+## V2.0 Lesson Fields (Optional Additions)
+
+V2.0 lessons add concept references for the Concept Graph:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `concepts` | array | Concept IDs covered by this lesson |
+| `difficulty` | number | Lesson difficulty 1-10 |
+| `reviewHooks` | array | Related topics for review integration |
+
+### Example V2.0 Lesson Fragment
+
+```json
+{
+  "id": "b1-present-perfect",
+  "title": "Present Perfect Tense",
+  "level": "B1",
+  "track": "grammar",
+  "concepts": ["grammar/verb-tense/present-perfect", "grammar/time-expressions", "function/experience"],
+  "difficulty": 5,
+  "reviewHooks": ["past-simple-contrast", "time-expression-review"],
+  "estimatedMinutes": 25,
+  "metadata": {
+    "author": "English OS Team",
+    "reviewed": true,
+    "qualityScore": 4.5
+  }
+}
+```
+
 ## Explanation Object
 
 ```json
@@ -325,6 +359,42 @@ Free answer exercises do not have a single correct answer. The explanation provi
 }
 ```
 
+## V2 Exercise Schema
+
+V2.0 introduces an extended exercise schema with concept mapping, difficulty, and AI validation support:
+
+```json
+{
+  "id": "ex-1",
+  "type": "fill-blank",
+  "concepts": ["grammar/verb-tense/present-perfect"],
+  "difficulty": 4,
+  "prompt": "I _____ (live) here since 2020.",
+  "answers": ["have lived", "'ve lived"],
+  "validation": "exact",
+  "explanation": "Use Present Perfect with 'since' for actions continuing to now",
+  "hints": ["Think about actions that started in the past and continue"],
+  "hintLevel": "B1",
+  "skillWeights": { "grammar": 1.0 },
+  "aiValidation": false
+}
+```
+
+### V2 Exercise Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `concepts` | array | No | Concept IDs this exercise tests |
+| `difficulty` | number | No | Difficulty 1-10 for adaptive calibration |
+| `answers` | array | Yes* | Array of acceptable answers (replaces single `answer`) |
+| `validation` | string | No | Validation mode: 'exact', 'includes', 'semantic', 'regex' |
+| `hints` | array | No | Progressive hints shown on wrong attempts |
+| `hintLevel` | string | No | CEFR level for hint language |
+| `aiValidation` | boolean | No | Use AI for semantic validation (default: false) |
+| `distractors` | array | No | Wrong answer options for MCQ generation |
+
+*Note: V1.0 single `answer` field is still accepted. V2.0 prefers `answers` array for multiple acceptable variants.
+
 ## Production Tasks
 
 Production tasks are larger output activities that appear at the end of lessons:
@@ -373,6 +443,92 @@ Production tasks are larger output activities that appear at the end of lessons:
   ]
 }
 ```
+
+## Resource System (V2.0)
+
+V2.0 introduces external learning resources that can be scheduled into daily plans:
+
+### Resource Pack Structure
+
+```
+pack-name/
+  resources/
+    youtube/
+    articles/
+    podcasts/
+    dialogues/
+```
+
+### Resource Schema
+
+```json
+{
+  "id": "yt-present-perfect-intro",
+  "type": "youtube",
+  "title": "Present Perfect - English with Lucy",
+  "url": "https://youtube.com/watch?v=...",
+  "transcript": "Optional transcript text...",
+  "level": "B1",
+  "concepts": ["grammar/verb-tense/present-perfect"],
+  "duration": 12,
+  "source": "YouTube",
+  "language": "en"
+}
+```
+
+### Resource Types
+
+- `youtube` - YouTube video with optional transcript
+- `article` - Web article or blog post
+- `podcast` - Audio podcast episode
+- `audio` - Standalone audio file
+- `transcript` - Text transcript for reading/listening
+- `dialogue` - Scripted dialogue for shadowing
+- `pronunciation` - Pronunciation sample
+
+### Lesson-Resource Mapping
+
+Lessons can reference resources:
+
+```json
+{
+  "id": "b1-present-perfect",
+  "resources": ["yt-present-perfect-intro", "article-present-perfect-guide"]
+}
+```
+
+## Controlled Taxonomy (V2.0)
+
+V2.0 replaces free-form tags with a controlled taxonomy hierarchy:
+
+### Taxonomy Format
+
+```
+grammar/verb-tense/present-simple
+grammar/verb-tense/present-perfect
+grammar/verb-tense/past-simple
+grammar/articles/definite
+grammar/articles/indefinite
+vocabulary/workplace/meetings
+vocabulary/workplace/emails
+function/self-introduction
+function/opinions
+topic/travel
+topic/technology
+```
+
+### Taxonomy Rules
+
+- Hierarchical with / separator
+- Minimum 2 levels, maximum 4 levels
+- Normalized to kebab-case
+- Aliases supported for search
+
+### Validation
+
+- Taxonomy terms must exist in registry
+- Terms cannot be created ad-hoc in lessons
+- Taxonomy registry bundled with packs
 
 ## Skill Weights
 

@@ -2,6 +2,10 @@
 
 This document explains how English OS integrates with AI providers for speaking feedback, writing corrections, and weekly reviews. The AI integration is optional. The app works fully without it.
 
+> **V2.0 Update**: V2.0 expands AI capabilities to include semantic validation of open-ended exercises,
+> AI-generated exercise content (distractors, examples, variants), and adaptive difficulty calibration.
+> All V1.0 AI features remain in place. V2.0 additions are gated behind feature flags.
+
 ## Provider Architecture
 
 English OS uses the Vercel AI SDK with an OpenAI-compatible provider. This approach:
@@ -446,6 +450,120 @@ Say 5 sentences about yesterday's work using Past Simple.
 - Allow timeouts (30 seconds recommended)
 - Retry once on transient failures
 - Fail gracefully, never block the learning flow
+
+## V2.0 Semantic Validation
+
+V2.0 uses AI where deterministic validation cannot work:
+
+### AI-Validated Exercise Types
+
+| Exercise Type | V1.0 Validation | V2.0 Validation |
+|---------------|-----------------|-----------------|
+| Multiple choice | Exact string match | Exact string match |
+| Fill blank | Exact string match | Includes matching + typo tolerance |
+| Rewrite | N/A | Semantic equivalence |
+| Translation | N/A | Translation accuracy |
+| Free answer | N/A | Semantic rubric scoring |
+| Speaking | AI feedback (optional) | AI fluency + grammar scoring |
+| Writing | AI correction (optional) | AI correction + CEFR estimation |
+
+### Semantic Validation Schema
+
+```json
+{
+  "exerciseId": "ex-rewrite-1",
+  "learnerAnswer": "The app was built by the team",
+  "expectedAnswer": "The application was built by the development team",
+  "validationType": "semantic",
+  "result": {
+    "correct": true,
+    "confidence": 0.92,
+    "feedback": "Correct meaning. Consider using 'application' for formal contexts.",
+    "issues": []
+  }
+}
+```
+
+### Validation Pipeline
+
+1. Deterministic check first (exact match, includes)
+2. If deterministic fails, fall through to AI validation
+3. AI returns correctness with confidence score
+4. Low confidence (< 0.7) defaults to "needs human review"
+5. Results cached per exercise-answer pair
+
+## V2.0 AI Exercise Generation
+
+AI can generate exercise content to supplement curated exercises:
+
+### Generation Capabilities
+
+| Task | Input | Output |
+|------|-------|--------|
+| Generate distractors | Correct answer + concept | Wrong answer options for MCQ |
+| Generate examples | Concept + CEFR level | 3-5 example sentences |
+| Generate paraphrases | Original sentence | Alternative formulations |
+| Generate variants | Exercise template | Similar exercises with different content |
+| Generate review exercises | Mistake patterns | Targeted review drills |
+
+### Prompt Design for Generation
+
+```typescript
+export function buildDistractorPrompt(
+  correctAnswer: string,
+  concept: string,
+  level: string
+): string {
+  return `You are an English teacher generating wrong answer options for a ${level} level exercise.
+  
+Correct answer: "${correctAnswer}"
+Concept: ${concept}
+
+Generate 3 plausible wrong answers that test real understanding:
+- Each must be a common learner mistake for this concept
+- Do NOT make them obviously wrong
+- Do NOT include the correct answer
+- Return as JSON array of strings
+
+Respond ONLY with valid JSON.`
+}
+```
+
+### Human Review Pipeline
+
+AI-generated content follows a review pipeline:
+1. Generated content is flagged as "AI-generated, unreviewed"
+2. Content is NOT used in learner-facing exercises until reviewed
+3. Human reviewer approves, edits, or rejects
+4. Approved content becomes part of the permanent exercise bank
+5. Generation-to-review ratio is tracked for quality metrics
+
+### Quality Thresholds
+
+- Distractor acceptance rate target: > 70%
+- Example acceptance rate target: > 80%
+- Review turnaround target: < 48 hours
+- Auto-accept after 5 consecutive approvals (same generator)
+
+## V2.0 Adaptive Difficulty
+
+### Difficulty Calibration
+
+AI helps calibrate exercise difficulty based on learner performance:
+
+1. Exercise has base difficulty (1-10)
+2. Learner's success rate on similar concepts is tracked
+3. If success rate > 80%, difficulty increases
+4. If success rate < 40%, difficulty decreases or prerequisite concept is surfaced
+5. AI can generate easier/harder variants of the same exercise
+
+### Challenge Targeting
+
+The optimal challenge zone is:
+- Success rate between 60-80%
+- If too easy (> 80%), boredom risk
+- If too hard (< 40%), frustration risk
+- AI adjusts by: simplifying language, adding hints, reducing distractor count
 
 ## Testing AI Integration
 

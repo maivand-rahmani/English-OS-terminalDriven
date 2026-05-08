@@ -2,14 +2,12 @@
 
 ## Goal
 
-Build English OS 2.0 as a polished terminal-native English learning system. Version 1.0 must be the complete product engine: terminal UI, learner data, progress, scoring, AI feedback, content-pack support, review loops, and command workflows.
-
-Version 1.0 is not a lesson-volume release. It is the full operating system for learning. Version 2.0 is where the lesson library, external resources, guided resource paths, and large CEFR curriculum packs become the main focus.
+Build English OS 2.0 as a programmable adaptive language-learning operating system. V1.0 built the complete system engine. V2.0 transforms it into a concept-driven, curriculum-rich educational platform.
 
 The implementation should deliver a complete learning loop:
 
 1. The learner opens `eng`.
-2. The app shows current status and today’s plan.
+2. The app shows current status and today's plan.
 3. The learner studies a lesson.
 4. The learner practices.
 5. The learner speaks or writes.
@@ -17,279 +15,118 @@ The implementation should deliver a complete learning loop:
 7. The app updates progress.
 8. The app recommends the next action.
 
+## Current Status
+
+### V1.0: Complete (May 2026)
+
+V1.0 delivered the full system engine:
+
+- Complete CLI + TUI application shell
+- Local JSON storage with Zod validation
+- 10 CLI commands + 4 content subcommands
+- 12 TUI screens with Ink/React
+- CEFR-aligned 5-track progress model
+- Daily plan generation with weak-skill targeting
+- Speaking + writing output modes with AI feedback
+- Mistake tracking, review scheduling, weekly summaries
+- Content pack architecture (import, validate, list, info)
+- 69 source files, 26 test files, full test coverage
+
 ## Release Strategy
 
-### V1.0: Full System Engine
+### V1.0: Full System Engine (Complete)
 
-V1.0 builds the whole English OS platform:
+V1.0 built the complete English OS platform with terminal app shell, command system, local learner database, CEFR progress model, topic/checklist engine, practice engine, speaking and writing flows, AI feedback, mistake tracking, daily planning, content-pack architecture, and validation tools. The system engine is complete and operational.
 
-- Complete terminal app shell.
-- Direct command system.
-- Local learner database.
-- CEFR and five-skill progress model.
-- Topic/checklist engine.
-- Practice engine.
-- Speaking and writing output flows.
-- AI feedback integration.
-- Mistake tracking.
-- Daily and weekly planning.
-- Content-pack architecture.
-- Content validation and import tools.
-- Documentation for adding lessons after v1.0.
+### V2.0: Concept-Driven Learning OS (Active Development)
 
-V1.0 may include small internal fixtures for automated tests, but it must not be framed as a curriculum product.
+V2.0 transforms the V1.0 system engine into a concept-driven adaptive learning platform:
 
-### V2.0: Curriculum, Lessons, And Resources
+- Replace lesson-centric architecture with concept-centric architecture
+- Build Content Registry for O(1) lookups instead of O(n) scans
+- Create Concept Graph with prerequisite/reinforcement edges
+- Produce real CEFR-aligned curriculum (A2-C2)
+- Build adaptive planner with mastery-aware scheduling
+- Add AI semantic validation for open-ended exercises
+- Integrate resource system (videos, articles, podcasts)
+- Build analytics pipeline for retention tracking
 
-V2.0 focuses on educational content depth:
-
-- Full A2-C2 lesson packs.
-- Resource library for grammar, vocabulary, listening, speaking, and writing.
-- Links to external videos, podcasts, articles, docs, and exercises.
-- Resource scheduling.
-- Lesson authoring workflow.
-- Content quality checks.
-- CEFR coverage dashboards.
-- Themed learning paths such as developer English, interviews, travel, daily life, and academic English.
-- Optional downloadable/importable community packs.
-
-## Product Scope For V1.0
+## V2.0 Product Scope
 
 ### In Scope
 
-- Node.js + TypeScript CLI.
-- Full-screen terminal UI with Ink.
-- Direct commands with Commander.
-- Local JSON persistence.
-- CEFR levels A2, B1, B2, C1, C2.
-- Five skill tracks: grammar, vocabulary, listening, speaking, writing.
-- Content-pack schema, registry, validation, import, and listing.
-- Topic checklists.
-- Daily plan generation.
-- Speaking transcript mode.
-- Writing feedback mode.
-- AI feedback through `@ai-sdk/openai-compatible`.
-- Progress and stats.
-- Mistake tracking.
-- Weekly review basics.
-- Unit tests and CLI smoke tests.
+- Content Registry with indexed lookups
+- Concept Graph with prerequisite/reinforcement edges
+- Controlled vocabulary taxonomy system
+- CEFR-aligned curriculum production (A2-C2)
+- Lesson-to-concept mapping
+- Mastery tracking with confidence scores
+- Adaptive daily planner
+- Difficulty calibration
+- AI semantic validation for open-ended exercises
+- AI exercise generation
+- Resource system (videos, articles, podcasts)
+- Spaced repetition engine
+- Learning analytics and retention tracking
+- Content authoring tooling
+- Content quality gates
 
-### Out Of Scope For V1.0
+### Out Of Scope
 
-- Browser UI.
-- Mobile app.
-- Real microphone recording.
-- Speech-to-text.
-- Audio streaming.
-- User accounts.
-- Cloud sync.
-- Payment system.
-- Full A2-C2 textbook-scale lesson library. This is V2.0 scope.
-- Large curated resource database. This is V2.0 scope.
+- Browser UI, mobile app, audio/video streaming infrastructure
+- Real-time speech recognition, cloud sync, user accounts
+- Multiplayer or social features, payment system
 
 ## Technical Stack
 
-### Language And Runtime
-
-- Node.js.
-- TypeScript.
-- ESM modules.
-- `tsx` for local development.
-
-### CLI And TUI
-
-- `commander` for command definitions.
-- `ink` and `react` for full-screen terminal UI.
-- `chalk` for styled non-interactive output.
-- `ora` for non-TUI loading states.
-
-### AI
-
-- `ai`
-- `@ai-sdk/openai-compatible`
-
-Provider defaults:
-
-```text
-Base URL: https://opencode.ai/zen/go/v1
-Model: deepseek-v4-flash
-API key env: ENGLISH_OS_API_KEY
-```
-
-The user-provided endpoint includes `/chat/completions`. The AI SDK provider should receive the base URL only.
-
-### Data
-
-- Local JSON files in `~/.english-os/`.
-- Zod validation for all loaded data.
-- Atomic write pattern for persistence.
-
-### Testing
-
-- `vitest`.
-- `ink-testing-library`.
-- `execa`.
-- `mock-stdin`.
+- **Runtime**: Node.js, TypeScript, ESM modules, tsx
+- **CLI/TUI**: commander, ink, react, chalk, ora
+- **AI**: ai, @ai-sdk/openai-compatible
+  - Base URL: https://opencode.ai/zen/go/v1
+  - Model: deepseek-v4-flash
+  - API key env: ENGLISH_OS_API_KEY
+- **Data**: Local JSON in ~/.english-os/, Zod validation, atomic writes
+- **Testing**: vitest, ink-testing-library, execa, mock-stdin
 
 ## Architecture
 
-### Layers
+### V1.0 Layers (Complete)
 
-#### CLI Layer
+V1.0 was built with 5 layers:
 
-Responsible for:
+- **CLI Layer**: Command parsing, routing, exit codes, help
+- **TUI Layer**: Dashboard, navigation, forms, timers, visual feedback
+- **Core Layer**: Curriculum lookup, progress, scoring, planning, AI orchestration
+- **Storage Layer**: Data directory, JSON I/O, validation, backups
+- **Content Layer**: Lessons, exercises, prompts, CEFR maps
 
-- Parsing commands.
-- Routing to direct output or TUI screens.
-- Setting process exit codes.
-- Handling command help.
+Content is structured data, not hardcoded. V1.0 treated lessons as installable content packs addable without changing command handlers, scoring logic, or TUI screens.
 
-No business logic should live here.
+### V2.0 Additions
 
-#### TUI Layer
-
-Responsible for:
-
-- Dashboard.
-- Navigation.
-- Lesson display.
-- Interactive forms.
-- Timers.
-- Visual feedback.
-
-TUI components should receive prepared view models where possible.
-
-#### Core Layer
-
-Responsible for:
-
-- Curriculum lookup.
-- Progress calculation.
-- Scoring.
-- Review scheduling.
-- Mistake normalization.
-- Daily plan generation.
-- AI request orchestration.
-
-Core functions should be testable without rendering terminal UI.
-
-#### Storage Layer
-
-Responsible for:
-
-- Locating the data directory.
-- Creating default files.
-- Reading JSON.
-- Validating JSON.
-- Writing JSON.
-- Backing up corrupted files.
-
-The rest of the app should not call `fs` directly.
-
-#### Content Layer
-
-Responsible for:
-
-- Lessons.
-- Exercises.
-- Prompts.
-- CEFR maps.
-- Skill requirements.
-
-Content should be structured data, not hardcoded inside command handlers.
-
-V1.0 must treat lessons as installable content packs. A future lesson pack should be addable without changing command handlers, scoring logic, or TUI screens.
-
-## Recommended File Structure
-
-```text
-src/
-  cli.tsx
-  commands/
-    index.ts
-    start.ts
-    lesson.ts
-    practice.ts
-    speak.ts
-    write.ts
-    log.ts
-    stats.ts
-    review.ts
-    config.ts
-    content.ts
-  tui/
-    App.tsx
-    theme.ts
-    components/
-      AppFrame.tsx
-      SkillBar.tsx
-      StatusPanel.tsx
-      CommandHint.tsx
-      LessonCard.tsx
-      Checklist.tsx
-      Timer.tsx
-    screens/
-      DashboardScreen.tsx
-      LessonScreen.tsx
-      PracticeScreen.tsx
-      SpeakScreen.tsx
-      WriteScreen.tsx
-      StatsScreen.tsx
-      ReviewScreen.tsx
-      ConfigScreen.tsx
-  core/
-    ai/
-      provider.ts
-      prompts.ts
-      feedback.ts
-      schemas.ts
-    content/
-      curriculum.ts
-      packs.ts
-      selectors.ts
-      schemas.ts
-      validate.ts
-    planning/
-      dailyPlan.ts
-      weakSpots.ts
-    progress/
-      completion.ts
-      scoring.ts
-      levels.ts
-    review/
-      schedule.ts
-      mistakes.ts
-    storage/
-      paths.ts
-      jsonStore.ts
-      defaults.ts
-      migrations.ts
-    time/
-      dates.ts
-  content/
-    lessons/
-    prompts/
-  tests/
-```
+- **Content Registry**: In-memory indexed lookups for O(1) access
+- **Concept Graph**: Knowledge graph with prerequisite/reinforcement edges
+- **Taxonomy System**: Controlled vocabulary with parent-child hierarchy
+- **Mastery Engine**: Concept-level mastery tracking with decay modeling
+- **Adaptive Planner**: Mastery-aware, prerequisite-respecting scheduler
+- **Resource System**: External content integration (videos, articles, podcasts)
+- **Analytics Pipeline**: Learning analytics and retention tracking
 
 ## Data Files
 
-Store runtime data in:
+Runtime data in ~/.english-os/:
 
 ```text
-~/.english-os/
+profile.json, progress.json, sessions.json, mistakes.json
+reviews.json, ai-feedback.json, config.json
 ```
 
-Initial files:
+V2 adds:
 
 ```text
-profile.json
-progress.json
-sessions.json
-mistakes.json
-reviews.json
-ai-feedback.json
-config.json
+concepts.json          # Concept mastery data
+resources.json         # Resource progress
+registry.json          # Content registry cache
 ```
 
 ### Config Defaults
@@ -309,8 +146,6 @@ config.json
 
 ### Initial Skill Scores
 
-Use conservative defaults:
-
 ```json
 {
   "grammar": 10,
@@ -323,392 +158,160 @@ Use conservative defaults:
 
 Do not pretend the learner is advanced before evidence exists.
 
-## Milestone 1: Project Scaffold
-
-### Deliverables
-
-- `package.json`.
-- `tsconfig.json`.
-- Source folder.
-- CLI entrypoint.
-- Basic `eng --help`.
-- Basic test setup.
-- Lint and format scripts.
-
-### Commands
-
-Expected package scripts:
-
-```json
-{
-  "dev": "tsx src/cli.tsx",
-  "build": "tsc",
-  "test": "vitest run",
-  "test:watch": "vitest",
-  "lint": "eslint .",
-  "format": "prettier --write .",
-  "typecheck": "tsc --noEmit"
-}
-```
+## Milestones
 
-### Acceptance Criteria
+### Milestone 1: Foundation Stabilization
 
-- `npm run typecheck` passes.
-- `npm test` runs.
-- `npm run dev -- --help` shows commands.
-- No user data is written into the repository.
+**Deliverables**: Content Registry (O(1) lookups), Pack Registry, Taxonomy system, Circular dependency detection
 
-## Milestone 2: Storage And Schemas
+**Acceptance**: No O(n) scans, registry rebuilds on changes, cycles detected, normalized taxonomy
 
-### Deliverables
+### Milestone 2: Concept System
 
-- Data directory resolver.
-- JSON read/write helpers.
-- Zod schemas.
-- Default data creation.
-- Corruption backup behavior.
-- Tests for all storage flows.
+**Deliverables**: Concept Graph with edges, Lesson-to-concept mapping, Mastery tracking
 
-### Acceptance Criteria
+**Acceptance**: Concepts independent of lessons, traversable prerequisite chains, mastery at concept level
 
-- First run creates valid data files.
-- Missing files are recreated.
-- Invalid JSON is backed up before repair.
-- Storage functions are covered by tests.
+### Milestone 3: Curriculum Production
 
-## Milestone 3: Content-Pack And Curriculum System
+**Deliverables**: CEFR blueprint (A2-C2), Lesson production standards, Exercise templates
 
-### Deliverables
+**Acceptance**: Lessons cover specific concepts, minimum 5 exercises, production tasks required
 
-- CEFR level model.
-- Skill track model.
-- Lesson schema.
-- Exercise schema.
-- Content pack schema.
-- Content pack manifest.
-- Content pack loader.
-- Content pack validator.
-- Content pack import command.
-- Content pack listing command.
-- Lesson lookup by ID and aliases.
-- Empty-library states for users with no installed packs.
-- Internal test fixtures for lesson/practice flow tests.
+### Milestone 4: Planner Intelligence
 
-### Acceptance Criteria
+**Deliverables**: Adaptive planner, Difficulty calibration
 
-- Invalid lesson content fails validation.
-- A valid external content pack can be imported without code changes.
-- `eng content list` shows installed packs and lesson counts.
-- `eng content validate <path>` validates a pack and reports actionable errors.
-- `eng lesson <id>` can load any lesson from an installed pack.
-- If no lesson pack is installed, the app shows a clear next step instead of failing.
-- Test fixtures include at least one grammar lesson and one output task, but they are not marketed as the product curriculum.
+**Acceptance**: Respects prerequisites, prioritizes weak concepts, adapts difficulty to performance
 
-## Milestone 4: Core Progress And Scoring
+### Milestone 5: AI Validation And Generation
 
-### Deliverables
+**Deliverables**: Semantic validation, Exercise generation
 
-- Checklist completion.
-- Exercise attempt recording.
-- Score events.
-- Skill score calculation.
-- Topic completion rules.
-- Weak spot detection.
+**Acceptance**: AI validates open-ended answers, deterministic for exact matches, human review pipeline
 
-### Scoring Rules
-
-- Completion events add small positive deltas.
-- Repeated mistakes reduce confidence but should not punish too aggressively.
-- Speaking and writing output should matter more than passive study.
-- Score history must explain why a score changed.
+### Milestone 6: Resource System
 
-### Acceptance Criteria
+**Deliverables**: Resource schema, Resource packs, Watch/read scheduling
 
-- Completing a checklist updates topic state.
-- Practice accuracy affects score.
-- Output completion is visible in daily stats.
-- Weakest skill is deterministic.
+**Acceptance**: Resources as packs, lesson/concept links, transcript support, daily plan integration
 
-## Milestone 5: Daily Plan
+### Milestone 7: Analytics And Retention
 
-### Deliverables
+**Deliverables**: Spaced repetition engine, Learning analytics
 
-- Daily plan generator.
-- Plan persistence.
-- Review due item selector.
-- Output requirement.
+**Acceptance**: SRS with ease factors/forgetting curves, concept heatmaps, weak area detection
 
-### Plan Rules
+### Milestone 8: Authoring Ecosystem
 
-Every daily plan must include:
+**Deliverables**: Content authoring tooling, Quality gates
 
-- One main lesson or review.
-- One practice task.
-- One vocabulary action.
-- One speaking or writing output task.
-- Estimated minutes.
+**Acceptance**: Lesson templates, validation catches missing fields, quality scoring
 
-Prefer weak skills and due reviews.
+## AI Integration
 
-### Acceptance Criteria
+**Provider**: Single module, env var reading, null when no key, error wrapping. The user-provided endpoint includes `/chat/completions`. Provider receives base URL only.
 
-- `eng start` shows a plan.
-- Generated plan changes based on weak spots.
-- Plan never omits output.
-- Plan can be displayed offline.
+**Prompts**: Separate for speaking, writing, grammar, weekly review, semantic validation, generation. Internal prompts ask for JSON. UI renders friendly text from validated JSON.
 
-## Milestone 6: TUI Dashboard
-
-### Deliverables
-
-- Full-screen `eng` app.
-- Dashboard layout.
-- Skill bars.
-- Today’s plan panel.
-- Weak spots panel.
-- Navigation hints.
-
-### Acceptance Criteria
-
-- Dashboard renders in wide terminals.
-- Dashboard remains readable in narrow terminals.
-- No important text overlaps.
-- User can exit with `q` or Ctrl+C.
-
-## Milestone 7: Direct Commands
-
-### Deliverables
-
-- `eng start`.
-- `eng lesson <topic>`.
-- `eng practice [track]`.
-- `eng log`.
-- `eng stats`.
-- `eng review`.
-- `eng config`.
-- `eng content list`.
-- `eng content validate <path>`.
-- `eng content import <path>`.
-
-### Acceptance Criteria
-
-- Each command works without opening the full TUI.
-- Each command has useful `--help`.
-- Commands return non-zero exit code for invalid input.
-- Non-interactive output is readable and styled.
-- Content commands can add lessons after v1.0 without code changes.
-
-## Milestone 8: Speaking Transcript Mode
-
-### Deliverables
-
-- `eng speak`.
-- Prompt selection.
-- Timer.
-- Transcript input.
-- Local save.
-- AI feedback when configured.
-- Offline fallback.
-
-### Acceptance Criteria
-
-- Speaking mode can complete without AI.
-- Transcript is saved.
-- AI feedback is parsed and stored when API key exists.
-- Mistakes extracted from AI feedback become review items.
-
-## Milestone 9: Writing Mode
-
-### Deliverables
-
-- `eng write`.
-- Prompt selection.
-- Multi-line input.
-- AI correction.
-- Mistake extraction.
-- Progress update.
-
-### Acceptance Criteria
-
-- Writing mode can complete without AI.
-- Writing output is counted in stats.
-- AI correction is shown in learner-friendly form.
-- Mistakes are saved with pattern tags.
-
-## Milestone 10: Weekly Review
-
-### Deliverables
-
-- Due mistake review.
-- Due topic review.
-- Weekly summary.
-- Next-week recommendations.
-
-### Acceptance Criteria
-
-- `eng review` shows due mistakes.
-- Resolved mistakes can be marked.
-- Weekly summary includes output days, minutes, and weak skills.
-- Recommendations point to real available lessons or drills.
-
-## AI Integration Plan
-
-### Provider
-
-Create one provider module. Do not spread provider setup across commands.
-
-Responsibilities:
-
-- Read environment variables.
-- Return null when no key exists.
-- Create model instance.
-- Wrap common errors.
-
-### Prompt Design
-
-Use separate prompts for:
-
-- Speaking feedback.
-- Writing feedback.
-- Grammar explanation.
-- Weekly review.
-
-Internal prompts should ask for JSON. The UI should render friendly text from validated JSON.
-
-### Failure Handling
-
-When AI fails:
-
-- Keep the learner’s submitted work.
-- Show a short error.
-- Tell them the session was still logged.
-- Do not lose progress.
+**Failure Handling**: Keep learner work, show short error, confirm session logged, no progress loss.
 
 ## Test Strategy
 
 ### Unit Tests
 
-Cover:
-
-- Storage.
-- Schema validation.
-- Daily plan generation.
-- Scoring.
-- Topic completion.
-- Review scheduling.
-- Mistake extraction normalization.
+Cover storage, schemas, Content Registry, Concept Graph, mastery, planning, and scoring.
 
 ### Component Tests
 
-Cover:
-
-- Dashboard render.
-- Skill bars.
-- Checklist render.
-- Lesson screen.
-- Stats screen.
+Cover dashboard, skill bars, checklists, lesson/stats screens, and concept visualization.
 
 ### CLI Smoke Tests
 
-Cover:
-
-- `eng --help`.
-- `eng start`.
-- `eng lesson <fixture-lesson-id>`.
-- `eng stats`.
-- Invalid topic handling.
+Cover eng --help, start, lesson, stats, and invalid handling.
 
 ### AI Tests
 
-Use mocked model calls. Do not require network access in tests.
-
-Cover:
-
-- Valid AI JSON parsing.
-- Invalid AI JSON fallback.
-- API error handling.
-- Missing API key.
+Use mocked model calls. Cover JSON parsing, API errors, missing key, and semantic validation.
 
 ## Implementation Order
 
-1. Scaffold project.
-2. Add storage schemas.
-3. Add content-pack schemas, validation, and import.
-4. Add core progress and scoring.
-5. Add direct commands.
-6. Add TUI dashboard.
-7. Add speaking mode.
-8. Add writing mode.
-9. Add review mode.
-10. Polish styling and tests.
+1. Content Registry and Pack Registry
+2. Controlled vocabulary taxonomy
+3. Concept Graph with edges
+4. Lesson-to-concept mapping
+5. Mastery tracking
+6. Adaptive planner
+7. Difficulty calibration
+8. CEFR curriculum production
+9. AI semantic validation
+10. AI exercise generation
+11. Resource system
+12. Spaced repetition
+13. Analytics pipeline
+14. Authoring tooling
+15. Quality gates
 
-This order keeps the learning engine real before the interface gets fancy.
+This order stabilizes the architecture before scaling content production.
 
-## Definition Of Done For V1.0
+## Definition Of Done For V2.0
 
-V1.0 is done when a learner can use the complete system engine:
+V2.0 is done when:
 
-```text
-eng
-eng start
-eng content list
-eng content validate ./some-pack
-eng content import ./some-pack
-eng lesson <lesson-id-from-installed-pack>
-eng practice grammar
-eng speak
-eng write
-eng log
-eng stats
-```
+- Content Registry provides O(1) lookups
+- Concept Graph connects all lessons
+- Curriculum covers A2-C2 with production quality
+- Planner adapts to learner mastery
+- AI validates open-ended exercises
+- Resource system integrates external content
+- Analytics track retention
+- Authoring tools exist
+- All tests pass
 
-And the app:
+The system succeeds when:
 
-- Stores progress locally.
-- Shows weak spots.
-- Requires daily output.
-- Gives AI feedback when configured.
-- Works without AI.
-- Imports and validates lesson packs.
-- Handles empty content libraries gracefully.
-- Passes tests.
+- Lessons are modular
+- Concepts are measurable
+- Planning is adaptive
+- Review is intelligent
+- Curriculum scales cleanly
+- AI enhances rather than replaces pedagogy
+- New packs can be installed safely
+- Learners receive the right challenge at the right time
 
-## V2.0 Plan: Lessons And Resource Expansion
+At that point English OS becomes **an educational operating system**.
 
-### Goal
+## V2.0 Master Architecture Reference
 
-Turn the v1.0 system engine into a deep learning product by adding high-quality curriculum and resource packs.
+For the complete 8-phase V2.0 architecture plan, see CHECKLIST.md lines 407-1401:
 
-### V2.0 Deliverables
+1. **Foundation Stabilization** - Content Registry, Pack Registry, Taxonomy
+2. **Concept System** - Concept Graph, Lesson-Concept Mapping, Mastery Tracking
+3. **Curriculum Production** - CEFR Roadmap, Lesson Standards, Exercise Templates
+4. **Planner Intelligence** - Adaptive Planner, Difficulty Calibration
+5. **AI Validation And Generation** - Semantic Validation, Exercise Generation
+6. **Resource System** - Resource Schema, Resource Packs, Scheduling
+7. **Analytics And Retention** - Spaced Repetition, Learning Analytics
+8. **Authoring Ecosystem** - Author Tooling, Quality Gates
 
-- Full A2-C2 grammar roadmap with lessons, examples, drills, and checklists.
-- Vocabulary packs by CEFR level, frequency, topic, collocation, and developer context.
-- Speaking prompt packs for daily life, work, interviews, projects, opinions, and debates.
-- Writing prompt packs for diaries, emails, bug reports, project updates, essays, and professional messages.
-- Listening resource library with CEFR tags, transcript links, shadowing tasks, and comprehension prompts.
-- External resource entries for trusted sites, videos, podcasts, articles, docs, and exercises.
-- Resource recommendation engine connected to weak skills and due reviews.
-- Content coverage dashboard showing which CEFR skills have enough lessons and which are missing.
-- Lesson authoring guide and pack template.
-- Content QA checks for duplicate IDs, missing checklists, missing production tasks, weak examples, and invalid CEFR mapping.
+## Critical Architectural Rules
 
-### V2.0 Content Pack Format
+### NEVER
 
-Each pack should include:
+- Tie progress to lessons only
+- Use free-form tags at scale
+- Rely purely on string comparison
+- Make AI responsible for pedagogy
+- Scan disk repeatedly
+- Allow uncontrolled metadata
 
-- Manifest with name, version, author, target levels, target tracks, and license.
-- Lessons.
-- Exercises.
-- Prompts.
-- Resource links.
-- Review drills.
-- Tags for CEFR, skill, topic, and use case.
+### ALWAYS
 
-### V2.0 Acceptance Criteria
+- Track concept mastery
+- Validate curriculum structure
+- Normalize taxonomy
+- Separate deterministic vs AI logic
+- Preserve modular pack architecture
+- Treat lessons as concept containers
 
-- The learner can install at least one full level pack.
-- The app can recommend lessons and resources from installed packs.
-- Coverage reports show lesson/resource density per CEFR level and skill.
-- Resources can be scheduled into daily plans.
-- Lesson packs can be updated without resetting learner progress.
-- Content validation prevents broken packs from being imported.
+The differentiator is NOT AI. The differentiator is concept architecture, curriculum intelligence, adaptive planning, educational systems design, and scalable content infrastructure.

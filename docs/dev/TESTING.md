@@ -2,6 +2,10 @@
 
 This document explains how to test English OS. The test suite covers unit tests, component tests, integration tests, and CLI smoke tests.
 
+> **V2.0 Update**: V2.0 adds test coverage requirements for concept graph, content registry,
+> concept mastery tracking, spaced repetition, resource system, and AI validation.
+> All V1.0 testing practices and infrastructure remain in place.
+
 ## Test Stack
 
 | Tool | Purpose |
@@ -641,7 +645,200 @@ export const mockLesson: Lesson = {
     },
   ],
 }
+
+## V2.0 Test Areas
+
+### Concept Graph Tests
+
+```typescript
+// tests/core/concepts/graph.test.ts
+import { describe, it, expect } from 'vitest'
+import { ConceptGraph } from '../../../src/core/concepts/graph.js'
+
+describe('ConceptGraph', () => {
+  it('should detect circular dependencies', () => {
+    const graph = new ConceptGraph()
+    graph.addEdge('A', 'B')
+    graph.addEdge('B', 'C')
+    graph.addEdge('C', 'A')  // Circular!
+    
+    expect(graph.hasCycle()).toBe(true)
+  })
+
+  it('should return topological order', () => {
+    const graph = new ConceptGraph()
+    graph.addEdge('articles', 'nouns')
+    graph.addEdge('nouns', 'verbs')
+    graph.addEdge('verbs', 'tenses')
+    
+    const order = graph.topologicalSort()
+    expect(order.indexOf('articles')).toBeLessThan(order.indexOf('nouns'))
+    expect(order.indexOf('nouns')).toBeLessThan(order.indexOf('verbs'))
+  })
+
+  it('should find prerequisite chain', () => {
+    const graph = new ConceptGraph()
+    graph.addEdge('present-simple', 'present-perfect')
+    graph.addEdge('past-simple', 'present-perfect')
+    
+    const prereqs = graph.getPrerequisites('present-perfect')
+    expect(prereqs).toContain('present-simple')
+    expect(prereqs).toContain('past-simple')
+  })
+})
 ```
+
+### Content Registry Tests
+
+```typescript
+// tests/core/content/registry.test.ts
+import { describe, it, expect } from 'vitest'
+import { ContentRegistry } from '../../../src/core/content/registry.js'
+
+describe('ContentRegistry', () => {
+  it('should index lessons by concept', () => {
+    const registry = new ContentRegistry()
+    registry.registerLesson({ id: 'l1', concepts: ['grammar/tenses'] })
+    registry.registerLesson({ id: 'l2', concepts: ['grammar/tenses', 'vocabulary/work'] })
+    
+    const lessons = registry.getLessonsByConcept('grammar/tenses')
+    expect(lessons).toHaveLength(2)
+  })
+
+  it('should rebuild index after pack import', () => {
+    const registry = new ContentRegistry()
+    registry.importPack(testPack)
+    
+    expect(registry.getLessonCount()).toBe(testPack.lessonCount)
+    expect(registry.getConceptCount()).toBeGreaterThan(0)
+  })
+
+  it('should invalidate cache on pack removal', () => {
+    const registry = new ContentRegistry()
+    registry.importPack(testPack)
+    registry.removePack(testPack.id)
+    
+    expect(registry.getLessonIds()).not.toContain(testPack.lessons[0].id)
+  })
+})
+```
+
+### Concept Mastery Tests
+
+```typescript
+// tests/core/progress/mastery.test.ts
+import { describe, it, expect } from 'vitest'
+import { calculateMastery, predictForgetting } from '../../../src/core/progress/mastery.js'
+
+describe('calculateMastery', () => {
+  it('should increase mastery with correct answers', () => {
+    const mastery = calculateMastery(0.5, { correct: true, confidence: 0.8 })
+    expect(mastery).toBeGreaterThan(0.5)
+  })
+
+  it('should decrease mastery with incorrect answers', () => {
+    const mastery = calculateMastery(0.5, { correct: false, confidence: 0.8 })
+    expect(mastery).toBeLessThan(0.5)
+  })
+})
+
+describe('predictForgetting', () => {
+  it('should increase risk with time', () => {
+    const risk1 = predictForgetting({ daysSinceReview: 1, mastery: 0.8 })
+    const risk7 = predictForgetting({ daysSinceReview: 7, mastery: 0.8 })
+    
+    expect(risk7).toBeGreaterThan(risk1)
+  })
+
+  it('should decrease risk with higher mastery', () => {
+    const lowMastery = predictForgetting({ daysSinceReview: 3, mastery: 0.4 })
+    const highMastery = predictForgetting({ daysSinceReview: 3, mastery: 0.9 })
+    
+    expect(highMastery).toBeLessThan(lowMastery)
+  })
+})
+```
+
+### Spaced Repetition Tests
+
+```typescript
+// tests/core/review/spaced-repetition.test.ts
+import { describe, it, expect } from 'vitest'
+import { calculateNextInterval } from '../../../src/core/review/scheduler.js'
+
+describe('calculateNextInterval', () => {
+  it('should reset on failed recall', () => {
+    const result = calculateNextInterval(3, 2, 2.5)
+    expect(result.repetitions).toBe(0)
+    expect(result.interval).toBe(1)
+  })
+
+  it('should increase interval on successful recall', () => {
+    const result = calculateNextInterval(2, 4, 2.5)
+    expect(result.interval).toBeGreaterThan(6)
+  })
+
+  it('should never go below minimum ease factor', () => {
+    const result = calculateNextInterval(0, 0, 1.0)
+    expect(result.easeFactor).toBeGreaterThanOrEqual(1.3)
+  })
+})
+```
+
+### Resource System Tests
+
+```typescript
+// tests/core/resources/scheduler.test.ts
+import { describe, it, expect } from 'vitest'
+import { scheduleResource } from '../../../src/core/resources/scheduler.js'
+
+describe('scheduleResource', () => {
+  it('should assign resource to daily plan', () => {
+    const plan = scheduleResource({ id: 'yt-video-1', duration: 15 })
+    expect(plan.resources).toContainEqual(
+      expect.objectContaining({ id: 'yt-video-1' })
+    )
+  })
+})
+```
+
+### AI Semantic Validation Tests
+
+```typescript
+// tests/core/ai/semantic-validation.test.ts
+import { describe, it, expect, vi } from 'vitest'
+
+describe('semanticValidation', () => {
+  it('should return correct for exact matches without AI call', async () => {
+    const result = await validateAnswer('hello', 'hello', 'exact')
+    expect(result.correct).toBe(true)
+    expect(result.aiUsed).toBe(false)
+  })
+
+  it('should fall through to AI for semantic evaluation', async () => {
+    vi.mocked(generateText).mockResolvedValueOnce({
+      text: JSON.stringify({ correct: true, confidence: 0.9 })
+    })
+    
+    const result = await validateAnswer('the app was built', 'the application was built', 'semantic')
+    expect(result.correct).toBe(true)
+    expect(result.aiUsed).toBe(true)
+  })
+})
+```
+
+### V2.0 Coverage Targets
+
+| Area | Target Coverage |
+|------|----------------|
+| Concept Graph | 90%+ |
+| Content Registry | 90%+ |
+| Concept Mastery | 95%+ |
+| Spaced Repetition | 95%+ |
+| Resource System | 80%+ |
+| AI Validation | 85%+ |
+
+All V1.0 coverage targets from the main document remain in effect.
 
 ## Testing Best Practices
 

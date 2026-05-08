@@ -12,6 +12,10 @@ The terminal UI should make the learner feel:
 - I have a clear next action.
 - I am producing English, not just reading about it.
 
+> **V2.0 Update**: The V1.0 design language (panels, colors, typography, navigation) is fully retained.
+> V2.0 adds new screen types for concept graph visualization, content registry management,
+> resource scheduling, and analytics dashboards. All V2.0 screens follow the same design principles.
+
 ## Product Personality
 
 The voice should be:
@@ -420,6 +424,46 @@ eng content validate ./packs/b1-core
 eng content import ./packs/b1-core
 ```
 
+### Concept Graph Screen (V2.0)
+
+Purpose:
+- Visualize concept relationships and prerequisites
+- Show concept mastery levels
+- Identify learning bottlenecks
+
+Required elements:
+- Concept nodes with mastery heat colors
+- Prerequisite edges
+- Reinforcement connections
+- Progress toward next level
+- Recommended concept focus
+
+### Resource Library Screen (V2.0)
+
+Purpose:
+- Browse and schedule external learning resources
+- Track resource completion
+
+Required elements:
+- Resource list by type (video, article, podcast, etc.)
+- CEFR level filters
+- Concept tags
+- Completion status
+- Schedule into daily plan
+
+### Analytics Dashboard (V2.0)
+
+Purpose:
+- Show long-term learning trends
+- Identify retention patterns
+
+Required elements:
+- Concept mastery heatmap
+- Forgetting curve visualization
+- Weekly/monthly trend charts
+- Curriculum coverage gaps
+- Time-to-mastery estimates
+
 ## Command Output Design
 
 Direct commands should be beautiful but not full-screen.
@@ -657,6 +701,14 @@ A backup was created, and a fresh progress file was initialized.
 Backup:
 ~/.english-os/progress.json.bak-2026-05-05
 ```
+
+### No Concept Data (V2.0)
+Message:
+Concept graph is empty. Import a content pack with concept definitions to see relationships.
+
+### Registry Integrity Error (V2.0)
+Message:
+Content registry data is corrupted. Running reindex... This may take a moment.
 
 ## Accessibility
 

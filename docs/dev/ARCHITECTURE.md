@@ -29,6 +29,30 @@ Storage Layer   (JSON persistence, file I/O)
 Content Layer   (lesson packs, curriculum data)
 ```
 
+## V2.0 Architecture Evolution
+
+V1.0 established a five-layer architecture (CLI → TUI → Core → Storage → Content).
+V2.0 adds new subsystems while preserving this layering:
+
+┌─────────────────────────────────────────────────────┐
+│                   V2.0 ADDITIONS                      │
+├─────────────────────────────────────────────────────┤
+│ Content Registry    │  Concept Graph                  │
+│ (in-memory index)   │  (prerequisite/reinforcement)   │
+├─────────────────────┼─────────────────────────────────┤
+│ Adaptive Planner    │  Resource System                │
+│ (mastery-aware)     │  (external materials)           │
+├─────────────────────┼─────────────────────────────────┤
+│ Analytics Pipeline  │  Authoring Tools                │
+│ (retention trends)  │  (content creation)             │
+└─────────────────────┴─────────────────────────────────┘
+         │                        │
+         ▼                        ▼
+┌─────────────────────────────────────────────────────┐
+│              V1.0 FOUNDATION (5 Layers)              │
+│  CLI → TUI → Core → Storage → Content               │
+└─────────────────────────────────────────────────────┘
+
 ### CLI Layer
 
 **Location**: `src/commands/`, `src/cli.tsx`
@@ -125,6 +149,45 @@ Content Layer   (lesson packs, curriculum data)
 - `progress.ts` - Progress and scores schema
 - `config.ts` - Configuration schema
 
+#### Content Registry (V2.0 New)
+- In-memory index for O(1) content lookups
+- Maps: lessonsById, conceptsById, exercisesByConcept, lessonsByTrack, lessonsByLevel
+- Lazy loading with cache invalidation
+- Auto-regenerated on pack import/remove
+- Registry serialization for fast startup
+
+#### Concept Graph (V2.0 New)
+- Directed acyclic graph of learning concepts
+- Prerequisite edges (concept A → concept B requires A first)
+- Reinforcement edges (related concepts that strengthen each other)
+- Contrast relationships (easily confused concepts)
+- Topological ordering for curriculum sequencing
+- Mastery scores per concept (0.0-1.0)
+- Forgetting risk prediction
+
+#### Adaptive Planner (V2.0 New)
+- Mastery-aware daily plan generation
+- Prerequisite enforcement (don't skip foundations)
+- Forgetting risk prioritization
+- Interleaving across concept domains
+- Session balancing (variety within a session)
+- Difficulty calibration based on success rate
+
+#### Resource System (V2.0 New)
+- External learning material integration
+- Resource types: YouTube, article, podcast, audio, transcript, dialogue
+- Resource schema with CEFR level, concept tags, duration
+- Lesson-resource mapping
+- Watch/read scheduling into daily plans
+
+#### Analytics (V2.0 New)
+- Concept mastery heatmaps
+- Weak area detection across concepts
+- Retention trend analysis
+- Curriculum bottleneck identification
+- Time-to-mastery estimates
+- Learning pace recommendations
+
 **Rules**:
 - Pure functions where possible
 - No direct file system calls (use Storage layer)
@@ -216,6 +279,79 @@ pack-name/
 - Lesson IDs must be stable across pack versions
 - Progress references lesson IDs, not file paths
 
+### V2.0 Content Pack (Extended)
+
+V2.0 extends the content pack format with concepts and resources:
+
+**Extended Pack Structure**:
+```
+pack-name/
+  manifest.json          # Extended with conceptCount, resourceCount
+  concepts.json          # Concept graph definitions
+  lessons/
+    grammar/
+      lesson-1.json      # Now references conceptIds
+  resources/
+    youtube/
+    articles/
+    podcasts/
+```
+
+**Extended Manifest**:
+```json
+{
+  "id": "b1-core",
+  "name": "B1 Core Grammar",
+  "version": "2.0.0",
+  "description": "Essential B1 grammar with concept graph",
+  "author": "English OS Team",
+  "levels": ["B1"],
+  "tracks": ["grammar", "vocabulary"],
+  "lessonCount": 42,
+  "conceptCount": 85,
+  "resourceCount": 24,
+  "minAppVersion": "2.0.0",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "hasConceptGraph": true
+}
+```
+
+**Concepts File Format**:
+```json
+{
+  "concepts": [
+    {
+      "id": "present-perfect",
+      "name": "Present Perfect",
+      "description": "Actions from past with present relevance",
+      "level": "B1",
+      "prerequisites": ["past-simple", "have-auxiliary"],
+      "reinforces": ["present-perfect-continuous"],
+      "contrastsWith": ["past-simple", "present-simple"]
+    }
+  ]
+}
+```
+
+**Resource Format**:
+```json
+{
+  "resources": [
+    {
+      "id": "yt-present-perfect-guide",
+      "type": "youtube",
+      "title": "Present Perfect Explained",
+      "url": "https://youtube.com/watch?v=...",
+      "duration": 480,
+      "level": "B1",
+      "conceptIds": ["present-perfect"],
+      "tags": ["grammar", "visual"]
+    }
+  ]
+}
+```
+
 ## File Structure
 
 ```
@@ -302,6 +438,16 @@ english-os/
 6. Feedback stored in Storage layer
 7. User-friendly summary displayed
 
+### Concept-Based Planning (V2.0)
+
+1. Adaptive Planner loads concept graph from Content Registry
+2. Analyzes mastery gaps and forgetting risk per concept
+3. Applies prerequisite constraints (no skipping)
+4. Selects lessons that cover weak concepts
+5. Schedules spaced repetition for due concepts
+6. Optionally schedules related resources
+7. Generates balanced daily plan
+
 ## Key Design Decisions
 
 ### Why Local JSON Storage?
@@ -352,6 +498,9 @@ The architecture supports extension in several ways:
 3. **New Commands** - Add to `commands/` directory
 4. **New Screens** - Add to `tui/screens/` directory
 5. **Custom Storage** - Replace JSON with SQLite by implementing storage interface
+6. **Concept Graph Extensions** - Add custom concept relationships per pack
+7. **Resource Plugins** - Connect external content providers
+8. **Analytics Exports** - Export learning data for external analysis
 
 ## Performance Considerations
 

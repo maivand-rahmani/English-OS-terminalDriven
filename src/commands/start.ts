@@ -14,19 +14,10 @@ import { ProgressSchema, StudySessionSchema, MistakeSchema } from '../core/schem
 import { findWeakestSkill } from '../core/progress/weakSpots.js'
 import { overallLevel } from '../core/progress/levels.js'
 import { generatePlan, savePlan, loadPlan } from '../core/planner/generate.js'
-import { loadLessonsByTrack } from '../core/content/packs.js'
+import { initRegistry } from '../core/content/registry.js'
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
-}
-
-function loadAllLessons(contentDir: string) {
-  const tracks = ['grammar', 'vocabulary', 'listening', 'speaking', 'writing'] as const
-  const lessons: ReturnType<typeof loadLessonsByTrack> = []
-  for (const track of tracks) {
-    lessons.push(...loadLessonsByTrack(contentDir, track))
-  }
-  return lessons
 }
 
 function formatTaskBadge(type: string): string {
@@ -84,7 +75,8 @@ export function register(program: Command, options?: { dataDir?: string }): void
         let hasNoContent = false
 
         if (!plan) {
-          const allLessons = loadAllLessons(contentDir)
+          const registry = initRegistry(contentDir)
+          const allLessons = registry.getAllLessons()
           hasNoContent = allLessons.length === 0
           plan = generatePlan({ profile, progress, sessions, mistakes, lessons: allLessons })
           await savePlan(resolvedDataDir, plan)

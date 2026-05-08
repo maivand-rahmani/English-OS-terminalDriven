@@ -7,8 +7,7 @@ import { z } from 'zod'
 import { getDataDir, getContentDir } from '../core/storage/paths.js'
 import { readJSON, writeJSON } from '../core/storage/jsonStore.js'
 import { defaultProgress } from '../core/storage/defaults.js'
-import { discoverPacks } from '../core/content/packs.js'
-import { loadLessonsByTrack } from '../core/content/packs.js'
+import { initRegistry } from '../core/content/registry.js'
 import { SkillTrackSchema, type SkillTrack } from '../core/schemas/common.js'
 import { ProgressSchema, MistakeSchema, type Mistake } from '../core/schemas/progress.js'
 import { recordExerciseAttempt } from '../core/progress/scoring.js'
@@ -35,8 +34,8 @@ export function register(program: Command): void {
         const dataDir = getDataDir(program.opts().dataDir)
         const contentDir = getContentDir(dataDir)
 
-        const packs = discoverPacks(contentDir)
-        if (packs.length === 0) {
+        const registry = initRegistry(contentDir)
+        if (registry.packCount === 0) {
           console.log(chalk.red('No lesson packs installed. Import one with \'eng content import <path>\''))
           process.exit(1)
         }
@@ -58,7 +57,7 @@ export function register(program: Command): void {
           console.log()
 
           for (const skill of SKILL_ORDER) {
-            const lessons = loadLessonsByTrack(contentDir, skill)
+            const lessons = registry.getLessonsByTrack(skill)
             const exerciseCount = lessons.reduce((sum, l) => sum + l.exercises.length, 0)
             const lessonCount = lessons.length
             if (exerciseCount > 0 || lessonCount > 0) {
@@ -75,7 +74,7 @@ export function register(program: Command): void {
         }
 
         // Load lessons and exercises for the selected track
-        const lessons = loadLessonsByTrack(contentDir, track)
+        const lessons = registry.getLessonsByTrack(track as SkillTrack)
         if (lessons.length === 0) {
           console.log(chalk.red(`No lessons found for track "${track}".`))
           console.log(`Make sure you have content packs installed with '${track}' lessons.`)

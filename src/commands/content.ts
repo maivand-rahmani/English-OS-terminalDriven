@@ -7,6 +7,8 @@ import { join } from 'node:path'
 import { getDataDir, getContentDir } from '../core/storage/paths.js'
 import { discoverPacks } from '../core/content/packs.js'
 import { validatePack } from '../core/content/validate.js'
+import { initRegistry } from '../core/content/registry.js'
+import { saveRegistryToCache } from '../core/content/packRegistry.js'
 
 export function register(program: Command): void {
   const contentCmd = new Command('content').description('Manage lesson and resource packs')
@@ -133,6 +135,14 @@ export function register(program: Command): void {
         }
 
         cpSync(path, destPath, { recursive: true })
+
+        // Rebuild registry after import
+        try {
+          const registry = initRegistry(contentDir)
+          saveRegistryToCache(dataDir, registry)
+        } catch {
+          // Registry rebuild is best-effort
+        }
 
         if (isUpdate && oldVersion) {
           spinner.succeed(`Updated ${chalk.cyan(manifest.name)}`)

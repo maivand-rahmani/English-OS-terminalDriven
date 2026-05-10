@@ -1044,11 +1044,11 @@ Need:
 
 ## Checklist
 
-* [ ] Add repetition count
-* [ ] Add recall quality scores
-* [ ] Add interval scaling
-* [ ] Add forgetting prediction
-* [ ] Add concept review queue
+* [x] Add repetition count
+* [x] Add recall quality scores
+* [x] Add interval scaling
+* [x] Add forgetting prediction
+* [x] Add concept review queue
 
 ---
 
@@ -1067,11 +1067,11 @@ Need:
 
 ## Checklist
 
-* [ ] Build analytics pipeline
-* [ ] Add concept heatmaps
-* [ ] Add weak area detection
-* [ ] Add trend visualization
-* [ ] Add curriculum diagnostics
+* [x] Build analytics pipeline
+* [x] Add concept heatmaps
+* [x] Add weak area detection
+* [x] Add trend visualization
+* [x] Add curriculum diagnostics
 
 ---
 
@@ -1241,7 +1241,7 @@ content/
 
 ## Scaling Layer
 
-* [ ] analytics
+* [x] analytics
 * [ ] author tooling
 * [ ] quality gates
 * [x] resource ecosystem

@@ -6,6 +6,7 @@
   "estimatedMinutes": 20,
   "tags": ["present-simple", "tenses", "routines"],
   "prerequisites": [],
+  "resources": ["present-simple-explained"],
   "explanation": {
     "english": "Use Present Simple for habits, routines, and general truths. For example: 'I drink coffee every morning.'",
     "russianHint": "Present Simple используется для описания привычек, регулярных действий и общеизвестных фактов."

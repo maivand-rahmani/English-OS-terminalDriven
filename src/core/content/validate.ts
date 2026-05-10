@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { ContentPackManifestSchema, LessonSchema } from './schemas.js'
+import { ContentPackManifestSchema, LessonSchema, ResourceSchema, ResourceTypeSchema } from './schemas.js'
 import type { ContentPackManifest, Lesson } from './schemas.js'
 import { SkillTrackSchema } from '../schemas/common.js'
 
@@ -164,6 +164,74 @@ export function validatePack(packPath: string): ValidationResult {
           message: `Prerequisite lesson "${prereq}" not found in pack`,
         })
       }
+    }
+  }
+
+  const resourcesDir = join(packPath, 'resources')
+  if (existsSync(resourcesDir) && statSync(resourcesDir).isDirectory()) {
+    let actualResourceCount = 0
+    const resourceTypeDirs = readdirSync(resourcesDir).filter((entry) => {
+      const entryPath = join(resourcesDir, entry)
+      return statSync(entryPath).isDirectory()
+    })
+
+    for (const typeDir of resourceTypeDirs) {
+      const typeResult = ResourceTypeSchema.safeParse(typeDir)
+      if (!typeResult.success) {
+        warnings.push({
+          file: `resources/${typeDir}`,
+          message: `"${typeDir}" is not a valid resource type (expected youtube, article, podcast, audio, transcript, dialogue, pronunciation-sample)`,
+        })
+        continue
+      }
+
+      const typeDirPath = join(resourcesDir, typeDir)
+      const resourceFiles = readdirSync(typeDirPath).filter((entry) => {
+        const entryPath = join(typeDirPath, entry)
+        return entry.endsWith('.json') && statSync(entryPath).isFile()
+      })
+
+      for (const resourceFile of resourceFiles) {
+        const resourcePath = join(typeDirPath, resourceFile)
+        const relPath = relative(packPath, resourcePath)
+
+        let resourceData: Record<string, unknown>
+        try {
+          resourceData = JSON.parse(readFileSync(resourcePath, 'utf-8')) as Record<string, unknown>
+        } catch {
+          errors.push({ file: relPath, message: 'File is not valid JSON' })
+          continue
+        }
+
+        const resourceResult = ResourceSchema.safeParse(resourceData)
+        if (!resourceResult.success) {
+          for (const issue of resourceResult.error.issues) {
+            errors.push({
+              file: relPath,
+              message: `Field ${issue.path.join('.')}: ${issue.message}`,
+            })
+          }
+          continue
+        }
+
+        actualResourceCount++
+      }
+    }
+
+    if (validatedManifest && validatedManifest.resourceCount !== undefined) {
+      if (validatedManifest.resourceCount !== actualResourceCount) {
+        warnings.push({
+          file: 'manifest.json',
+          message: `manifest resourceCount (${validatedManifest.resourceCount}) does not match actual resource count (${actualResourceCount})`,
+        })
+      }
+    }
+  } else {
+    if (validatedManifest && validatedManifest.resourceCount && validatedManifest.resourceCount > 0) {
+      warnings.push({
+        file: 'resources',
+        message: 'resources/ directory not found but manifest declares resourceCount > 0',
+      })
     }
   }
 

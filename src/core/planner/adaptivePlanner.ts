@@ -1,5 +1,6 @@
 import type { Progress, Mistake } from '../schemas/progress.js'
-import type { Lesson } from '../content/schemas.js'
+import type { Lesson, Resource } from '../content/schemas.js'
+import type { ContentRegistry } from '../content/registry.js'
 import type { SkillTrack } from '../schemas/common.js'
 import type { PlanInput } from './generate.js'
 import type { DailyPlan, PlanTask, PlannerConfig } from './schema.js'
@@ -47,6 +48,7 @@ export class AdaptivePlanner {
   private _indexer: LessonConceptIndexer | undefined
   private _blueprint: CurriculumBlueprint | undefined
   private _difficultyTracker: DifficultyTracker | undefined
+  private _contentReg: ContentRegistry | undefined
 
   constructor(config?: Partial<PlannerConfig>) {
     this._config = { ...DEFAULT_CONFIG, ...config }
@@ -70,6 +72,10 @@ export class AdaptivePlanner {
 
   setDifficultyTracker(tracker?: DifficultyTracker): void {
     this._difficultyTracker = tracker
+  }
+
+  setContentRegistry(reg?: ContentRegistry): void {
+    this._contentReg = reg
   }
 
   // ── 8-step adaptive planning pipeline ──
@@ -103,6 +109,9 @@ export class AdaptivePlanner {
 
     // 6. Output task
     this._addOutputTask(tasks, today, todayStr)
+
+    // 6b. Resource watch/read tasks
+    this._addResourceTasks(tasks, lessons, todayStr, dailyGoal)
 
     // 7. Fatigue control enforced during insertion; final hook preserved
     this._enforceFatigueLimits(tasks, trackTaskCount, conceptTaskCount)
@@ -417,6 +426,63 @@ export class AdaptivePlanner {
   }
 
   // ─────────────────────────────────────────────────────────────
+  // Step 6b — Resource watch/read tasks
+  // ─────────────────────────────────────────────────────────────
+
+  private _addResourceTasks(
+    tasks: PlanTask[],
+    lessons: Lesson[],
+    todayStr: string,
+    dailyGoal: number,
+  ): void {
+    if (!this._contentReg) return
+
+    const usedMinutes = tasks.reduce((sum, t) => sum + t.estimatedMinutes, 0)
+    const remaining = dailyGoal - usedMinutes
+    if (remaining < 10) return
+
+    // Collect resource refs from lesson tasks via the content registry
+    const lessonResources = new Map<string, { resource: Resource; lessonId: string }>()
+    for (const task of tasks) {
+      if (task.type !== 'lesson' || !task.lessonId) continue
+      const refs = this._contentReg.getResourceRefsByLesson(task.lessonId)
+      for (const ref of refs) {
+        if (!lessonResources.has(ref.resource.id)) {
+          lessonResources.set(ref.resource.id, { resource: ref.resource, lessonId: task.lessonId })
+        }
+      }
+    }
+
+    if (lessonResources.size === 0) return
+
+    let budget = 0
+    const maxBudget = Math.min(remaining, 20)
+
+    for (const [rid, { resource, lessonId }] of lessonResources) {
+      if (budget + 10 > maxBudget) break
+
+      const isRead = resource.type === 'article' || resource.type === 'transcript'
+      const taskType: 'watch' | 'read' = isRead ? 'read' : 'watch'
+
+      const lesson = lessons.find(l => l.id === lessonId)
+      const conceptIds = lesson?.concepts && lesson.concepts.length > 0 ? [...lesson.concepts] : undefined
+
+      tasks.push({
+        id: `${taskType}-${rid}-${todayStr}`,
+        type: taskType,
+        description: `${taskType === 'watch' ? 'Watch' : 'Read'}: ${resource.title}`,
+        resourceId: rid,
+        lessonId,
+        estimatedMinutes: 10,
+        priority: 'low',
+        conceptIds,
+        reason: `supplementary resource for ${lessonId}`,
+      })
+      budget += 10
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────
   // Step 7 — Fatigue control
   // ─────────────────────────────────────────────────────────────
 
@@ -441,6 +507,7 @@ export function generateAdaptivePlan(
     masteryReg?: MasteryRegistry
     indexer?: LessonConceptIndexer
     blueprint?: CurriculumBlueprint
+    contentReg?: ContentRegistry
     difficultyTracker?: DifficultyTracker
     config?: Partial<PlannerConfig>
   },
@@ -450,6 +517,7 @@ export function generateAdaptivePlan(
   if (deps?.masteryReg) planner.setMasteryRegistry(deps.masteryReg)
   if (deps?.indexer) planner.setIndexer(deps.indexer)
   if (deps?.blueprint) planner.setBlueprint(deps.blueprint)
+  if (deps?.contentReg) planner.setContentRegistry(deps.contentReg)
   if (deps?.difficultyTracker) planner.setDifficultyTracker(deps.difficultyTracker)
   return planner.generatePlan(input)
 }

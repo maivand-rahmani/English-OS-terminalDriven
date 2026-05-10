@@ -1011,13 +1011,13 @@ Integrate external learning materials.
 
 ## Checklist
 
-* [ ] Create Resource schema
-* [ ] Create resource packs
-* [ ] Add lesson-resource mapping
-* [ ] Add transcript support
-* [ ] Add listening exercises
-* [ ] Add resource indexing
-* [ ] Add watch/read scheduling
+* [x] Create Resource schema
+* [x] Create resource packs
+* [x] Add lesson-resource mapping
+* [x] Add transcript support
+* [x] Add listening exercises
+* [x] Add resource indexing
+* [x] Add watch/read scheduling
 
 ---
 
@@ -1244,7 +1244,7 @@ content/
 * [ ] analytics
 * [ ] author tooling
 * [ ] quality gates
-* [ ] resource ecosystem
+* [x] resource ecosystem
 * [ ] publishing system
 
 

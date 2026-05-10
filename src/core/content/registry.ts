@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { ContentPackManifestSchema, LessonSchema } from './schemas.js'
-import type { ContentPackManifest, Lesson, Exercise } from './schemas.js'
+import { ContentPackManifestSchema, LessonSchema, ResourceSchema } from './schemas.js'
+import type { ContentPackManifest, Lesson, Exercise, Resource, ResourceType } from './schemas.js'
 import type { CefrLevel, SkillTrack } from '../schemas/common.js'
 import { checkDependencies, dependencyIssues } from './dependencyCheck.js'
 
@@ -35,6 +35,11 @@ export interface ExerciseRef {
   level: CefrLevel
 }
 
+export interface ResourceRef {
+  resource: Resource
+  packId: string
+}
+
 export interface RegistrySnapshot {
   version: number
   builtAt: string
@@ -46,9 +51,12 @@ export interface RegistrySnapshot {
     levels: string[]
     tracks: string[]
     lessonCount: number
+    resourceCount?: number
   }>
   lessonIds: string[]
   lessonCount: number
+  resourceIds: string[]
+  resourceCount: number
 }
 
 export interface IntegrityIssue {
@@ -73,6 +81,12 @@ export class ContentRegistry {
   private _lessonsByTrack = new Map<SkillTrack, Array<Lesson & { packId: string }>>()
   private _lessonsByLevel = new Map<CefrLevel, Array<Lesson & { packId: string }>>()
   private _exercisesByLesson = new Map<string, ExerciseRef[]>()
+
+  // Resource indices
+  private _resourcesById = new Map<string, Resource & { packId: string }>()
+  private _resourceIds: string[] = []
+  private _resourcesByType = new Map<ResourceType, Array<Resource & { packId: string }>>()
+  private _resourcesByLevel = new Map<CefrLevel, Array<Resource & { packId: string }>>()
 
   // State
   private _contentDir: string = ''
@@ -107,6 +121,10 @@ export class ContentRegistry {
     this._lessonsByTrack.clear()
     this._lessonsByLevel.clear()
     this._exercisesByLesson.clear()
+    this._resourcesById.clear()
+    this._resourceIds = []
+    this._resourcesByType.clear()
+    this._resourcesByLevel.clear()
     this._built = false
 
     let entries: string[]
@@ -198,6 +216,51 @@ export class ContentRegistry {
     return this.getAllExercises().filter(ref => ref.track === track)
   }
 
+  // ── Resource lookups ──
+
+  get resourceCount(): number {
+    return this._resourcesById.size
+  }
+
+  getResource(resourceId: string): (Resource & { packId: string }) | undefined {
+    return this._resourcesById.get(resourceId)
+  }
+
+  hasResource(resourceId: string): boolean {
+    return this._resourcesById.has(resourceId)
+  }
+
+  getAllResources(): Array<Resource & { packId: string }> {
+    return this._resourceIds.map(id => this._resourcesById.get(id)!).filter(Boolean)
+  }
+
+  getResourcesByType(type: ResourceType): Array<Resource & { packId: string }> {
+    return this._resourcesByType.get(type) ?? []
+  }
+
+  getResourcesByLevel(level: CefrLevel): Array<Resource & { packId: string }> {
+    return this._resourcesByLevel.get(level) ?? []
+  }
+
+  getResourcesForConcept(conceptId: string): Array<Resource & { packId: string }> {
+    return this.getAllResources().filter(r => r.concepts.includes(conceptId))
+  }
+
+  getResourcesByPack(packId: string): Array<Resource & { packId: string }> {
+    return this.getAllResources().filter(r => r.packId === packId)
+  }
+
+  getResourceRefsByLesson(lessonId: string): ResourceRef[] {
+    const lesson = this._lessonsById.get(lessonId)
+    if (!lesson) return []
+    return lesson.resources
+      .map(id => {
+        const resource = this._resourcesById.get(id)
+        return resource ? { resource: resource as Resource, packId: resource.packId } : null
+      })
+      .filter((r): r is ResourceRef => r !== null)
+  }
+
   // ── Stats ──
 
   getTrackLessonCounts(): Record<SkillTrack, number> {
@@ -244,6 +307,29 @@ export class ContentRegistry {
       }
     }
 
+    for (const lesson of this.getAllLessons()) {
+      for (const resourceId of lesson.resources) {
+        if (!this._resourcesById.has(resourceId)) {
+          issues.push({
+            type: 'warning',
+            message: `Lesson "${lesson.id}" in pack "${lesson.packId}" references missing resource "${resourceId}"`,
+          })
+        }
+      }
+    }
+
+    for (const pack of this.getPacks()) {
+      if (pack.resourceCount && pack.resourceCount > 0) {
+        const packResources = this.getAllResources().filter(r => r.packId === pack.packId)
+        if (packResources.length === 0) {
+          issues.push({
+            type: 'warning',
+            message: `Pack "${pack.packId}" declares ${pack.resourceCount} resources but none were loaded`,
+          })
+        }
+      }
+    }
+
     // Dependency graph validation: cycles, cross-pack deps, missing prereqs
     const depReport = checkDependencies(this.getAllLessons())
     issues.push(...dependencyIssues(depReport))
@@ -265,9 +351,12 @@ export class ContentRegistry {
         levels: [...p.levels],
         tracks: [...p.tracks],
         lessonCount: p.lessonCount,
+        resourceCount: p.resourceCount,
       })),
       lessonIds: [...this._lessonIds],
       lessonCount: this._lessonIds.length,
+      resourceIds: [...this._resourceIds],
+      resourceCount: this._resourceIds.length,
     }
   }
 
@@ -355,6 +444,40 @@ export class ContentRegistry {
           this._exercisesByLesson.set(lesson.id, exerciseRefs)
         } catch {
           // Skip invalid lesson files
+        }
+      }
+    }
+
+    const resourcesDir = join(packDir, 'resources')
+    if (existsSync(resourcesDir) && statSync(resourcesDir).isDirectory()) {
+      const resourceTypeDirs = readdirSync(resourcesDir, { withFileTypes: true })
+        .filter(d => d.isDirectory())
+        .map(d => d.name)
+
+      for (const typeDir of resourceTypeDirs) {
+        const typeDirPath = join(resourcesDir, typeDir)
+        const resourceFiles = readdirSync(typeDirPath).filter(f => f.endsWith('.json'))
+
+        for (const file of resourceFiles) {
+          try {
+            const raw = readFileSync(join(typeDirPath, file), 'utf-8')
+            const resource = ResourceSchema.parse(JSON.parse(raw))
+            const resourceWithPack = { ...resource, packId }
+
+            this._resourcesById.set(resource.id, resourceWithPack)
+            this._resourceIds.push(resource.id)
+
+            if (!this._resourcesByType.has(resource.type)) {
+              this._resourcesByType.set(resource.type, [])
+            }
+            this._resourcesByType.get(resource.type)!.push(resourceWithPack)
+
+            if (!this._resourcesByLevel.has(resource.level)) {
+              this._resourcesByLevel.set(resource.level, [])
+            }
+            this._resourcesByLevel.get(resource.level)!.push(resourceWithPack)
+          } catch {
+          }
         }
       }
     }

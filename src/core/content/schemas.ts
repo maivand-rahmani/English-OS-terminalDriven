@@ -1,6 +1,29 @@
 import { z } from 'zod'
 import { CefrLevelSchema, SkillTrackSchema } from '../schemas/common.js'
 
+// ── Resource types ──
+
+export const ResourceTypeSchema = z.enum([
+  'youtube', 'article', 'podcast', 'audio', 'transcript', 'dialogue', 'pronunciation-sample',
+])
+export type ResourceType = z.infer<typeof ResourceTypeSchema>
+
+// An external learning resource (video, article, audio, etc.)
+export const ResourceSchema = z.object({
+  id: z.string(),
+  type: ResourceTypeSchema,
+  title: z.string(),
+  url: z.string().optional(),
+  transcript: z.string().optional(),
+  level: CefrLevelSchema,
+  concepts: z.array(z.string()).default([]),
+  duration: z.number().int().positive().optional(),
+  source: z.string().optional(),
+  description: z.string().optional(),
+}).describe('An external learning resource (video, article, audio, etc.)')
+
+export type Resource = z.infer<typeof ResourceSchema>
+
 export const CommonMistakeSchema = z.object({
   pattern: z.string(),
   correction: z.string(),
@@ -43,6 +66,7 @@ export const LessonSchema = z.object({
   estimatedMinutes: z.number().int().positive(),
   tags: z.array(z.string()),
   concepts: z.array(z.string()).default([]),
+  resources: z.array(z.string()).default([]),
   prerequisites: z.array(z.string()),
   explanation: z.object({ english: z.string(), russianHint: z.string().optional() }),
   examples: z.array(z.object({ english: z.string(), note: z.string().optional() })),

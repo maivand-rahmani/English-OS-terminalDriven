@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { ContentPackManifestSchema, LessonSchema } from './schemas.js'
-import type { ContentPackManifest, Lesson } from './schemas.js'
+import { ContentPackManifestSchema, LessonSchema, ResourceSchema } from './schemas.js'
+import type { ContentPackManifest, Lesson, Resource } from './schemas.js'
 
 export interface ListPacksResult {
   packId: string
@@ -129,6 +129,136 @@ export function loadLessonsByTrack(contentDir: string, track: string): Lesson[] 
         results.push(LessonSchema.parse(parsed))
       } catch {
         // Skip invalid lesson files
+      }
+    }
+  }
+
+  return results
+}
+
+export function loadResource(packDir: string, resourceId: string): Resource | null {
+  const resourcesDir = join(packDir, 'resources')
+  let typeDirs: string[]
+  try {
+    typeDirs = readdirSync(resourcesDir, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name)
+  } catch {
+    return null
+  }
+
+  for (const type of typeDirs) {
+    const resourcePath = join(resourcesDir, type, `${resourceId}.json`)
+    if (!existsSync(resourcePath)) continue
+
+    try {
+      const raw = readFileSync(resourcePath, 'utf-8')
+      const parsed = JSON.parse(raw)
+      return ResourceSchema.parse(parsed)
+    } catch {
+      return null
+    }
+  }
+
+  return null
+}
+
+export function loadResourcesByType(packDir: string, type: string): Resource[] {
+  const resourcesDir = join(packDir, 'resources', type)
+  let resourceFiles: string[]
+  try {
+    resourceFiles = readdirSync(resourcesDir).filter(f => f.endsWith('.json'))
+  } catch {
+    return []
+  }
+
+  const results: Resource[] = []
+  for (const file of resourceFiles) {
+    try {
+      const raw = readFileSync(join(resourcesDir, file), 'utf-8')
+      const parsed = JSON.parse(raw)
+      results.push(ResourceSchema.parse(parsed))
+    } catch {
+      // Skip invalid resource files
+    }
+  }
+
+  return results
+}
+
+export function discoverResourceIds(packDir: string): string[] {
+  const resourcesDir = join(packDir, 'resources')
+  let typeDirs: string[]
+  try {
+    typeDirs = readdirSync(resourcesDir, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name)
+  } catch {
+    return []
+  }
+
+  const ids: string[] = []
+  for (const type of typeDirs) {
+    const typeDir = join(resourcesDir, type)
+    let files: string[]
+    try {
+      files = readdirSync(typeDir).filter(f => f.endsWith('.json'))
+    } catch {
+      continue
+    }
+
+    for (const file of files) {
+      if (file.endsWith('.json')) {
+        ids.push(file.slice(0, -5))
+      }
+    }
+  }
+
+  ids.sort((a, b) => a.localeCompare(b))
+  return ids
+}
+
+export function findResourceById(contentDir: string, resourceId: string): { pack: ListPacksResult; resource: Resource } | null {
+  const packs = discoverPacks(contentDir)
+
+  for (const pack of packs) {
+    const resource = loadResource(join(contentDir, pack.packId), resourceId)
+    if (resource !== null) {
+      return { pack, resource }
+    }
+  }
+
+  return null
+}
+
+export function loadResourcesInPack(packDir: string): Resource[] {
+  const resourcesDir = join(packDir, 'resources')
+  let typeDirs: string[]
+  try {
+    typeDirs = readdirSync(resourcesDir, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name)
+  } catch {
+    return []
+  }
+
+  const results: Resource[] = []
+  for (const type of typeDirs) {
+    const typeDir = join(resourcesDir, type)
+    let resourceFiles: string[]
+    try {
+      resourceFiles = readdirSync(typeDir).filter(f => f.endsWith('.json'))
+    } catch {
+      continue
+    }
+
+    for (const file of resourceFiles) {
+      try {
+        const raw = readFileSync(join(typeDir, file), 'utf-8')
+        const parsed = JSON.parse(raw)
+        results.push(ResourceSchema.parse(parsed))
+      } catch {
+        // Skip invalid resource files
       }
     }
   }

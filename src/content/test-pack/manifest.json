@@ -8,7 +8,7 @@
   "levels": ["A2", "B1"],
   "tracks": ["grammar", "speaking"],
   "lessonCount": 2,
-  "resourceCount": 0,
+  "resourceCount": 2,
   "minAppVersion": "1.0.0",
   "createdAt": "2026-01-01T00:00:00.000Z",
   "updatedAt": "2026-01-01T00:00:00.000Z"

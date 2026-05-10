@@ -33,18 +33,7 @@ export interface PackHeuristicResult {
 
 // ── Constants ──
 
-const VALID_TRACKS = ['grammar', 'vocabulary', 'listening', 'speaking', 'writing'] as const
-
-/** Pattern: `{track}/{subcategory}/{specific}` */
 const CONCEPT_ID_PATTERN = /^(grammar|vocabulary|listening|speaking|writing)\/[a-z0-9-]+\/[a-z0-9-]+$/
-
-const CEFR_LEVEL_ORDER: Record<string, number> = {
-  A2: 0,
-  B1: 1,
-  B2: 2,
-  C1: 3,
-  C2: 4,
-}
 
 // ── Helpers ──
 
@@ -177,13 +166,6 @@ function checkProductionAlignment(
     passed: true,
     message: `Production task rubric aligns with ${matchingConcepts.length} lesson concept${matchingConcepts.length > 1 ? 's' : ''}`,
   }
-}
-
-/**
- * Given a lesson level string ('A2', 'B1', etc.) return its numeric order index.
- */
-function levelToIndex(level: string): number {
-  return CEFR_LEVEL_ORDER[level] ?? -1
 }
 
 // ── checkHeuristics ──

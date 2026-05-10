@@ -1,8 +1,7 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { LessonSchema, ExerciseSchema, ResourceSchema, ContentPackManifestSchema } from '../content/schemas.js'
-import type { Lesson, Exercise, Resource, ContentPackManifest } from '../content/schemas.js'
-import { z } from 'zod'
+import { dirname } from 'node:path'
+import { LessonSchema, ContentPackManifestSchema } from '../content/schemas.js'
+import type { Lesson, Exercise } from '../content/schemas.js'
 
 // ── Types ──
 

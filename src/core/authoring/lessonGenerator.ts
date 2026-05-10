@@ -1,6 +1,6 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
-import { CefrLevelSchema, SkillTrackSchema, type CefrLevel, type SkillTrack } from '../schemas/common.js'
+import { type CefrLevel, type SkillTrack } from '../schemas/common.js'
 import { LessonSchema, type Lesson, type Exercise, type ProductionTask } from '../content/schemas.js'
 
 // ── Types ──

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { validatePack } from '../content/validate.js'
@@ -88,11 +88,6 @@ export function publishPack(packPath: string, outputPath: string): PublishResult
  */
 export function readPublishedPackInfo(archivePath: string): { packId: string; version: string; name: string } | null {
   try {
-    const output = execFileSync('tar', ['-xzf', archivePath, '--to-stdout'], {
-      stdio: 'pipe',
-      timeout: 10000,
-    })
-    // tar --to-stdout outputs all files; we need just manifest.json
     const manifestOutput = execFileSync('tar', ['-xzf', archivePath, '--to-stdout', '*/manifest.json'], {
       stdio: 'pipe',
       timeout: 10000,

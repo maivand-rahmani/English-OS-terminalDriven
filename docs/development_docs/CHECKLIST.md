@@ -1097,12 +1097,12 @@ Enable scalable curriculum production.
 
 ## Checklist
 
-* [ ] Create lesson generator
-* [ ] Create schema editor
-* [ ] Create preview tooling
-* [ ] Create validation dashboard
-* [ ] Create author guidelines
-* [ ] Create review workflow
+* [x] Create lesson generator
+* [x] Create schema editor
+* [x] Create preview tooling
+* [x] Create validation dashboard
+* [x] Create author guidelines
+* [x] Create review workflow
 
 ---
 
@@ -1121,11 +1121,11 @@ Enable scalable curriculum production.
 
 ## Checklist
 
-* [ ] Add quality validator
-* [ ] Add content scoring
-* [ ] Add educational heuristics
-* [ ] Add duplicate detection
-* [ ] Add readability checks
+* [x] Add quality validator
+* [x] Add content scoring
+* [x] Add educational heuristics
+* [x] Add duplicate detection
+* [x] Add readability checks
 
 ---
 
@@ -1222,9 +1222,9 @@ content/
 * [x] curriculum CLI commands
 * [x] adaptive planner (mastery-aware, prereq enforcement, interleaving, fatigue, balancing)
 * [x] difficulty calibration (tracking + adaptive recommendations)
-* [ ] prerequisite-aware planner
-* [ ] review prioritization
-* [ ] adaptive difficulty
+* [x] prerequisite-aware planner
+* [x] review prioritization
+* [x] adaptive difficulty
 
 ---
 
@@ -1242,9 +1242,8 @@ content/
 ## Scaling Layer
 
 * [x] analytics
-* [ ] author tooling
-* [ ] quality gates
-* [x] resource ecosystem
+* [x] author tooling
+* [x] quality gates
 * [ ] publishing system
 
 

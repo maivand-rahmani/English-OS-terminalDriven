@@ -1,697 +1,260 @@
-> Last updated: 2026-05-10
+# TUI V3 — Design System & UI Rules
 
-# Design Specification
+## 0. Philosophy
 
-## Design Goal
+TUI V3 is not a CLI wrapper. It is a **terminal-native application interface** that behaves like a lightweight desktop app rendered in text form.
 
-English OS 2.0 should feel like a serious terminal learning environment: calm, structured, responsive, and motivating through clarity rather than noise.
+Core principles:
 
-The terminal UI should make the learner feel:
+* ⚡ Clarity over decoration
+* 🧠 Information density without chaos
+* 🎯 One screen = one intent
+* 🧩 Composability over duplication
+* 🪶 Minimal visual noise, maximum signal
 
-- I know what to do today.
-- I can see my progress.
-- I can see what is weak.
-- I have a clear next action.
-- I am producing English, not just reading about it.
+---
 
-> **V2.0 Update**: The V1.0 design language (panels, colors, typography, navigation) is fully retained.
-> V2.0 adds new screen types for concept graph visualization, content registry management,
-> resource scheduling, and analytics dashboards. All V2.0 screens follow the same design principles.
+## 1. Layout System
 
-## Product Personality
+### 1.1 Screen Structure (mandatory)
 
-The voice should be:
+Every screen MUST follow this structure:
 
-- Clear.
-- Direct.
-- Encouraging.
-- Practical.
-- English-first.
-- Friendly without being childish.
-
-Use short phrases:
-
-- "Today’s output is still missing."
-- "Speaking is your weakest track this week."
-- "Review these mistakes before starting a new lesson."
-- "Good. You used Present Perfect correctly 4 times."
-
-Avoid vague praise:
-
-- "Amazing journey!"
-- "You are unstoppable!"
-- "Fantastic vibes!"
-
-The app should sound like a focused coach.
-
-## Language Rules
-
-### Primary Interface
-
-Use English for:
-
-- Navigation.
-- Commands.
-- Screen titles.
-- Stats.
-- Lesson titles.
-- Exercise prompts.
-- Feedback summaries.
-
-### Russian Hints
-
-Use Russian for:
-
-- Grammar hints.
-- A2/B1 explanations.
-- Contrastive mistakes.
-- Onboarding notes.
-
-Example:
-
-```text
-Rule
-Use Present Perfect for life experience when the exact time is not important.
-
-RU hint
-Present Perfect часто говорит об опыте или результате сейчас. Если есть точное время
-yesterday / last week / in 2020, чаще нужен Past Simple.
+```
+HEADER
+CONTENT
+CONTENT (optional second panel)
+FOOTER
 ```
 
-## Visual System
+### 1.2 Sections
 
-### Layout Philosophy
+* Header: screen title + context info (level, date, mode)
+* Content: main data visualization
+* Footer: navigation + shortcuts
 
-Use panels only when they clarify structure. Avoid nesting panels inside panels.
+### 1.3 Panel Rules
 
-Preferred dashboard layout:
+* Maximum 2 vertical content panels per screen
+* Nested panels allowed only inside content (not header/footer)
+* No deep nesting beyond 2 levels
 
-```text
-English OS 2.0                                      Tue, May 5
-Level B1  Streak 4 days  Output today: missing
+---
 
-┌─ Skills ───────────────────────┐  ┌─ Today ─────────────────────┐
-│ Grammar     B1  ███████░░  72  │  │ 1. Present Perfect review    │
-│ Vocabulary  B1  ██████░░░  63  │  │ 2. Work vocabulary recall    │
-│ Listening   A2  ████░░░░░  41  │  │ 3. Speak: last project       │
-│ Speaking    A2  ███░░░░░░  35  │  │ 4. Log your session          │
-│ Writing     A2  ████░░░░░  44  │  │ Estimated: 95 minutes        │
-└────────────────────────────────┘  └──────────────────────────────┘
+## 2. Spacing & Density
 
-┌─ Weak Spots ─────────────────────────────────────────────────────┐
-│ Speaking: short answers, Past Simple vs Present Perfect           │
-│ Next action: eng speak --topic last-project                       │
-└───────────────────────────────────────────────────────────────────┘
+### 2.1 Spacing scale
 
-[Enter] Start plan   [L] Lessons   [S] Speak   [W] Write   [Q] Quit
-```
+Fixed scale only:
 
-### Color Roles
+* 0 → no space
+* 1 → tight (default)
+* 2 → standard separation
+* 3 → section break
 
-Use color consistently:
+No arbitrary spacing values allowed.
 
-- Green: completed, success, correct answers.
-- Yellow: due review, warning, almost complete.
-- Red: missed output, high-severity mistakes.
-- Cyan: active focus, navigation, command names.
-- Blue: informational labels.
-- Gray: secondary metadata and hints.
-- White: main content.
+### 2.2 Density rules
 
-Do not make the interface mostly purple, mostly blue, or mostly one color.
+* Terminal width < 80 → compact mode automatically
+* Terminal width ≥ 100 → expanded layout allowed
+* Never exceed 2 columns layout
 
-### Typography In Terminal
+---
 
-Use terminal text hierarchy:
+## 3. Typography Rules
 
-- Title: bold.
-- Section names: bold or cyan.
-- Secondary data: dim.
-- Important command: cyan.
-- Error: red.
-- Success: green.
-- Warning: yellow.
+Ink Text usage:
 
-Avoid giant ASCII art after onboarding. It wastes learning space.
-
-## Main Screens
-
-### Dashboard
-
-Purpose:
-
-- Show current state.
-- Show today’s plan.
-- Show weak spots.
-- Show next action.
-
-Required elements:
-
-- App name.
-- Date.
-- Current CEFR level.
-- Streak.
-- Output status for today.
-- Skill bars.
-- Today’s tasks.
-- Due review count.
-- Weakest skill.
-- Command hints.
-
-Empty state:
-
-- If no profile exists, launch onboarding.
-- If no sessions exist, show a first-session plan.
-
-### Onboarding
-
-Purpose:
-
-- Create initial learner profile.
-- Set daily study target.
-- Explain AI setup.
-
-Questions:
-
-- Display name.
-- Starting level estimate.
-- Daily goal minutes.
-- Preferred balance: English with Russian hints.
-
-Do not ask too many questions. The learner should reach the dashboard quickly.
-
-### Today Plan Screen
-
-Purpose:
-
-- Show the session structure.
-- Let learner start tasks in order.
-
-Required elements:
-
-- Estimated total time.
-- Task list.
-- Skill tags.
-- Output marker.
-- Review marker.
-
-Task states:
-
-- Pending.
-- Active.
-- Done.
-- Skipped.
-
-Skipping output should be allowed but visibly marked as a problem in stats.
-
-### Lesson Screen
-
-Purpose:
-
-- Teach one topic.
-- Let learner complete checklist and practice.
-
-Required elements:
-
-- Lesson title.
-- CEFR level.
-- Skill track.
-- Estimated minutes.
-- Rule or explanation.
-- Russian hint.
-- Examples.
-- Practice task.
-- Checklist.
-- Completion state.
-
-Lesson screen should keep text wrapped. Long grammar explanations should be broken into sections.
-
-### Practice Screen
-
-Purpose:
-
-- Run exercises.
-- Give immediate feedback.
-- Update progress.
-
-Required elements:
-
-- Prompt.
-- Input area.
-- Current question count.
-- Correct/incorrect result.
-- Explanation.
-- Continue or exit option.
-
-Feedback should be specific:
-
-```text
-Correct.
-"I have visited London" works because the exact time is not important.
-```
-
-Incorrect feedback:
-
-```text
-Not quite.
-Use Past Simple with "yesterday": "I visited London yesterday."
-```
-
-### Speaking Screen
-
-Purpose:
-
-- Make the learner speak aloud.
-- Capture transcript.
-- Get feedback.
-
-Flow:
-
-```text
-Prompt
-Tell me about your last project. Explain:
-- what the project was
-- what you built
-- what was difficult
-- what you learned
-
-Target: 2 minutes
-Press Enter when you are ready.
-```
-
-After timer:
-
-```text
-Paste or type what you said.
-Finish with Ctrl+D or a submit action.
-```
-
-Feedback view:
-
-```text
-Speaking Feedback
-Fluency       62
-Grammar       58
-Vocabulary    66
-Clarity       70
-
-Strong point
-You explained the project sequence clearly.
-
-Fix next
-Use Past Simple for finished project actions.
-
-Corrections
-1. I have worked on it last month -> I worked on it last month.
-2. We was building -> We were building.
-3. It help me learn -> It helped me learn.
-
-Next drill
-Say 5 sentences about yesterday’s work using Past Simple.
-```
-
-### Writing Screen
-
-Purpose:
-
-- Produce written English.
-- Get correction and reusable rules.
-
-Writing tasks should be practical:
-
-- Daily reflection.
-- Project update.
-- Short opinion.
-- Message to teammate.
-- Bug explanation.
-
-Feedback view:
-
-```text
-Writing Feedback
-CEFR estimate: B1
-
-Corrected version
-...
-
-Main issues
-- Article missing before singular countable noun.
-- Past tense missing in finished actions.
-
-Vocabulary upgrade
-"make project" -> "build a project"
-```
-
-### Stats Screen
-
-Purpose:
-
-- Show progress and next action.
-
-Required sections:
-
-- Skill scores.
-- CEFR per skill.
-- Weekly minutes.
-- Output days.
-- Speaking minutes.
-- Writing words.
-- Completed topics.
-- Weak topics.
-- Recommended next action.
-
-Stats must be explainable. If a score changed, show why.
-
-Example:
-
-```text
-Speaking +3
-Reason: completed 2-minute transcript and reviewed 3 corrections.
-```
-
-### Review Screen
-
-Purpose:
-
-- Repeat weak topics and mistakes.
-
-Required sections:
-
-- Due mistakes.
-- Due lessons.
-- Quick recall prompts.
-- Weekly reflection.
-
-Mistake card:
-
-```text
-Original
-I have finished it yesterday.
-
-Correction
-I finished it yesterday.
-
-Why
-Use Past Simple with exact past time: yesterday.
-
-[R] Remembered   [A] Again
-```
-
-### Content Packs Screen
-
-Purpose:
-
-- Show installed lesson/resource packs.
-- Help the learner add content after v1.0.
-- Make empty libraries understandable instead of broken.
-
-Required sections:
-
-- Installed packs.
-- Pack version.
-- Levels covered.
-- Tracks covered.
-- Lesson count.
-- Resource count.
-- Validation status.
-- Import command hint.
-
-Empty state:
-
-```text
-No lesson packs installed yet.
-
-English OS is ready. Add a content pack to start lessons:
-eng content validate ./packs/b1-core
-eng content import ./packs/b1-core
-```
-
-## Command Output Design
-
-Direct commands should be beautiful but not full-screen.
-
-### `eng start`
-
-Example:
-
-```text
-Today’s Plan
-
-Level: B1
-Weakest track: Speaking
-Estimated time: 95 min
-
-1. Grammar      Present Perfect review      20 min
-2. Vocabulary   Work verbs recall           15 min
-3. Speaking     Last project monologue      25 min
-4. Review       3 mistakes due              15 min
-5. Log          Save session                5 min
-
-Output required today: speaking
-Next: eng lesson b1-present-perfect
-```
-
-### `eng stats`
-
-Example:
-
-```text
-Progress
-
-Grammar      B1  72  ███████░░░
-Vocabulary   B1  63  ██████░░░░
-Listening    A2  41  ████░░░░░░
-Speaking     A2  35  ███░░░░░░░
-Writing      A2  44  ████░░░░░░
-
-This week
-Minutes: 310
-Output days: 3/7
-Speaking: 18 min
-Writing: 420 words
-
-Weak spot
-Present Perfect vs Past Simple in speaking.
-
-Next
-eng speak --topic last-project
-```
-
-### `eng content list`
-
-Example:
-
-```text
-Content Packs
-
-No packs installed.
-
-Next
-eng content validate ./packs/b1-core
-eng content import ./packs/b1-core
-```
-
-With packs:
-
-```text
-Content Packs
-
-b1-core        v1.0.0   B1      grammar,vocabulary,speaking   42 lessons
-dev-english    v1.0.0   B1-B2   vocabulary,speaking,writing   28 lessons
-
-Next
-eng lesson b1-present-perfect
-```
-
-### `eng content validate <path>`
-
-Example:
-
-```text
-Validating content pack
-
-Path: ./packs/b1-core
-Result: valid
-
-Lessons: 42
-Resources: 18
-Levels: B1
-Tracks: grammar, vocabulary, speaking, writing
-```
-
-## Navigation
-
-TUI keyboard rules:
-
-- `q`: quit.
-- `esc`: back.
-- `enter`: select or continue.
-- `tab`: next focus.
-- `shift+tab`: previous focus if supported.
-- Arrow keys: move through lists.
-- Letter shortcuts only for major actions.
-
-Always show available shortcuts at the bottom of the screen.
-
-## Responsive Terminal Behavior
-
-The app should support:
-
-- 80 columns.
-- 100 columns.
-- Wide terminals.
-
-At narrow width:
-
-- Stack panels vertically.
-- Shorten labels.
-- Hide secondary metadata first.
-- Keep commands visible.
-- Wrap lesson text.
-
-Never allow:
-
-- Overlapping text.
-- Broken skill bars.
-- Checklist labels that destroy layout.
-- Long AI feedback spilling horizontally.
-
-## Components
-
-### AppFrame
-
-Responsible for:
-
-- Header.
-- Main content area.
-- Footer command hints.
-- Consistent padding.
-
-### SkillBar
-
-Inputs:
-
-- Skill name.
-- CEFR level.
-- Score.
-- Width.
-- Status.
+| Style       | Usage                    |
+| ----------- | ------------------------ |
+| bold        | headers, section titles  |
+| dimColor    | metadata, secondary info |
+| color=cyan  | navigation, focus        |
+| color=green | success, mastery         |
+| color=red   | errors, weak points      |
 
 Rules:
 
-- Clamp score 0-100.
-- Use fixed bar width.
-- Use color based on score.
+* No overuse of bold
+* No more than 2 color accents per screen section
+* Primary text must remain neutral (white/default)
 
-### Checklist
+---
 
-Inputs:
+## 4. Color System
 
-- Items.
-- Completion state.
-- Focused item.
+Defined semantic palette:
 
-Rules:
-
-- Required items should be visually clear.
-- Completed items use green.
-- Incomplete required items use normal text, not red unless overdue.
-
-### LessonCard
-
-Use for lesson summary lists only. Do not wrap every paragraph in a card.
-
-### Timer
-
-Used in speaking mode.
+* 🟢 success → mastery, completed states
+* 🔴 error → weak concepts, mistakes
+* 🟡 warning → attention needed
+* 🔵 info → analytics, stats
+* ⚪ primary → neutral content
+* ⚫ secondary → metadata
+* 🟣 focus → navigation / active state
 
 Rules:
 
-- Show target time.
-- Show elapsed time.
-- Do not beep by default.
-- Allow manual finish.
+* Colors are semantic, not decorative
+* Never assign colors arbitrarily
 
-## AI Feedback Design
+---
 
-AI feedback must be concise on screen. Store full detail locally, but show the learner the most useful parts first.
+## 5. Component System
 
-Priority order:
+### 5.1 Required shared components
 
-1. Main score or estimate.
-2. One strong point.
-3. Top mistakes.
-4. Corrected examples.
-5. Next drill.
+* ScreenFooter (mandatory everywhere)
+* MasteryBar
+* SkillBar (existing)
+* ResourceCard
+* TrendIndicator
+* ConceptHeatmap
 
-Avoid dumping long model responses into the terminal.
+### 5.2 Component rules
 
-## Empty And Error States
+* Components MUST be stateless unless explicitly required
+* No side effects inside components
+* No direct CLI calls inside UI components
 
-### Missing API Key
+---
 
-Message:
+## 6. Navigation System
 
-```text
-AI feedback is not configured.
+### 6.1 Modes
 
-Set ENGLISH_OS_API_KEY to enable speaking and writing analysis.
-Your session can still be saved.
+* navigation mode (default)
+* command mode (:)
+* process mode (CLI running)
+
+### 6.2 Rules
+
+* Single-key navigation only (K, A, U, L, S, W, etc.)
+* No multi-key combos
+* No modal stacking
+* Esc always returns to Dashboard
+
+---
+
+## 7. Screen Design Rules
+
+Each screen MUST:
+
+* Have a single primary purpose
+* Show loading / empty / data states
+* Never mix 3+ unrelated domains
+
+### Forbidden patterns:
+
+* Multiple dashboards in one screen
+* Mixed analytics + editing UI
+* Inline forms inside read-only screens
+
+---
+
+## 8. Data Visualization Rules
+
+Allowed:
+
+* Bars (SkillBar, MasteryBar)
+* Lists
+* Compact tables
+* Simple grids (max 2 columns)
+
+Not allowed:
+
+* Charts (line, pie, complex graphs)
+* Animations
+* Overdecorated ASCII art
+
+---
+
+## 9. State & Performance
+
+* No blocking renders
+* Lazy-load heavy data via hooks
+* Avoid recomputation in render loops
+* Keep render functions pure
+
+---
+
+## 10. Empty State Design
+
+Every screen MUST define empty state:
+
+Format:
+
+```
+[Title]
+Short explanation (1–2 lines)
+Suggested action
 ```
 
-### Unknown Lesson
+Example:
 
-Message:
-
-```text
-Lesson not found: b1-present-perfectt
-
-Did you mean?
-- b1-present-perfect
-- b1-past-simple
-- b2-project-explanation
+```
+No concepts found
+Import a content pack to start learning
 ```
 
-### Corrupted Data File
+---
 
-Message:
+## 11. Footer Rules
 
-```text
-Progress data could not be read.
-A backup was created, and a fresh progress file was initialized.
+Footer is ALWAYS visible and MUST include:
 
-Backup:
-~/.english-os/progress.json.bak-2026-05-05
-```
+* Navigation shortcuts
+* Command entry hint (:)
+* Quit hint (Q)
 
-### No Concept Data (V2.0)
-Message:
-Concept graph is empty. Import a content pack with concept definitions to see relationships.
+Rules:
 
-### Registry Integrity Error (V2.0)
-Message:
-Content registry data is corrupted. Running reindex... This may take a moment.
+* Must be consistent across all screens
+* Must be generated via ScreenFooter component
+* No manual footer duplication allowed
 
-## Accessibility
+---
 
-Terminal accessibility basics:
+## 12. Interaction Rules
 
-- Do not rely on color alone.
-- Use text labels with bars and statuses.
-- Keep focus visible.
-- Avoid flickering animations.
-- Avoid excessive spinners.
-- Support non-interactive command output.
+* Arrow keys: list navigation
+* Enter: select / drill-down
+* Esc/B: back
+* Q: quit
+* : : command mode
 
-## Design Acceptance Criteria
+No exceptions.
 
-The design is acceptable when:
+---
 
-- A new user understands what to do in under one minute.
-- Dashboard shows all five skills.
-- Today’s plan always has an output task.
-- Weak spots are visible.
-- AI feedback is useful without being overwhelming.
-- Direct commands are readable outside the TUI.
-- Narrow terminal output remains usable.
-- The app feels like a real learning system, not a collection of scripts.
+## 13. V3 Goal Alignment
+
+This design system supports:
+
+* TUI-first product experience
+* High-density learning analytics
+* Concept-driven learning UI
+* Scalable screen architecture for future AI tutor features
+
+---
+
+## 14. Anti-Patterns (strict)
+
+❌ No CLI-style output dumps
+❌ No raw JSON rendering
+❌ No inconsistent spacing
+❌ No per-screen custom UI systems
+❌ No duplicated layout logic
+
+---
+
+## 15. Final Rule
+
+If something does not clearly improve:
+
+* readability
+* navigation speed
+* or cognitive clarity
+
+→ it does not belong in the UI.

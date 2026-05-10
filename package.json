@@ -2,6 +2,8 @@
   "name": "english-os",
   "version": "1.0.0",
   "description": "English OS 2.0 — terminal-driven English learning",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
   "type": "module",
   "main": "dist/cli.js",
   "bin": {

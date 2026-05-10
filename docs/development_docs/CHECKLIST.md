@@ -1,3 +1,5 @@
+> Last updated: 2026-05-10
+
 # English OS 2.0 — Development Checklist
 
 > ## 🟢 V1.0: Complete ✓
@@ -1271,5 +1273,55 @@ and becomes:
 ```txt
 an educational operating system
 ```
+
+
+### Definition of Done for V2.0
+
+V2.0 is done when:
+
+- Content Registry provides O(1) lookups
+- Concept Graph connects all lessons
+- Curriculum covers A2-C2 with production quality
+- Planner adapts to learner mastery
+- AI validates open-ended exercises
+- Resource system integrates external content
+- Analytics track retention
+- Authoring tools exist
+- All tests pass
+
+The system succeeds when:
+
+- Lessons are modular
+- Concepts are measurable
+- Planning is adaptive
+- Review is intelligent
+- Curriculum scales cleanly
+- AI enhances rather than replaces pedagogy
+- New packs can be installed safely
+- Learners receive the right challenge at the right time
+
+---
+
+### Critical Architectural Rules
+
+#### NEVER
+
+- Tie progress to lessons only
+- Use free-form tags at scale
+- Rely purely on string comparison
+- Make AI responsible for pedagogy
+- Scan disk repeatedly
+- Allow uncontrolled metadata
+
+#### ALWAYS
+
+- Track concept mastery
+- Validate curriculum structure
+- Normalize taxonomy
+- Separate deterministic vs AI logic
+- Preserve modular pack architecture
+- Treat lessons as concept containers
+
+> The differentiator is NOT AI. The differentiator is concept architecture, curriculum intelligence, adaptive planning, educational systems design, and scalable content infrastructure.
 
 

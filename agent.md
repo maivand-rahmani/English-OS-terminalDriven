@@ -1,3 +1,5 @@
+> Last updated: 2026-05-10
+
 # English OS 2.0 Agent Guide
 
 ## Purpose

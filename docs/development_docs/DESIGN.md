@@ -426,46 +426,6 @@ eng content validate ./packs/b1-core
 eng content import ./packs/b1-core
 ```
 
-### Concept Graph Screen (V2.0)
-
-Purpose:
-- Visualize concept relationships and prerequisites
-- Show concept mastery levels
-- Identify learning bottlenecks
-
-Required elements:
-- Concept nodes with mastery heat colors
-- Prerequisite edges
-- Reinforcement connections
-- Progress toward next level
-- Recommended concept focus
-
-### Resource Library Screen (V2.0)
-
-Purpose:
-- Browse and schedule external learning resources
-- Track resource completion
-
-Required elements:
-- Resource list by type (video, article, podcast, etc.)
-- CEFR level filters
-- Concept tags
-- Completion status
-- Schedule into daily plan
-
-### Analytics Dashboard (V2.0)
-
-Purpose:
-- Show long-term learning trends
-- Identify retention patterns
-
-Required elements:
-- Concept mastery heatmap
-- Forgetting curve visualization
-- Weekly/monthly trend charts
-- Curriculum coverage gaps
-- Time-to-mastery estimates
-
 ## Command Output Design
 
 Direct commands should be beautiful but not full-screen.

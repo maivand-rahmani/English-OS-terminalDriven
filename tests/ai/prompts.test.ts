@@ -4,6 +4,15 @@ import {
   buildWritingFeedbackPrompt,
   buildGrammarExplanationPrompt,
   buildWeeklyReviewPrompt,
+  buildMCQDistractorPrompt,
+  buildExampleGenerationPrompt,
+  buildParaphrasePrompt,
+  buildPracticeVariantPrompt,
+  buildReviewExercisePrompt,
+  buildRewriteEvaluationPrompt,
+  buildTranslationEvaluationPrompt,
+  buildGrammarScorePrompt,
+  buildSemanticSimilarityPrompt,
 } from '../../src/core/ai/prompts.js'
 
 describe('buildSpeakingFeedbackPrompt', () => {
@@ -124,5 +133,299 @@ describe('buildWeeklyReviewPrompt', () => {
     expect(prompt).toContain('areasToImprove')
     expect(prompt).toContain('nextWeekRecommendation')
     expect(prompt).toContain('encouragement')
+  })
+})
+
+describe('buildMCQDistractorPrompt', () => {
+  it('includes the question in the prompt', () => {
+    const prompt = buildMCQDistractorPrompt('What is the past tense of "go"?', 'went', 'past-tense', 'A2', 3)
+    expect(prompt).toContain('What is the past tense of "go"?')
+  })
+
+  it('includes the correct answer', () => {
+    const prompt = buildMCQDistractorPrompt('What is the past tense of "go"?', 'went', 'past-tense', 'A2', 3)
+    expect(prompt).toContain('went')
+  })
+
+  it('includes the level and count', () => {
+    const prompt = buildMCQDistractorPrompt('Test', 'answer', 'concept-1', 'B1', 4)
+    expect(prompt).toContain('B1')
+    expect(prompt).toContain('4')
+  })
+
+  it('includes JSON field instructions for distractors', () => {
+    const prompt = buildMCQDistractorPrompt('Test', 'answer', 'concept-1', 'A2', 3)
+    expect(prompt).toContain('question')
+    expect(prompt).toContain('correctAnswer')
+    expect(prompt).toContain('distractors')
+    expect(prompt).toContain('conceptId')
+    expect(prompt).toContain('difficulty')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildMCQDistractorPrompt('Test', 'answer', 'concept-1', 'A2', 3)
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildExampleGenerationPrompt', () => {
+  it('includes the conceptId in the prompt', () => {
+    const prompt = buildExampleGenerationPrompt('present-perfect', 'Present Perfect', 'B1', 3)
+    expect(prompt).toContain('present-perfect')
+  })
+
+  it('includes the concept name', () => {
+    const prompt = buildExampleGenerationPrompt('present-perfect', 'Present Perfect', 'B1', 3)
+    expect(prompt).toContain('Present Perfect')
+  })
+
+  it('includes the level and count', () => {
+    const prompt = buildExampleGenerationPrompt('past-simple', 'Past Simple', 'A2', 5)
+    expect(prompt).toContain('A2')
+    expect(prompt).toContain('5')
+  })
+
+  it('includes JSON field instructions for examples', () => {
+    const prompt = buildExampleGenerationPrompt('future-will', 'Future with Will', 'B1', 2)
+    expect(prompt).toContain('conceptId')
+    expect(prompt).toContain('examples')
+    expect(prompt).toContain('sentence')
+    expect(prompt).toContain('explanation')
+    expect(prompt).toContain('difficulty')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildExampleGenerationPrompt('conditionals', 'Conditionals', 'B2', 3)
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildParaphrasePrompt', () => {
+  it('includes the original sentence in the prompt', () => {
+    const prompt = buildParaphrasePrompt('I am very tired today.', 'B1', 2)
+    expect(prompt).toContain('I am very tired today.')
+  })
+
+  it('includes the level and count', () => {
+    const prompt = buildParaphrasePrompt('She runs fast.', 'A2', 3)
+    expect(prompt).toContain('A2')
+    expect(prompt).toContain('3')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildParaphrasePrompt('He is a good teacher.', 'B2', 2)
+    expect(prompt).toContain('original')
+    expect(prompt).toContain('paraphrases')
+    expect(prompt).toContain('text')
+    expect(prompt).toContain('styleNotes')
+    expect(prompt).toContain('difficulty')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildParaphrasePrompt('I like coffee.', 'A2', 1)
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+
+  it('handles multi-line original sentence', () => {
+    const multiLine = 'First sentence.\nSecond sentence.\nThird sentence.'
+    const prompt = buildParaphrasePrompt(multiLine, 'B1', 2)
+    expect(prompt).toContain('First sentence.')
+    expect(prompt).toContain('Second sentence.')
+    expect(prompt).toContain('Third sentence.')
+  })
+})
+
+describe('buildPracticeVariantPrompt', () => {
+  it('includes the exercise type in the prompt', () => {
+    const prompt = buildPracticeVariantPrompt('fill-blank', 'Complete the sentence', 'articles', 'A2', 2)
+    expect(prompt).toContain('fill-blank')
+  })
+
+  it('includes the original prompt', () => {
+    const prompt = buildPracticeVariantPrompt('grammar-drill', 'Choose the correct form', 'verb-tenses', 'B1', 3)
+    expect(prompt).toContain('Choose the correct form')
+  })
+
+  it('includes concept and level', () => {
+    const prompt = buildPracticeVariantPrompt('rewrite', 'Rewrite the sentence', 'passive-voice', 'B2', 2)
+    expect(prompt).toContain('passive-voice')
+    expect(prompt).toContain('B2')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildPracticeVariantPrompt('comprehension', 'Read and answer', 'reading', 'B1', 2)
+    expect(prompt).toContain('originalExerciseId')
+    expect(prompt).toContain('type')
+    expect(prompt).toContain('variants')
+    expect(prompt).toContain('prompt')
+    expect(prompt).toContain('answers')
+    expect(prompt).toContain('difficulty')
+    expect(prompt).toContain('hints')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildPracticeVariantPrompt('transformation', 'Change the sentence', 'reported-speech', 'B2', 2)
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildReviewExercisePrompt', () => {
+  it('includes the conceptIds in the prompt', () => {
+    const prompt = buildReviewExercisePrompt(['past-tense', 'present-perfect'], 'Confusing past and present perfect', 'B1')
+    expect(prompt).toContain('past-tense')
+    expect(prompt).toContain('present-perfect')
+  })
+
+  it('includes the mistake description', () => {
+    const prompt = buildReviewExercisePrompt(['articles'], 'Omitting articles before nouns', 'A2')
+    expect(prompt).toContain('Omitting articles before nouns')
+  })
+
+  it('includes the level', () => {
+    const prompt = buildReviewExercisePrompt(['conditionals'], 'Mixing zero and first conditional', 'B1')
+    expect(prompt).toContain('B1')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildReviewExercisePrompt(['prepositions'], 'Wrong prepositions of place', 'A2')
+    expect(prompt).toContain('conceptIds')
+    expect(prompt).toContain('exercise')
+    expect(prompt).toContain('type')
+    expect(prompt).toContain('prompt')
+    expect(prompt).toContain('answers')
+    expect(prompt).toContain('explanation')
+    expect(prompt).toContain('sourceMistakes')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildReviewExercisePrompt(['word-order'], 'Incorrect word order in questions', 'A2')
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildRewriteEvaluationPrompt', () => {
+  it('includes the original sentence in the prompt', () => {
+    const prompt = buildRewriteEvaluationPrompt('I have been waiting for an hour.', 'I waited for an hour.', 'B1')
+    expect(prompt).toContain('I have been waiting for an hour.')
+  })
+
+  it('includes the learner rewrite in the prompt', () => {
+    const prompt = buildRewriteEvaluationPrompt('She goes to school by bus.', 'She takes the bus to school.', 'A2')
+    expect(prompt).toContain('She takes the bus to school.')
+  })
+
+  it('includes the learner level in the prompt', () => {
+    const prompt = buildRewriteEvaluationPrompt('Test', 'Test rewrite', 'C1')
+    expect(prompt).toContain('C1')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildRewriteEvaluationPrompt('Original', 'Rewrite', 'B2')
+    expect(prompt).toContain('original')
+    expect(prompt).toContain('rewrite')
+    expect(prompt).toContain('isEquivalent')
+    expect(prompt).toContain('confidence')
+    expect(prompt).toContain('differences')
+    expect(prompt).toContain('equivalenceScore')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildRewriteEvaluationPrompt('Test', 'Test', 'A2')
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildTranslationEvaluationPrompt', () => {
+  it('includes the source text in the prompt', () => {
+    const prompt = buildTranslationEvaluationPrompt('Hello, how are you?', 'Hola, ¿cómo estás?', 'English', 'Spanish', 'A2')
+    expect(prompt).toContain('Hello, how are you?')
+  })
+
+  it('includes the translation in the prompt', () => {
+    const prompt = buildTranslationEvaluationPrompt('Good morning', 'Buenos días', 'English', 'Spanish', 'A2')
+    expect(prompt).toContain('Buenos días')
+  })
+
+  it('includes the source and target languages', () => {
+    const prompt = buildTranslationEvaluationPrompt('Hello', 'Bonjour', 'English', 'French', 'B1')
+    expect(prompt).toContain('English')
+    expect(prompt).toContain('French')
+  })
+
+  it('includes the learner level', () => {
+    const prompt = buildTranslationEvaluationPrompt('Test', 'Test', 'English', 'Spanish', 'C1')
+    expect(prompt).toContain('C1')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildTranslationEvaluationPrompt('Hi', 'Salut', 'English', 'French', 'B1')
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+})
+
+describe('buildGrammarScorePrompt', () => {
+  it('includes the sentence in the prompt', () => {
+    const prompt = buildGrammarScorePrompt('He go to school every day.', 'A2')
+    expect(prompt).toContain('He go to school every day.')
+  })
+
+  it('includes the learner level in the prompt', () => {
+    const prompt = buildGrammarScorePrompt('She runs quickly.', 'B2')
+    expect(prompt).toContain('B2')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildGrammarScorePrompt('They was happy.', 'A2')
+    expect(prompt).toContain('originalSentence')
+    expect(prompt).toContain('score')
+    expect(prompt).toContain('errors')
+    expect(prompt).toContain('overallFeedback')
+    expect(prompt).toContain('grammarScore')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildGrammarScorePrompt('Test.', 'B1')
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
+  })
+
+  it('handles special characters in the sentence', () => {
+    const sentence = "It's a dog's life — don't you agree? 100% yes!"
+    const prompt = buildGrammarScorePrompt(sentence, 'C1')
+    expect(prompt).toContain("It's a dog's life — don't you agree? 100% yes!")
+  })
+})
+
+describe('buildSemanticSimilarityPrompt', () => {
+  it('includes textA in the prompt', () => {
+    const prompt = buildSemanticSimilarityPrompt('The cat sat on the mat.', 'A cat was sitting on the rug.')
+    expect(prompt).toContain('The cat sat on the mat.')
+  })
+
+  it('includes textB in the prompt', () => {
+    const prompt = buildSemanticSimilarityPrompt('The cat sat on the mat.', 'A cat was sitting on the rug.')
+    expect(prompt).toContain('A cat was sitting on the rug.')
+  })
+
+  it('includes JSON field instructions', () => {
+    const prompt = buildSemanticSimilarityPrompt('Text A', 'Text B')
+    expect(prompt).toContain('textA')
+    expect(prompt).toContain('textB')
+    expect(prompt).toContain('similarityScore')
+    expect(prompt).toContain('confidence')
+    expect(prompt).toContain('keyDifferences')
+  })
+
+  it('asks for valid JSON only', () => {
+    const prompt = buildSemanticSimilarityPrompt('A', 'B')
+    expect(prompt).toContain('valid JSON')
+    expect(prompt).toContain('No markdown')
   })
 })

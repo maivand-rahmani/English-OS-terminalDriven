@@ -939,12 +939,12 @@ NOT everywhere.
 
 ## Checklist
 
-* [ ] Add semantic rewrite evaluation
-* [ ] Add translation equivalence checking
-* [ ] Add grammar-aware scoring
-* [ ] Add typo tolerance
-* [ ] Add semantic similarity scoring
-* [ ] Add confidence thresholds
+* [x] Add semantic rewrite evaluation
+* [x] Add translation equivalence checking
+* [x] Add grammar-aware scoring
+* [x] Add typo tolerance
+* [x] Add semantic similarity scoring
+* [x] Add confidence thresholds
 
 ---
 
@@ -963,12 +963,12 @@ NOT everywhere.
 
 ## Checklist
 
-* [ ] Generate MCQ distractors
-* [ ] Generate examples
-* [ ] Generate paraphrases
-* [ ] Generate practice variants
-* [ ] Generate review exercises
-* [ ] Add human review pipeline
+* [x] Generate MCQ distractors
+* [x] Generate examples
+* [x] Generate paraphrases
+* [x] Generate practice variants
+* [x] Generate review exercises
+* [x] Add human review pipeline
 
 ---
 
@@ -1231,10 +1231,10 @@ content/
 
 ## AI Systems
 
-* [ ] semantic validation
-* [ ] rewrite evaluation
-* [ ] translation evaluation
-* [ ] exercise generation
+* [x] semantic validation
+* [x] rewrite evaluation
+* [x] translation evaluation
+* [x] exercise generation
 
 ---
 

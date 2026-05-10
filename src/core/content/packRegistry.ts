@@ -128,7 +128,11 @@ export function isRegistryStale(dataDir: string, contentDir: string): boolean {
     const manifestPath = join(packDir, 'manifest.json')
     if (!existsSync(manifestPath)) continue
     try {
-      const mtime = statSyncSafe(manifestPath)
+      const mtimeMs = statSyncSafe(manifestPath)
+      // statSync.mtimeMs has sub-millisecond precision; cache time is
+      // stored as ISO string with only whole-millisecond precision.
+      // Truncate to keep the comparison fair.
+      const mtime = mtimeMs !== null ? Math.floor(mtimeMs) : null
       if (mtime !== null && mtime > cacheTime) return true
     } catch {
       return true

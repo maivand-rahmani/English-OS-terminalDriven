@@ -55,4 +55,25 @@ export {
 } from './lessonGenerator.js'
 export type {
   LessonTemplateParams,
+  TemplateStyle,
 } from './lessonGenerator.js'
+
+export {
+  validateLessonFile,
+  editLessonField,
+  addExercise,
+  validateManifestFile,
+} from './schemaEditor.js'
+export type {
+  ValidationResult,
+  SchemaEditResult,
+  EditOperation,
+} from './schemaEditor.js'
+
+export {
+  publishPack,
+  readPublishedPackInfo,
+} from './publisher.js'
+export type {
+  PublishResult,
+} from './publisher.js'

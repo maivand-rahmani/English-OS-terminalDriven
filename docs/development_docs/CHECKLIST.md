@@ -1244,7 +1244,7 @@ content/
 * [x] analytics
 * [x] author tooling
 * [x] quality gates
-* [ ] publishing system
+* [x] publishing system
 
 
 

@@ -8,38 +8,38 @@ const lessons = [
   {
     id: 'b1-grammar-present-perfect',
     title: 'Present Perfect',
-    level: 'b1' as const,
+    level: 'B1' as const,
     track: 'grammar' as const,
     concepts: ['grammar/b1/present-perfect'],
-    topics: ['present-perfect'],
+    tags: ['grammar', 'b1', 'present-perfect'],
+    resources: [],
+    prerequisites: [],
     estimatedMinutes: 25,
-    difficulty: 5,
-    explanation: 'Test explanation.',
-    examples: ['Example 1.', 'Example 2.', 'Example 3.'],
+    explanation: { english: 'Test explanation.' },
+    examples: [{ english: 'Example 1.' }, { english: 'Example 2.' }, { english: 'Example 3.' }],
     exercises: [
       { id: 'ex-1', type: 'fill-blank' as const, prompt: 'She ___ (visit) Paris.', answer: 'has visited' },
       { id: 'ex-2', type: 'multiple-choice' as const, prompt: 'Choose: I ___ to London.', answer: 'have been' },
     ],
-    productionTask: null,
-    checklist: ['Item 1'],
+    checklist: [{ id: 'chk-1', label: 'Item 1', required: true }],
   },
   {
     id: 'b1-grammar-past-simple',
     title: 'Past Simple',
-    level: 'b1' as const,
+    level: 'B1' as const,
     track: 'grammar' as const,
     concepts: ['grammar/b1/past-simple'],
-    topics: ['past-simple'],
+    tags: ['grammar', 'b1', 'past-simple'],
+    resources: [],
+    prerequisites: [],
     estimatedMinutes: 25,
-    difficulty: 4,
-    explanation: 'Test explanation 2.',
-    examples: ['Example A.', 'Example B.', 'Example C.'],
+    explanation: { english: 'Test explanation 2.' },
+    examples: [{ english: 'Example A.' }, { english: 'Example B.' }, { english: 'Example C.' }],
     exercises: [
       { id: 'ex-1', type: 'fill-blank' as const, prompt: 'She ___ (visit) Paris yesterday.', answer: 'visited' },
       { id: 'ex-2', type: 'multiple-choice' as const, prompt: 'Choose: I ___ to London.', answer: 'have been' },
     ],
-    productionTask: null,
-    checklist: ['Item 1'],
+    checklist: [{ id: 'chk-1', label: 'Item 1', required: true }],
   },
 ]
 
@@ -47,7 +47,6 @@ describe('findDuplicateExercises', () => {
   it('detects similar exercise prompts across lessons', async () => {
     const mod = await getDup()
     const results = mod.findDuplicateExercises(lessons)
-    // ex-2 in both lessons have the same prompt
     expect(results.length).toBeGreaterThanOrEqual(1)
   })
 
@@ -63,5 +62,21 @@ describe('findDuplicateLessons', () => {
     const mod = await getDup()
     const results = mod.findDuplicateLessons(lessons)
     expect(Array.isArray(results)).toBe(true)
+  })
+
+  it('detects same-title duplicates', async () => {
+    const mod = await getDup()
+    const dupes = [
+      { ...lessons[0] },
+      {
+        ...lessons[0],
+        id: 'b1-grammar-present-perfect-copy',
+        concepts: ['grammar/b1/other'],
+        exercises: [{ id: 'ex-1', type: 'multiple-choice' as const, prompt: 'Different prompt.', answer: 'x' }],
+      },
+    ]
+    dupes[1].title = 'Present Perfect'
+    const results = mod.findDuplicateLessons(dupes)
+    expect(results.some(r => r.reason === 'same-title')).toBe(true)
   })
 })

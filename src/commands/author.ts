@@ -10,6 +10,7 @@ import { checkPackHeuristics, generateAuthorGuidelines } from '../core/authoring
 import { validateLessonFile } from '../core/authoring/schemaEditor.js'
 import { analyzePackReadability } from '../core/authoring/readability.js'
 import { findDuplicateLessons, findDuplicateExercises } from '../core/authoring/duplicateDetection.js'
+import { publishPack } from '../core/authoring/publisher.js'
 import { readFileSync } from 'node:fs'
 import { loadLesson } from '../core/content/packs.js'
 import type { Lesson } from '../core/content/schemas.js'
@@ -201,6 +202,33 @@ export function register(program: Command): void {
     })
 
   authorCmd
+    .command('publish')
+    .description('Validate and package a content pack for distribution')
+    .argument('<path>', 'Path to the content pack directory')
+    .option('-o, --output <file>', 'Output archive path', '')
+    .action((path: string, options: { output: string }) => {
+      if (!existsSync(path)) {
+        console.error(chalk.red(`Path not found: ${path}`))
+        process.exit(1)
+      }
+
+      const outputPath = options.output || `${path}.tar.gz`
+
+      const result = publishPack(path, outputPath)
+      if (result.success) {
+        console.log(chalk.green('✓') + ` Pack published: ${chalk.cyan(result.outputPath)}`)
+        console.log(`  Pack ID: ${result.packId}`)
+        process.exit(0)
+      } else {
+        console.error(chalk.red('✖ Publication failed:'))
+        for (const err of result.errors) {
+          console.error(`  ${chalk.red('✖')} ${err}`)
+        }
+        process.exit(1)
+      }
+    })
+
+  authorCmd
     .command('guidelines')
     .description('Print authoring guidelines')
     .action(() => {
@@ -215,6 +243,8 @@ Examples:
   ${chalk.green('eng author preview ./lessons/grammar/b1-present-perfect.json')}
   ${chalk.green('eng author check ./pack')}
   ${chalk.green('eng author validate ./lesson.json')}
+  ${chalk.green('eng author publish ./pack')}
+  ${chalk.green('eng author publish ./pack -o ./dist/my-pack.tar.gz')}
   ${chalk.green('eng author guidelines')}
 `)
 

@@ -8,6 +8,7 @@ import {
   checkDependencies,
   dependencyIssues,
 } from '../../src/core/content/dependencyCheck.js'
+import { ConceptRegistry } from '../../src/core/content/conceptRegistry.js'
 import type { Lesson } from '../../src/core/content/schemas.js'
 
 type LessonWithPack = Lesson & { packId: string }
@@ -211,31 +212,35 @@ describe('detectMissingPrereqs', () => {
 })
 
 describe('detectMissingConcepts', () => {
-  it('returns empty when no known concepts provided (Phase 1 placeholder)', () => {
-    const lessons = [
-      makeLesson('A'),
-    ]
-    const graph = buildGraph(lessons)
-    const missing = detectMissingConcepts(graph, new Set())
-    expect(missing).toEqual([])
-  })
-
-  it('returns warnings when concept IDs are missing from known set', () => {
+  it('returns empty when no concept registry provided', () => {
     const lessons = [
       makeLesson('A', { tags: ['grammar-tenses'] }),
     ]
     const graph = buildGraph(lessons)
-    const missing = detectMissingConcepts(graph, new Set(['grammar-verbs']))
+    const missing = detectMissingConcepts(graph)
+    expect(missing).toEqual([])
+  })
+
+  it('returns warnings when concept IDs are missing from registry', () => {
+    const lessons = [
+      makeLesson('A', { tags: ['grammar-tenses'] }),
+    ]
+    const graph = buildGraph(lessons)
+    const reg = new ConceptRegistry()
+    reg.add({ id: 'grammar-verbs', name: 'Grammar Verbs', taxonomy: 'grammar/verbs', level: 'A2', prerequisites: [], reinforces: [], contrasts: [], difficulty: 2 })
+    const missing = detectMissingConcepts(graph, reg)
     expect(missing.length).toBe(1)
     expect(missing[0].conceptId).toBe('grammar-tenses')
   })
 
-  it('does not flag concepts that are in the known set', () => {
+  it('does not flag concepts that are in the registry', () => {
     const lessons = [
       makeLesson('A', { tags: ['grammar-tenses'] }),
     ]
     const graph = buildGraph(lessons)
-    const missing = detectMissingConcepts(graph, new Set(['grammar-tenses']))
+    const reg = new ConceptRegistry()
+    reg.add({ id: 'grammar-tenses', name: 'Grammar Tenses', taxonomy: 'grammar/tenses', level: 'A2', prerequisites: [], reinforces: [], contrasts: [], difficulty: 2 })
+    const missing = detectMissingConcepts(graph, reg)
     expect(missing).toEqual([])
   })
 })
@@ -274,11 +279,13 @@ describe('checkDependencies', () => {
     expect(report.missingConcepts).toEqual([])
   })
 
-  it('accepts known concepts set', () => {
+  it('accepts concept registry for missing concept detection', () => {
     const lessons = [
       makeLesson('A', { tags: ['known-tag', 'unknown-tag'] }),
     ]
-    const report = checkDependencies(lessons, new Set(['known-tag']))
+    const reg = new ConceptRegistry()
+    reg.add({ id: 'known-tag', name: 'Known', taxonomy: 'test', level: 'A2', prerequisites: [], reinforces: [], contrasts: [], difficulty: 2 })
+    const report = checkDependencies(lessons, reg)
     expect(report.missingConcepts.length).toBe(1)
     expect(report.missingConcepts[0].conceptId).toBe('unknown-tag')
   })

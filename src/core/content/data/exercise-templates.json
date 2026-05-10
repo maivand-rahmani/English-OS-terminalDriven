@@ -1,0 +1,383 @@
+[
+  {
+    "id": "mcq-standard",
+    "name": "Multiple Choice Standard",
+    "exerciseType": "multiple-choice",
+    "description": "Standard multiple-choice question with one correct answer and distractors",
+    "parameters": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": true,
+        "description": "The question or prompt text"
+      },
+      {
+        "name": "correctAnswer",
+        "type": "string",
+        "required": true,
+        "description": "The correct answer"
+      },
+      {
+        "name": "distractors",
+        "type": "string[]",
+        "required": true,
+        "description": "Array of incorrect answer options"
+      },
+      {
+        "name": "conceptContext",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Optional context about the concept being tested"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Choose the correct answer: {{prompt}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.8,
+      "vocabulary": 0.6,
+      "listening": 0.2,
+      "speaking": 0.2,
+      "writing": 0.2
+    },
+    "difficultyBase": 5,
+    "tags": [
+      "comprehension",
+      "recognition"
+    ]
+  },
+  {
+    "id": "fill-blank-context",
+    "name": "Fill in the Blank with Context",
+    "exerciseType": "fill-blank",
+    "description": "Complete a sentence by filling in the missing word with contextual support",
+    "parameters": [
+      {
+        "name": "sentence",
+        "type": "string",
+        "required": true,
+        "description": "The sentence with a blank indicated by ___"
+      },
+      {
+        "name": "blankWord",
+        "type": "string",
+        "required": true,
+        "description": "The correct word for the blank"
+      },
+      {
+        "name": "context",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional context hint"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Fill in the blank: {{sentence}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.9,
+      "vocabulary": 0.7,
+      "listening": 0.1,
+      "speaking": 0.1,
+      "writing": 0.2
+    },
+    "difficultyBase": 4,
+    "tags": [
+      "production",
+      "recall"
+    ]
+  },
+  {
+    "id": "rewrite-transformation",
+    "name": "Rewrite Transformation",
+    "exerciseType": "rewrite",
+    "description": "Rewrite a sentence using a specific grammatical structure",
+    "parameters": [
+      {
+        "name": "sourceSentence",
+        "type": "string",
+        "required": true,
+        "description": "The original sentence to rewrite"
+      },
+      {
+        "name": "targetStructure",
+        "type": "string",
+        "required": true,
+        "description": "The grammatical structure to use"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Optional hint to guide the rewrite"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Rewrite the sentence using {{targetStructure}}: {{sourceSentence}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.9,
+      "vocabulary": 0.2,
+      "listening": 0.1,
+      "speaking": 0.1,
+      "writing": 0.6
+    },
+    "difficultyBase": 6,
+    "tags": [
+      "transformation",
+      "grammar-practice"
+    ]
+  },
+  {
+    "id": "translate-sentence",
+    "name": "Sentence Translation",
+    "exerciseType": "translate",
+    "description": "Translate a sentence from source language to target language",
+    "parameters": [
+      {
+        "name": "sourceText",
+        "type": "string",
+        "required": true,
+        "description": "The text to translate"
+      },
+      {
+        "name": "sourceLang",
+        "type": "string",
+        "required": true,
+        "description": "Source language code (e.g. \"ru\")"
+      },
+      {
+        "name": "targetLang",
+        "type": "string",
+        "required": true,
+        "description": "Target language code (e.g. \"en\")"
+      },
+      {
+        "name": "acceptableAnswers",
+        "type": "string[]",
+        "required": true,
+        "description": "List of acceptable translations"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Translate from {{sourceLang}} to {{targetLang}}: {{sourceText}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.5,
+      "vocabulary": 0.8,
+      "listening": 0.2,
+      "speaking": 0.2,
+      "writing": 0.4
+    },
+    "difficultyBase": 5,
+    "tags": [
+      "bilingual",
+      "production"
+    ]
+  },
+  {
+    "id": "free-answer-open",
+    "name": "Free Answer Open Question",
+    "exerciseType": "free-answer",
+    "description": "Open-ended question requiring a free-form response",
+    "parameters": [
+      {
+        "name": "question",
+        "type": "string",
+        "required": true,
+        "description": "The open-ended question"
+      },
+      {
+        "name": "rubric",
+        "type": "string[]",
+        "required": true,
+        "description": "Rubric criteria for evaluation"
+      },
+      {
+        "name": "minWords",
+        "type": "number",
+        "required": false,
+        "defaultValue": 30,
+        "description": "Minimum word count"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Answer the question: {{question}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.2,
+      "vocabulary": 0.2,
+      "listening": 0.1,
+      "speaking": 0.7,
+      "writing": 0.9
+    },
+    "difficultyBase": 7,
+    "tags": [
+      "production",
+      "open-ended"
+    ]
+  },
+  {
+    "id": "shadowing-repeat",
+    "name": "Shadowing Repeat",
+    "exerciseType": "shadowing",
+    "description": "Listen to a segment and repeat it aloud for pronunciation practice",
+    "parameters": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "description": "The text to shadow"
+      },
+      {
+        "name": "targetSegments",
+        "type": "string[]",
+        "required": true,
+        "description": "Key segments to focus on"
+      },
+      {
+        "name": "speedHint",
+        "type": "string",
+        "required": false,
+        "defaultValue": "normal",
+        "description": "Speed recommendation"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Listen and repeat: {{text}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.1,
+      "vocabulary": 0.1,
+      "listening": 0.9,
+      "speaking": 0.6,
+      "writing": 0.1
+    },
+    "difficultyBase": 5,
+    "tags": [
+      "pronunciation",
+      "listening-comprehension"
+    ]
+  },
+  {
+    "id": "monologue-prompt",
+    "name": "Monologue Prompt",
+    "exerciseType": "monologue",
+    "description": "Speak about a given topic for a specified duration",
+    "parameters": [
+      {
+        "name": "topic",
+        "type": "string",
+        "required": true,
+        "description": "The topic to speak about"
+      },
+      {
+        "name": "minSeconds",
+        "type": "number",
+        "required": true,
+        "description": "Minimum speaking duration in seconds"
+      },
+      {
+        "name": "points",
+        "type": "string[]",
+        "required": true,
+        "description": "Key points to cover"
+      },
+      {
+        "name": "rubric",
+        "type": "string[]",
+        "required": true,
+        "description": "Evaluation rubric criteria"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Speak about {{topic}} for at least {{minSeconds}} seconds."
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.1,
+      "vocabulary": 0.1,
+      "listening": 0.2,
+      "speaking": 0.9,
+      "writing": 0.4
+    },
+    "difficultyBase": 7,
+    "tags": [
+      "fluency",
+      "speaking-production"
+    ]
+  },
+  {
+    "id": "writing-task",
+    "name": "Writing Task",
+    "exerciseType": "writing",
+    "description": "Write a response on a given topic with specific instructions and rubric",
+    "parameters": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "The writing task title"
+      },
+      {
+        "name": "instructions",
+        "type": "string",
+        "required": true,
+        "description": "Detailed writing instructions"
+      },
+      {
+        "name": "minWords",
+        "type": "number",
+        "required": true,
+        "description": "Minimum word count"
+      },
+      {
+        "name": "rubric",
+        "type": "string[]",
+        "required": true,
+        "description": "Evaluation rubric criteria"
+      }
+    ],
+    "instructions": [
+      {
+        "language": "en",
+        "text": "Write about: {{title}}. {{instructions}}"
+      }
+    ],
+    "skillAffinity": {
+      "grammar": 0.2,
+      "vocabulary": 0.2,
+      "listening": 0.1,
+      "speaking": 0.2,
+      "writing": 0.9
+    },
+    "difficultyBase": 6,
+    "tags": [
+      "production",
+      "extended-writing"
+    ]
+  }
+]

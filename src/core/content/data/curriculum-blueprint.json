@@ -1,0 +1,1364 @@
+{
+  "id": "cefr-default",
+  "version": "1.0.0",
+  "roadmap": [
+    {
+      "level": "A2",
+      "label": "Elementary",
+      "description": "Can communicate in simple and routine tasks requiring a direct exchange of information on familiar topics.",
+      "skillDomains": [
+        {
+          "skill": "grammar",
+          "competencies": [
+            "Present simple and continuous",
+            "Past simple (regular and common irregular verbs)",
+            "Future with \"going to\" and present continuous",
+            "Basic modals: can, must, should"
+          ],
+          "keyDescriptors": [
+            "Forms simple sentences with correct word order",
+            "Uses basic tenses but makes frequent errors",
+            "Understands basic modal usage"
+          ]
+        },
+        {
+          "skill": "vocabulary",
+          "competencies": [
+            "Everyday objects and routines",
+            "Food, drink, and shopping",
+            "Family and personal relationships",
+            "Basic adjectives and prepositions of place"
+          ],
+          "keyDescriptors": [
+            "Has active vocabulary of ~500 words",
+            "Can describe immediate environment",
+            "Understands common phrases and expressions"
+          ]
+        },
+        {
+          "skill": "listening",
+          "competencies": [
+            "Understand slow, clear speech",
+            "Follow short, simple instructions",
+            "Extract key information from simple audio"
+          ],
+          "keyDescriptors": [
+            "Grasps main points in slow, clearly articulated speech",
+            "Requires repetition for unfamiliar topics",
+            "Can follow simple directions"
+          ]
+        },
+        {
+          "skill": "speaking",
+          "competencies": [
+            "Introduce oneself and others",
+            "Ask and answer simple questions",
+            "Describe daily routines and present circumstances"
+          ],
+          "keyDescriptors": [
+            "Speaks in short, isolated phrases",
+            "Pronunciation is understandable with accent",
+            "Frequent pauses for grammatical planning"
+          ]
+        },
+        {
+          "skill": "writing",
+          "competencies": [
+            "Write short, simple notes and messages",
+            "Fill in forms with personal details",
+            "Describe events using basic linking words"
+          ],
+          "keyDescriptors": [
+            "Produces simple sentences with basic connectors",
+            "Spelling of common words is mostly accurate",
+            "Limited to concrete, familiar topics"
+          ]
+        }
+      ],
+      "conceptOrdering": [
+        {
+          "conceptId": "a2-greetings",
+          "order": 0,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "a2-present-simple",
+          "order": 1,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "a2-present-continuous",
+          "order": 2,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "a2-past-simple",
+          "order": 3,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "a2-basic-adjectives",
+          "order": 4,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "a2-prepositions-place",
+          "order": 5,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "a2-daily-routines",
+          "order": 6,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "a2-food-drink",
+          "order": 7,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "a2-modal-can",
+          "order": 8,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "a2-questions-wh",
+          "order": 9,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        }
+      ],
+      "estimatedHours": 80
+    },
+    {
+      "level": "B1",
+      "label": "Threshold",
+      "description": "Can deal with most situations while travelling and produce simple connected text on familiar topics.",
+      "skillDomains": [
+        {
+          "skill": "grammar",
+          "competencies": [
+            "Past continuous and present perfect",
+            "Future forms: will, going to, present continuous",
+            "First conditional and time clauses",
+            "Comparatives and superlatives"
+          ],
+          "keyDescriptors": [
+            "Uses multiple tenses with reasonable accuracy",
+            "Forms conditional sentences correctly",
+            "Compares and contrasts using correct structures"
+          ]
+        },
+        {
+          "skill": "vocabulary",
+          "competencies": [
+            "Travel and transportation",
+            "Work and education",
+            "Opinions and feelings",
+            "Media and entertainment"
+          ],
+          "keyDescriptors": [
+            "Active vocabulary of ~1500 words",
+            "Can express opinions on familiar topics",
+            "Understands common phrasal verbs"
+          ]
+        },
+        {
+          "skill": "listening",
+          "competencies": [
+            "Understand clear standard speech on familiar topics",
+            "Follow TV/radio programs on current affairs",
+            "Understand simple technical instructions"
+          ],
+          "keyDescriptors": [
+            "Follows main points in clear audio",
+            "Can extract specific information from announcements",
+            "Understands attitude and mood from tone"
+          ]
+        },
+        {
+          "skill": "speaking",
+          "competencies": [
+            "Describe experiences and events",
+            "Express opinions and plans",
+            "Handle common travel situations"
+          ],
+          "keyDescriptors": [
+            "Produces connected speech with some fluency",
+            "Can initiate and maintain conversation",
+            "Handles unexpected situations with basic language"
+          ]
+        },
+        {
+          "skill": "writing",
+          "competencies": [
+            "Write personal letters and emails",
+            "Describe experiences and impressions",
+            "Express opinions with supporting reasons"
+          ],
+          "keyDescriptors": [
+            "Writes coherent paragraphs on familiar topics",
+            "Uses linking words for sequence and contrast",
+            "Spelling and punctuation are mostly accurate"
+          ]
+        }
+      ],
+      "conceptOrdering": [
+        {
+          "conceptId": "b1-present-perfect",
+          "order": 0,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b1-past-continuous",
+          "order": 1,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b1-future-will",
+          "order": 2,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b1-first-conditional",
+          "order": 3,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b1-comparatives",
+          "order": 4,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b1-travel-vocabulary",
+          "order": 5,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b1-opinion-expressions",
+          "order": 6,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b1-phrasal-verbs-common",
+          "order": 7,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "b1-time-clauses",
+          "order": 8,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b1-reported-speech-intro",
+          "order": 9,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "b1-modal-verbs",
+          "order": 10,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        }
+      ],
+      "estimatedHours": 120
+    },
+    {
+      "level": "B2",
+      "label": "Vantage",
+      "description": "Can interact with native speakers fluently and produce clear, detailed text on a wide range of subjects.",
+      "skillDomains": [
+        {
+          "skill": "grammar",
+          "competencies": [
+            "Second and third conditionals",
+            "Passive voice across tenses",
+            "Relative clauses (defining and non-defining)",
+            "Reported speech and backshifting"
+          ],
+          "keyDescriptors": [
+            "Uses complex structures with good control",
+            "Switches between active and passive appropriately",
+            "Handles reported speech with correct tense shifts"
+          ]
+        },
+        {
+          "skill": "vocabulary",
+          "competencies": [
+            "Abstract concepts and opinions",
+            "Idioms and collocations",
+            "Professional and semi-formal register",
+            "Nuance and connotation"
+          ],
+          "keyDescriptors": [
+            "Active vocabulary of ~3000 words",
+            "Uses idiomatic expressions appropriately",
+            "Distinguishes formal from informal register"
+          ]
+        },
+        {
+          "skill": "listening",
+          "competencies": [
+            "Understand extended speech and lectures",
+            "Follow complex lines of argument",
+            "Understand most TV news and films in standard dialect"
+          ],
+          "keyDescriptors": [
+            "Follows fast-paced dialogue with natural speech",
+            "Recognizes implicit meaning and attitude",
+            "Can take notes while listening"
+          ]
+        },
+        {
+          "skill": "speaking",
+          "competencies": [
+            "Give detailed descriptions and presentations",
+            "Participate actively in discussions",
+            "Argue for and against a point of view"
+          ],
+          "keyDescriptors": [
+            "Speaks fluently with minimal searching",
+            "Interacts naturally with native speakers",
+            "Handles abstract and concrete topics equally"
+          ]
+        },
+        {
+          "skill": "writing",
+          "competencies": [
+            "Write clear, detailed essays and reports",
+            "Develop arguments with supporting points",
+            "Write formal correspondence and applications"
+          ],
+          "keyDescriptors": [
+            "Writes well-structured text with clear paragraphs",
+            "Uses cohesive devices effectively",
+            "Adapts style and register appropriately"
+          ]
+        }
+      ],
+      "conceptOrdering": [
+        {
+          "conceptId": "b2-second-conditional",
+          "order": 0,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b2-third-conditional",
+          "order": 1,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b2-passive-voice",
+          "order": 2,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b2-relative-clauses",
+          "order": 3,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b2-reported-speech",
+          "order": 4,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b2-argument-essays",
+          "order": 5,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "b2-formal-register",
+          "order": 6,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b2-idioms",
+          "order": 7,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "b2-collocations",
+          "order": 8,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b2-presentation-skills",
+          "order": 9,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "b2-discussion-strategies",
+          "order": 10,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "b2-cohesive-devices",
+          "order": 11,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        }
+      ],
+      "estimatedHours": 180
+    },
+    {
+      "level": "C1",
+      "label": "Advanced",
+      "description": "Can use language flexibly for social, academic, and professional purposes with a high degree of accuracy.",
+      "skillDomains": [
+        {
+          "skill": "grammar",
+          "competencies": [
+            "Mixed conditionals and inversion",
+            "Advanced passive constructions",
+            "Modal perfects (must have, should have)",
+            "Cleft sentences and fronting"
+          ],
+          "keyDescriptors": [
+            "Masters complex structures without effort",
+            "Uses inversion for emphasis and style",
+            "Selects appropriate register through grammar choices"
+          ]
+        },
+        {
+          "skill": "vocabulary",
+          "competencies": [
+            "Academic and technical vocabulary",
+            "Nuanced expression of certainty and doubt",
+            "Register-sensitive word choice",
+            "Figurative language and literary devices"
+          ],
+          "keyDescriptors": [
+            "Active vocabulary of ~5000 words",
+            "Selects precise vocabulary for context",
+            "Understands and uses figurative expressions"
+          ]
+        },
+        {
+          "skill": "listening",
+          "competencies": [
+            "Understand implied meaning and inference",
+            "Follow specialized lectures and presentations",
+            "Understand diverse dialects and registers"
+          ],
+          "keyDescriptors": [
+            "Comprehends rapid, colloquial speech",
+            "Infers attitude, mood, and intent from speech",
+            "Processes complex information in real time"
+          ]
+        },
+        {
+          "skill": "speaking",
+          "competencies": [
+            "Present complex topics coherently",
+            "Handle difficult or sensitive conversations",
+            "Use persuasion and negotiation effectively"
+          ],
+          "keyDescriptors": [
+            "Speaks fluently and spontaneously",
+            "Adjusts language to audience and purpose",
+            "Handles abstract and hypothetical topics with ease"
+          ]
+        },
+        {
+          "skill": "writing",
+          "competencies": [
+            "Write well-structured academic papers",
+            "Produce professional reports and proposals",
+            "Write persuasive and analytical text"
+          ],
+          "keyDescriptors": [
+            "Produces sophisticated, well-organized text",
+            "Maintains consistent register and style",
+            "Integrates sources and references appropriately"
+          ]
+        }
+      ],
+      "conceptOrdering": [
+        {
+          "conceptId": "c1-mixed-conditionals",
+          "order": 0,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c1-inversion",
+          "order": 1,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c1-modal-perfects",
+          "order": 2,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c1-cleft-sentences",
+          "order": 3,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c1-advanced-passive",
+          "order": 4,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c1-academic-essays",
+          "order": 5,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c1-professional-reports",
+          "order": 6,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "c1-persuasion-techniques",
+          "order": 7,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c1-nuance-certainty",
+          "order": 8,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "c1-literary-devices",
+          "order": 9,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "c1-fronting-emphasis",
+          "order": 10,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        }
+      ],
+      "estimatedHours": 240
+    },
+    {
+      "level": "C2",
+      "label": "Mastery",
+      "description": "Can express oneself spontaneously, very fluently, and precisely, differentiating finer shades of meaning even in complex situations.",
+      "skillDomains": [
+        {
+          "skill": "grammar",
+          "competencies": [
+            "All conditional forms with nuance",
+            "Ellipsis and substitution",
+            "Cohesion beyond sentence level",
+            "Stylistic variation for effect"
+          ],
+          "keyDescriptors": [
+            "Grammatical precision approaching native level",
+            "Uses ellipsis and substitution naturally",
+            "Varies grammatical structure for stylistic effect"
+          ]
+        },
+        {
+          "skill": "vocabulary",
+          "competencies": [
+            "Specialized domain vocabulary",
+            "Idiomatic and colloquial mastery",
+            "Connotation and subtext",
+            "Proverbs and cultural references"
+          ],
+          "keyDescriptors": [
+            "Active vocabulary of ~8000+ words",
+            "Uses idiomatic language naturally and accurately",
+            "Differentiates fine shades of meaning"
+          ]
+        },
+        {
+          "skill": "listening",
+          "competencies": [
+            "Understand any kind of spoken language",
+            "Process specialized or academic discourse",
+            "Recognize rhetorical devices and subtext"
+          ],
+          "keyDescriptors": [
+            "Comprehends all spoken language with ease",
+            "Processes multiple speakers and overlapping dialogue",
+            "Identifies rhetorical strategies and implicit bias"
+          ]
+        },
+        {
+          "skill": "speaking",
+          "competencies": [
+            "Participate fully in any conversation",
+            "Present with confidence and authority",
+            "Use humor, irony, and subtle communication"
+          ],
+          "keyDescriptors": [
+            "Speaks with native-like fluency and precision",
+            "Adapts effortlessly to any social context",
+            "Uses language creatively and expressively"
+          ]
+        },
+        {
+          "skill": "writing",
+          "competencies": [
+            "Write complex, nuanced texts in any genre",
+            "Produce publishable content",
+            "Adapt style to any audience and purpose"
+          ],
+          "keyDescriptors": [
+            "Produces text with native-level command",
+            "Masters multiple genres and registers",
+            "Edits and revises for precision and impact"
+          ]
+        }
+      ],
+      "conceptOrdering": [
+        {
+          "conceptId": "c2-ellipsis-substitution",
+          "order": 0,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c2-stylistic-variation",
+          "order": 1,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c2-advanced-cohesion",
+          "order": 2,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c2-nuanced-conditionals",
+          "order": 3,
+          "requiredForLevelUp": true,
+          "reviewPriority": "core"
+        },
+        {
+          "conceptId": "c2-specialized-vocabulary",
+          "order": 4,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c2-idiomatic-expressions",
+          "order": 5,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c2-proverbs-culture",
+          "order": 6,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "c2-rhetorical-devices",
+          "order": 7,
+          "requiredForLevelUp": false,
+          "reviewPriority": "important"
+        },
+        {
+          "conceptId": "c2-publishable-writing",
+          "order": 8,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        },
+        {
+          "conceptId": "c2-humor-irony",
+          "order": 9,
+          "requiredForLevelUp": false,
+          "reviewPriority": "supplementary"
+        }
+      ],
+      "estimatedHours": 300
+    }
+  ],
+  "boundaries": [
+    {
+      "skill": "grammar",
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "distinguishingFeatures": [
+        "Moving from present-only to past and future tenses",
+        "Introduction of present perfect",
+        "Basic conditionals appear"
+      ],
+      "newCompetencies": [
+        "Present perfect",
+        "First conditional",
+        "Past continuous"
+      ]
+    },
+    {
+      "skill": "vocabulary",
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "distinguishingFeatures": [
+        "Vocabulary expands from concrete to abstract topics",
+        "Introduction of common phrasal verbs",
+        "Opinion vocabulary emerges"
+      ],
+      "newCompetencies": [
+        "Phrasal verbs",
+        "Opinion expressions",
+        "Travel vocabulary"
+      ]
+    },
+    {
+      "skill": "listening",
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "distinguishingFeatures": [
+        "Can follow clear speech on familiar topics",
+        "Moves from single words to connected speech",
+        "Begins extracting specific details"
+      ],
+      "newCompetencies": [
+        "Follow TV/radio programs",
+        "Understand technical instructions"
+      ]
+    },
+    {
+      "skill": "speaking",
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "distinguishingFeatures": [
+        "Phrases become connected sentences",
+        "Can express opinions with reasons",
+        "Travel situations handled independently"
+      ],
+      "newCompetencies": [
+        "Express opinions",
+        "Handle travel situations",
+        "Describe experiences"
+      ]
+    },
+    {
+      "skill": "writing",
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "distinguishingFeatures": [
+        "Sentences become paragraphs",
+        "Linking words for sequence appear",
+        "Can express opinions in writing"
+      ],
+      "newCompetencies": [
+        "Personal letters and emails",
+        "Opinion paragraphs"
+      ]
+    },
+    {
+      "skill": "grammar",
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "distinguishingFeatures": [
+        "Second and third conditionals",
+        "Passive voice across tenses",
+        "Relative clauses for complex sentences"
+      ],
+      "newCompetencies": [
+        "Second/third conditionals",
+        "Passive voice",
+        "Relative clauses"
+      ]
+    },
+    {
+      "skill": "vocabulary",
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "distinguishingFeatures": [
+        "Abstract and professional vocabulary",
+        "Idioms and collocations emerge",
+        "Register awareness develops"
+      ],
+      "newCompetencies": [
+        "Abstract concepts",
+        "Idioms and collocations",
+        "Register awareness"
+      ]
+    },
+    {
+      "skill": "listening",
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "distinguishingFeatures": [
+        "Follows fast-paced dialogue",
+        "Recognizes implicit meaning",
+        "Can take notes while listening"
+      ],
+      "newCompetencies": [
+        "Extended lectures",
+        "Implicit understanding",
+        "Note-taking while listening"
+      ]
+    },
+    {
+      "skill": "speaking",
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "distinguishingFeatures": [
+        "Fluency improves significantly",
+        "Handles abstract topics",
+        "Active discussion participation"
+      ],
+      "newCompetencies": [
+        "Detailed presentations",
+        "Active discussions",
+        "Argumentation"
+      ]
+    },
+    {
+      "skill": "writing",
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "distinguishingFeatures": [
+        "Well-structured essays",
+        "Cohesive devices used effectively",
+        "Formal register for correspondence"
+      ],
+      "newCompetencies": [
+        "Essays and reports",
+        "Formal correspondence",
+        "Cohesive writing"
+      ]
+    },
+    {
+      "skill": "grammar",
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "distinguishingFeatures": [
+        "Mixed conditionals and inversion",
+        "Advanced passive constructions",
+        "Modal perfects for nuance"
+      ],
+      "newCompetencies": [
+        "Mixed conditionals",
+        "Inversion",
+        "Modal perfects",
+        "Cleft sentences"
+      ]
+    },
+    {
+      "skill": "vocabulary",
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "distinguishingFeatures": [
+        "Academic and technical vocabulary",
+        "Nuanced expression of certainty/doubt",
+        "Figurative language emerges"
+      ],
+      "newCompetencies": [
+        "Academic vocabulary",
+        "Register-sensitive word choice",
+        "Figurative language"
+      ]
+    },
+    {
+      "skill": "listening",
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "distinguishingFeatures": [
+        "Understands rapid colloquial speech",
+        "Infers attitude and intent",
+        "Processes specialized lectures"
+      ],
+      "newCompetencies": [
+        "Diverse dialects",
+        "Implied meaning from tone",
+        "Specialized discourse"
+      ]
+    },
+    {
+      "skill": "speaking",
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "distinguishingFeatures": [
+        "Handles difficult conversations",
+        "Uses persuasion and negotiation",
+        "Adjusts language to audience"
+      ],
+      "newCompetencies": [
+        "Complex presentations",
+        "Sensitive conversations",
+        "Persuasion and negotiation"
+      ]
+    },
+    {
+      "skill": "writing",
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "distinguishingFeatures": [
+        "Academic paper structure",
+        "Professional reports",
+        "Persuasive and analytical text"
+      ],
+      "newCompetencies": [
+        "Academic papers",
+        "Professional proposals",
+        "Analytical writing"
+      ]
+    },
+    {
+      "skill": "grammar",
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "distinguishingFeatures": [
+        "Stylistic grammatical variation",
+        "Ellipsis and substitution natural use",
+        "Sentence-level cohesion mastery"
+      ],
+      "newCompetencies": [
+        "Ellipsis and substitution",
+        "Stylistic variation",
+        "Advanced cohesion"
+      ]
+    },
+    {
+      "skill": "vocabulary",
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "distinguishingFeatures": [
+        "Specialized domain expertise",
+        "Native-like idiomatic usage",
+        "Proverbs and cultural references"
+      ],
+      "newCompetencies": [
+        "Specialized domain vocabulary",
+        "Idiomatic mastery",
+        "Cultural references"
+      ]
+    },
+    {
+      "skill": "listening",
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "distinguishingFeatures": [
+        "Understands any spoken language",
+        "Rhetorical device recognition",
+        "Subtext and implicit bias detection"
+      ],
+      "newCompetencies": [
+        "Any spoken language",
+        "Rhetorical analysis",
+        "Subtext comprehension"
+      ]
+    },
+    {
+      "skill": "speaking",
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "distinguishingFeatures": [
+        "Native-like fluency",
+        "Humor and irony mastery",
+        "Creative language use"
+      ],
+      "newCompetencies": [
+        "Full conversation mastery",
+        "Humor and irony",
+        "Creative expression"
+      ]
+    },
+    {
+      "skill": "writing",
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "distinguishingFeatures": [
+        "Publishable quality content",
+        "Multiple genres mastered",
+        "Native-level precision"
+      ],
+      "newCompetencies": [
+        "Publishable writing",
+        "Multi-genre mastery",
+        "Precision editing"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "fromLevel": "A2",
+      "toLevel": "B1",
+      "masteryThreshold": 0.75,
+      "requiredConcepts": [
+        "a2-greetings",
+        "a2-present-simple",
+        "a2-present-continuous",
+        "a2-past-simple",
+        "a2-daily-routines",
+        "a2-questions-wh"
+      ],
+      "minimumPracticeHours": 40,
+      "minDays": 30,
+      "recommendedDays": 60
+    },
+    {
+      "fromLevel": "B1",
+      "toLevel": "B2",
+      "masteryThreshold": 0.75,
+      "requiredConcepts": [
+        "b1-present-perfect",
+        "b1-past-continuous",
+        "b1-future-will",
+        "b1-first-conditional",
+        "b1-opinion-expressions",
+        "b1-modal-verbs"
+      ],
+      "minimumPracticeHours": 60,
+      "minDays": 45,
+      "recommendedDays": 90
+    },
+    {
+      "fromLevel": "B2",
+      "toLevel": "C1",
+      "masteryThreshold": 0.8,
+      "requiredConcepts": [
+        "b2-second-conditional",
+        "b2-third-conditional",
+        "b2-passive-voice",
+        "b2-relative-clauses",
+        "b2-argument-essays",
+        "b2-cohesive-devices"
+      ],
+      "minimumPracticeHours": 90,
+      "minDays": 60,
+      "recommendedDays": 120
+    },
+    {
+      "fromLevel": "C1",
+      "toLevel": "C2",
+      "masteryThreshold": 0.85,
+      "requiredConcepts": [
+        "c1-mixed-conditionals",
+        "c1-inversion",
+        "c1-modal-perfects",
+        "c1-advanced-passive"
+      ],
+      "minimumPracticeHours": 120,
+      "minDays": 90,
+      "recommendedDays": 180
+    }
+  ],
+  "reviewIntervals": [
+    {
+      "level": "A2",
+      "difficultyMin": 1,
+      "difficultyMax": 3,
+      "intervals": [
+        1,
+        4,
+        8,
+        24,
+        72,
+        168
+      ],
+      "decayFactor": 0.6
+    },
+    {
+      "level": "A2",
+      "difficultyMin": 4,
+      "difficultyMax": 7,
+      "intervals": [
+        2,
+        6,
+        16,
+        48,
+        120,
+        240
+      ],
+      "decayFactor": 0.6
+    },
+    {
+      "level": "A2",
+      "difficultyMin": 8,
+      "difficultyMax": 10,
+      "intervals": [
+        4,
+        12,
+        24,
+        72,
+        168,
+        336
+      ],
+      "decayFactor": 0.6
+    },
+    {
+      "level": "B1",
+      "difficultyMin": 1,
+      "difficultyMax": 3,
+      "intervals": [
+        2,
+        8,
+        24,
+        72,
+        168,
+        336
+      ],
+      "decayFactor": 0.65
+    },
+    {
+      "level": "B1",
+      "difficultyMin": 4,
+      "difficultyMax": 7,
+      "intervals": [
+        4,
+        12,
+        48,
+        144,
+        336,
+        720
+      ],
+      "decayFactor": 0.65
+    },
+    {
+      "level": "B1",
+      "difficultyMin": 8,
+      "difficultyMax": 10,
+      "intervals": [
+        8,
+        24,
+        72,
+        168,
+        504,
+        1008
+      ],
+      "decayFactor": 0.65
+    },
+    {
+      "level": "B2",
+      "difficultyMin": 1,
+      "difficultyMax": 3,
+      "intervals": [
+        4,
+        12,
+        48,
+        144,
+        336,
+        720
+      ],
+      "decayFactor": 0.7
+    },
+    {
+      "level": "B2",
+      "difficultyMin": 4,
+      "difficultyMax": 7,
+      "intervals": [
+        8,
+        24,
+        72,
+        216,
+        720,
+        1440
+      ],
+      "decayFactor": 0.7
+    },
+    {
+      "level": "B2",
+      "difficultyMin": 8,
+      "difficultyMax": 10,
+      "intervals": [
+        12,
+        48,
+        144,
+        336,
+        1008,
+        2160
+      ],
+      "decayFactor": 0.7
+    },
+    {
+      "level": "C1",
+      "difficultyMin": 1,
+      "difficultyMax": 3,
+      "intervals": [
+        8,
+        24,
+        72,
+        216,
+        720,
+        1440
+      ],
+      "decayFactor": 0.75
+    },
+    {
+      "level": "C1",
+      "difficultyMin": 4,
+      "difficultyMax": 7,
+      "intervals": [
+        12,
+        48,
+        144,
+        336,
+        1008,
+        2160
+      ],
+      "decayFactor": 0.75
+    },
+    {
+      "level": "C1",
+      "difficultyMin": 8,
+      "difficultyMax": 10,
+      "intervals": [
+        24,
+        72,
+        216,
+        720,
+        1440,
+        4320
+      ],
+      "decayFactor": 0.75
+    },
+    {
+      "level": "C2",
+      "difficultyMin": 1,
+      "difficultyMax": 3,
+      "intervals": [
+        12,
+        48,
+        168,
+        336,
+        1440,
+        2880
+      ],
+      "decayFactor": 0.8
+    },
+    {
+      "level": "C2",
+      "difficultyMin": 4,
+      "difficultyMax": 7,
+      "intervals": [
+        24,
+        72,
+        216,
+        720,
+        2160,
+        4320
+      ],
+      "decayFactor": 0.8
+    },
+    {
+      "level": "C2",
+      "difficultyMin": 8,
+      "difficultyMax": 10,
+      "intervals": [
+        48,
+        168,
+        336,
+        1440,
+        4320,
+        10080
+      ],
+      "decayFactor": 0.8
+    }
+  ],
+  "skillWeights": [
+    {
+      "level": "A2",
+      "weights": {
+        "grammar": 0.3,
+        "vocabulary": 0.25,
+        "listening": 0.2,
+        "speaking": 0.15,
+        "writing": 0.1
+      },
+      "focusAreas": [
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "level": "B1",
+      "weights": {
+        "grammar": 0.25,
+        "vocabulary": 0.2,
+        "listening": 0.2,
+        "speaking": 0.2,
+        "writing": 0.15
+      },
+      "focusAreas": [
+        "grammar",
+        "listening"
+      ]
+    },
+    {
+      "level": "B2",
+      "weights": {
+        "grammar": 0.2,
+        "vocabulary": 0.2,
+        "listening": 0.2,
+        "speaking": 0.2,
+        "writing": 0.2
+      },
+      "focusAreas": [
+        "speaking",
+        "listening"
+      ]
+    },
+    {
+      "level": "C1",
+      "weights": {
+        "grammar": 0.2,
+        "vocabulary": 0.2,
+        "listening": 0.15,
+        "speaking": 0.2,
+        "writing": 0.25
+      },
+      "focusAreas": [
+        "writing",
+        "grammar"
+      ]
+    },
+    {
+      "level": "C2",
+      "weights": {
+        "grammar": 0.15,
+        "vocabulary": 0.2,
+        "listening": 0.2,
+        "speaking": 0.2,
+        "writing": 0.25
+      },
+      "focusAreas": [
+        "writing",
+        "speaking"
+      ]
+    }
+  ]
+}

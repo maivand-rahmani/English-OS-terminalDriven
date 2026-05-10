@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`DashboardScreen > matches snapshot at normal width 1`] = `
-"English OS 2.0                                                                            Fri, May 8
+"English OS 2.0                                                                           Sun, May 10
 Level A2  Streak 0 days  Output today: missing
 
 ╭─────────────────────────────────────────╮  ╭───────────────────────────────────────────╮

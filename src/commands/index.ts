@@ -9,6 +9,9 @@ import { register as registerStats } from './stats.js'
 import { register as registerReview } from './review.js'
 import { register as registerConfig } from './config.js'
 import { register as registerContent } from './content.js'
+import { register as registerCurriculum } from './curriculum.js'
+import { register as registerStandards } from './standards.js'
+import { register as registerTemplates } from './templates.js'
 
 export function registerCommands(program: Command): void {
   registerStart(program)
@@ -21,4 +24,7 @@ export function registerCommands(program: Command): void {
   registerReview(program)
   registerConfig(program)
   registerContent(program)
+  registerCurriculum(program)
+  registerStandards(program)
+  registerTemplates(program)
 }

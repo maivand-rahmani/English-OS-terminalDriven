@@ -1,6 +1,14 @@
 import { z } from 'zod'
 import { CefrLevelSchema, SkillTrackSchema } from '../schemas/common.js'
 
+export const CommonMistakeSchema = z.object({
+  pattern: z.string(),
+  correction: z.string(),
+  explanation: z.string().optional(),
+}).describe('A common mistake pattern with correction')
+
+export type CommonMistake = z.infer<typeof CommonMistakeSchema>
+
 // A single exercise item within a lesson
 export const ExerciseSchema = z.object({
   id: z.string(),
@@ -9,6 +17,7 @@ export const ExerciseSchema = z.object({
   answer: z.union([z.string(), z.array(z.string())]).optional(),
   explanation: z.string().optional(),
   skillWeights: z.record(z.string(), z.number()).optional(),
+  difficulty: z.number().int().min(1).max(10).optional(),
 }).describe('A single exercise item within a lesson')
 
 export type Exercise = z.infer<typeof ExerciseSchema>
@@ -33,12 +42,14 @@ export const LessonSchema = z.object({
   track: SkillTrackSchema,
   estimatedMinutes: z.number().int().positive(),
   tags: z.array(z.string()),
+  concepts: z.array(z.string()).default([]),
   prerequisites: z.array(z.string()),
   explanation: z.object({ english: z.string(), russianHint: z.string().optional() }),
   examples: z.array(z.object({ english: z.string(), note: z.string().optional() })),
   checklist: z.array(z.object({ id: z.string(), label: z.string(), required: z.boolean() })),
   exercises: z.array(ExerciseSchema),
   productionTask: ProductionTaskSchema.optional(),
+  commonMistakes: z.array(CommonMistakeSchema).optional(),
 }).describe('A lesson combining explanation, examples, checklist, exercises, and optional production task')
 
 export type Lesson = z.infer<typeof LessonSchema>

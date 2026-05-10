@@ -12,6 +12,10 @@
 
 Use this checklist as the implementation tracker for English OS 2.0.
 
+<!-- ARCHIVE: DO NOT MODIFY — V1.0 Complete -->
+<details>
+<summary>V1.0 Complete ✓ (click to expand)</summary>
+
 ## 0. Project Foundation
 
 - [x] Create `package.json`.
@@ -411,6 +415,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Typecheck passes.
 - [x] No secrets are committed.
 - [x] User data is not stored in the repository.
+</details>
 
 ## 24. V2 Curriculum And Resources
 
@@ -418,38 +423,7 @@ Use this checklist as the implementation tracker for English OS 2.0.
 
 > From a lesson runner → to a programmable adaptive language-learning operating system.
 
----
 
-## Strategic Vision
-
-English OS V2 is not a traditional language-learning app.
-
-It is:
-
-* a curriculum engine
-* a concept-driven learning system
-* an adaptive planner
-* a knowledge graph
-* a modular content platform
-* an AI-augmented educational operating system
-
-The goal is NOT:
-
-* flashy gamification
-* infinite AI chats
-* random exercises
-* “Duolingo but terminal”
-
-The goal IS:
-
-* measurable mastery
-* scalable curriculum infrastructure
-* adaptive learning
-* high-quality educational architecture
-* long-term knowledge retention
-* modular extensibility
-
----
 
 ## Core Architectural Philosophy
 
@@ -479,52 +453,7 @@ The system must understand:
 * what is prerequisite knowledge
 * what should be reviewed next
 
----
 
-## V2 System Architecture
-
-```txt
-┌──────────────────────────────┐
-│        CONTENT PACKS         │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│       CONTENT REGISTRY       │
-│ lessonsById                  │
-│ conceptsById                 │
-│ exercisesByConcept           │
-│ lessonsByTrack               │
-│ lessonsByLevel               │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│        CONCEPT GRAPH         │
-│ prerequisite edges           │
-│ reinforcement edges          │
-│ contrast relationships       │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│       ADAPTIVE PLANNER       │
-│ mastery gaps                 │
-│ forgetting prediction        │
-│ spaced repetition            │
-│ weak skill targeting         │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│    AI ENHANCED EXERCISES     │
-│ semantic validation          │
-│ adaptive difficulty          │
-│ dynamic generation           │
-└──────────────────────────────┘
-```
-
----
 
 ## Phase Map
 
@@ -641,7 +570,7 @@ Prevent invalid prerequisite graphs.
 
 * [x] DFS cycle detection (3-color algorithm in dependencyCheck.ts)
 * [x] Cross-pack dependency checks (detectCrossPackDeps with pack-level analysis)
-* [x] Missing concept validation (placeholder via detectMissingConcepts with knownConceptIds set)
+* [x] Missing concept validation (detectMissingConcepts with ConceptRegistry integration)
 * [x] Missing prerequisite detection (detectMissingPrereqs via graph edge analysis)
 * [x] Warning vs error classification (cycles→error, missing/cross-pack→warning)
 
@@ -709,14 +638,14 @@ This is the pivotal architectural transition.
 
 ## Checklist
 
-* [ ] Create Concept schema
-* [ ] Create concept registry
-* [ ] Add prerequisite edges
-* [ ] Add reinforcement edges
-* [ ] Add relationship validation
-* [ ] Add graph traversal utilities
-* [ ] Add topological ordering
-* [ ] Add concept lookup APIs
+* [x] Create Concept schema (Zod schema in conceptRegistry.ts)
+* [x] Create concept registry (ConceptRegistry class with CRUD + module singleton)
+* [x] Add prerequisite edges (getPrerequisites, getPrerequisiteChain, getDependents, isMet)
+* [x] Add reinforcement edges (getReinforcements, getReinforcedBy)
+* [x] Add relationship validation (validate() — edge existence, self-ref, cycles, taxonomy refs)
+* [x] Add graph traversal utilities (BFS, DFS, getRelatedConcepts)
+* [x] Add topological ordering (Kahn's algorithm with cycle detection)
+* [x] Add concept lookup APIs (getByLevel, getByTaxonomy, search, getRootConcepts)
 
 ---
 
@@ -745,11 +674,11 @@ NOT merely exist independently.
 
 ## Checklist
 
-* [ ] Add concepts field to lessons
-* [ ] Validate concept existence
-* [ ] Index lessons by concept
-* [ ] Add concept coverage metrics
-* [ ] Add concept density analysis
+* [x] Add concepts field to lessons (backward-compatible `default([])` in LessonSchema)
+* [x] Validate concept existence (dependencyCheck.ts detectMissingConcepts checks concepts field + tags)
+* [x] Index lessons by concept (LessonConceptIndexer class with bidirectional maps)
+* [x] Add concept coverage metrics (getConceptCoverage, getAllCoverage, getCoverageDistribution)
+* [x] Add concept density analysis (getLessonDensity, getConceptOverlap)
 
 ---
 
@@ -776,12 +705,12 @@ Track real knowledge.
 
 ## Checklist
 
-* [ ] Add mastery scores
-* [ ] Add confidence scores
-* [ ] Add decay logic
-* [ ] Add retention modeling
-* [ ] Add per-concept history
-* [ ] Add review urgency scoring
+* [x] Add mastery scores (weighted moving average of practice scores, 0-1)
+* [x] Add confidence scores (logarithmic curve based on practice count, capped 0.95)
+* [x] Add decay logic (Ebbinghaus-inspired: retention = e^(-elapsed/stability))
+* [x] Add retention modeling (stability = inverted difficulty * mastery multiplier)
+* [x] Add per-concept history (PracticeEvent array with date, score, type, lessonId)
+* [x] Add review urgency scoring (decay 50% + mastery 30% + confidence 20%)
 
 ---
 
@@ -826,12 +755,12 @@ Each level needs:
 
 ## Checklist
 
-* [ ] Create CEFR roadmap
-* [ ] Define concept ordering
-* [ ] Define level boundaries
-* [ ] Define progression requirements
-* [ ] Define review intervals
-* [ ] Define skill weighting
+* [x] Create CEFR roadmap (CurriculumBlueprint class with 5 levels A2→C2)
+* [x] Define concept ordering (ConceptOrderingEntry with order, requiredForLevelUp, reviewPriority)
+* [x] Define level boundaries (SkillBoundary with distinguishing features + new competencies per transition)
+* [x] Define progression requirements (LevelTransition with mastery threshold, hours, days)
+* [x] Define review intervals (per-level + difficulty-band Ebbinghaus-based spacing)
+* [x] Define skill weighting (per-level Record<SkillTrack, number> + focus areas)
 
 ---
 
@@ -852,13 +781,13 @@ Each level needs:
 
 ## Checklist
 
-* [ ] Minimum 5 exercises
-* [ ] Minimum 3 examples
-* [ ] Required production task
-* [ ] Required common mistakes
-* [ ] Required concept references
-* [ ] Required estimated duration
-* [ ] Required difficulty spread
+* [x] Minimum 5 exercises (StandardRule min-5-exercises, severity error)
+* [x] Minimum 3 examples (StandardRule min-3-examples, severity error)
+* [x] Required production task (StandardRule required-production-task, severity warning)
+* [x] Required common mistakes (StandardRule required-common-mistakes, severity warning)
+* [x] Required concept references (StandardRule required-concept-refs, severity error)
+* [x] Required estimated duration (StandardRule required-estimated-duration, severity error)
+* [x] Required difficulty spread (StandardRule required-difficulty-spread, severity warning/custom)
 
 ---
 
@@ -879,12 +808,29 @@ Each level needs:
 
 ## Checklist
 
-* [ ] Create reusable templates
-* [ ] Add difficulty metadata
-* [ ] Add concept metadata
-* [ ] Add validation metadata
-* [ ] Add answer alternatives
-* [ ] Add distractor support
+* [x] Create reusable templates (ExerciseTemplateRegistry with 8 built-in templates)
+* [x] Add difficulty metadata (difficultyBase 1-10 per template)
+* [x] Add concept metadata (template tags linkable to ConceptRegistry)
+* [x] Add validation metadata (resolvePrompt, validateInstance, TemplateInstanceSchema)
+* [x] Add answer alternatives (AnswerAlternative with answer variants + preferred flag)
+* [x] Add distractor support (Distractor with targetMisunderstanding + explanation)
+
+### 3.4 Cross-Module Validation
+
+## Checklist
+
+* [x] Curriculum blueprint alignment with ConceptRegistry (validateCurriculumAlignment)
+* [x] Lesson coverage analysis via LessonConceptIndexer
+* [x] Level boundary validation
+* [x] Exercise template alignment with ConceptRegistry
+
+### 3.5 CLI Commands
+
+## Checklist
+
+* [x] `eng curriculum show|boundaries|transitions|progress|validate`
+* [x] `eng standards list|check|info`
+* [x] `eng templates list|show|by-type`
 
 ---
 
@@ -926,14 +872,14 @@ Replace primitive lesson selection.
 
 ## Checklist
 
-* [ ] Add prerequisite enforcement
-* [ ] Add mastery-aware planning
-* [ ] Add review prioritization
-* [ ] Add interleaving
-* [ ] Add session balancing
-* [ ] Add fatigue control
-* [ ] Add learning goal weighting
-* [ ] Add streak-independent scheduling
+* [x] Add prerequisite enforcement (AdaptivePlanner checks concept graph — excludes concepts with unmet prereqs)
+* [x] Add mastery-aware planning (prefers concepts with mastery &lt; 0.3, filters mastered &gt; 0.8)
+* [x] Add review prioritization (MasteryRegistry.getDueConcepts with urgency threshold)
+* [x] Add interleaving (no adjacent same-track lessons, configurable toggle)
+* [x] Add session balancing (target 20% review, 40% lesson, 20% practice, 20% output)
+* [x] Add fatigue control (max 2 tasks/track, max 2 tasks/concept)
+* [x] Add learning goal weighting (caps at dailyGoalMinutes, profile-aware)
+* [x] Add streak-independent scheduling (plan generates regardless of streak)
 
 ---
 
@@ -951,11 +897,11 @@ Avoid:
 
 ## Checklist
 
-* [ ] Add exercise difficulty
-* [ ] Track success rate
-* [ ] Track response time
-* [ ] Add adaptive difficulty scaling
-* [ ] Add challenge targeting
+* [x] Add exercise difficulty (difficulty field 1-10 on ExerciseSchema + DifficultyTracker tracking)
+* [x] Track success rate (weighted moving average per concept in DifficultyTracker)
+* [x] Track response time (running average avgResponseTimeMs in DifficultyTracker)
+* [x] Add adaptive difficulty scaling (recommendedDifficulty adds challengeZoneOffset = +2 when successRate > 0.75)
+* [x] Add challenge targeting (getOptimalChallengeZone returns ±1 around recommended)
 
 ---
 
@@ -1255,29 +1201,7 @@ content/
 
 ---
 
-## Critical Architectural Rules
 
-## NEVER
-
-* tie progress to lessons only
-* use free-form tags at scale
-* rely purely on string comparison
-* make AI responsible for pedagogy
-* scan entire disk repeatedly
-* allow uncontrolled metadata
-
----
-
-## ALWAYS
-
-* track concept mastery
-* validate curriculum structure
-* normalize taxonomy
-* separate deterministic vs AI logic
-* preserve modular pack architecture
-* treat lessons as concept containers
-
----
 
 ## Immediate Execution Order
 
@@ -1286,25 +1210,16 @@ content/
 * [x] ContentRegistry
 * [x] pack registry
 * [x] taxonomy system
-* [ ] concept schema
-* [ ] concept indexing
-
----
-
-## Curriculum Core
-
-* [ ] CEFR roadmap
-* [ ] concept graph
-* [ ] lesson standards
-* [ ] exercise standards
-* [ ] prerequisite system
-
----
-
-
-## Planner Evolution
-
-* [ ] mastery tracking
+* [x] concept schema
+* [x] concept registry with graph
+* [x] lesson↔concept mapping
+* [x] mastery tracking
+* [x] curriculum production / CEFR blueprint
+* [x] lesson quality standards
+* [x] exercise templates
+* [x] curriculum CLI commands
+* [x] adaptive planner (mastery-aware, prereq enforcement, interleaving, fatigue, balancing)
+* [x] difficulty calibration (tracking + adaptive recommendations)
 * [ ] prerequisite-aware planner
 * [ ] review prioritization
 * [ ] adaptive difficulty
@@ -1330,54 +1245,7 @@ content/
 * [ ] resource ecosystem
 * [ ] publishing system
 
----
 
-## Final Vision
-
-English OS V2 should eventually become:
-
-```txt
-A programmable adaptive language-learning infrastructure
-```
-
-NOT:
-
-```txt
-A prettier flashcard app
-```
-
-The differentiator is NOT AI.
-
-The differentiator is:
-
-* concept architecture
-* curriculum intelligence
-* adaptive planning
-* educational systems design
-* scalable content infrastructure
-
-AI is an enhancement layer.
-
-The architecture is the actual product.
-
----
-
-## Final Strategic Priority Ranking
-
-| System                | Importance |
-| --------------------- | ---------- |
-| Concept Graph         | � 10/10   |
-| Content Registry      | � 10/10   |
-| Curriculum Production | � 10/10   |
-| Controlled Taxonomy   | � 9.5/10  |
-| Adaptive Planner      | � 9.5/10  |
-| Semantic Validation   | � 9/10    |
-| Resource System       | � 8/10    |
-| Analytics             | ⚡ 7.5/10   |
-| Authoring Tools       | ⚡ 7/10     |
-| Gamification          | ❄️ 2/10    |
-
----
 
 ## ✅ Definition of Success
 

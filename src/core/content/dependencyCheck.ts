@@ -1,5 +1,6 @@
 import type { Lesson } from './schemas.js'
 import type { IntegrityIssue } from './registry.js'
+import type { ConceptRegistry } from './conceptRegistry.js'
 
 // ── Types ──
 
@@ -7,6 +8,7 @@ export interface DependencyGraph {
   edges: Map<string, string[]>
   nodePacks: Map<string, string>
   nodeTags: Map<string, string[]>
+  nodeConcepts: Map<string, string[]>
 }
 
 export interface CycleInfo {
@@ -46,14 +48,16 @@ export function buildGraph(lessons: Array<Lesson & { packId: string }>): Depende
   const edges = new Map<string, string[]>()
   const nodePacks = new Map<string, string>()
   const nodeTags = new Map<string, string[]>()
+  const nodeConcepts = new Map<string, string[]>()
 
   for (const lesson of lessons) {
     edges.set(lesson.id, [...lesson.prerequisites])
     nodePacks.set(lesson.id, lesson.packId)
     nodeTags.set(lesson.id, [...lesson.tags])
+    nodeConcepts.set(lesson.id, [...(lesson.concepts ?? [])])
   }
 
-  return { edges, nodePacks, nodeTags }
+  return { edges, nodePacks, nodeTags, nodeConcepts }
 }
 
 // ── Cycle detection (3-color DFS) ──
@@ -162,20 +166,33 @@ export function detectMissingPrereqs(graph: DependencyGraph): MissingPrereq[] {
   return missing
 }
 
-// ── Missing concept detection (Phase 1 placeholder) ──
+// ── Missing concept detection ──
 
 export function detectMissingConcepts(
   graph: DependencyGraph,
-  knownConceptIds: Set<string>,
+  conceptRegistry?: ConceptRegistry,
 ): MissingConcept[] {
   const missing: MissingConcept[] = []
 
-  // Phase 1 — no concept registry yet.
-  // Phase 2 will pass knownConceptIds from the concept graph.
-  // For now, treat lesson tags as concept references and flag unknowns.
+  if (!conceptRegistry || conceptRegistry.getAll().length === 0) return missing
 
+  const knownConceptIds = new Set(conceptRegistry.getAll().map(c => c.id))
+
+  // Check lesson.concepts field
+  for (const [lessonId, conceptIds] of graph.nodeConcepts) {
+    for (const conceptId of conceptIds) {
+      if (!knownConceptIds.has(conceptId)) {
+        missing.push({
+          lessonId,
+          packId: graph.nodePacks.get(lessonId) ?? 'unknown',
+          conceptId,
+        })
+      }
+    }
+  }
+
+  // Check lesson.tags field (legacy support)
   for (const [lessonId, tags] of graph.nodeTags) {
-    if (knownConceptIds.size === 0) continue
     for (const tag of tags) {
       if (!knownConceptIds.has(tag)) {
         missing.push({
@@ -194,7 +211,7 @@ export function detectMissingConcepts(
 
 export function checkDependencies(
   lessons: Array<Lesson & { packId: string }>,
-  knownConceptIds?: Set<string>,
+  conceptRegistry?: ConceptRegistry,
 ): DependencyReport {
   const graph = buildGraph(lessons)
 
@@ -202,7 +219,7 @@ export function checkDependencies(
     cycles: detectCycles(graph),
     crossPackDeps: detectCrossPackDeps(graph),
     missingPrereqs: detectMissingPrereqs(graph),
-    missingConcepts: detectMissingConcepts(graph, knownConceptIds ?? new Set()),
+    missingConcepts: detectMissingConcepts(graph, conceptRegistry),
   }
 }
 

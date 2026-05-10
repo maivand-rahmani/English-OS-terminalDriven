@@ -13,8 +13,11 @@ import type { Profile } from '../core/schemas/profile.js'
 import { ProgressSchema, StudySessionSchema, MistakeSchema } from '../core/schemas/progress.js'
 import { findWeakestSkill } from '../core/progress/weakSpots.js'
 import { overallLevel } from '../core/progress/levels.js'
-import { generatePlan, savePlan, loadPlan } from '../core/planner/generate.js'
+import { generateAdaptivePlan, savePlan, loadPlan } from '../core/planner/generate.js'
 import { initRegistry } from '../core/content/registry.js'
+import { hasConceptRegistry, getConceptRegistry } from '../core/content/conceptRegistry.js'
+import { hasMasteryRegistry, getMasteryRegistry } from '../core/content/masteryRegistry.js'
+import { LessonConceptIndexer, hasLessonConceptIndexer, getLessonConceptIndexer } from '../core/content/conceptIndexer.js'
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
@@ -78,7 +81,18 @@ export function register(program: Command, options?: { dataDir?: string }): void
           const registry = initRegistry(contentDir)
           const allLessons = registry.getAllLessons()
           hasNoContent = allLessons.length === 0
-          plan = generatePlan({ profile, progress, sessions, mistakes, lessons: allLessons })
+
+          const indexer = new LessonConceptIndexer()
+          indexer.build(allLessons, hasConceptRegistry() ? getConceptRegistry() : undefined)
+
+          plan = generateAdaptivePlan(
+            { profile, progress, sessions, mistakes, lessons: allLessons },
+            {
+              conceptReg: hasConceptRegistry() ? getConceptRegistry() : undefined,
+              masteryReg: hasMasteryRegistry() ? getMasteryRegistry() : undefined,
+              indexer: hasLessonConceptIndexer() ? getLessonConceptIndexer() : indexer,
+            },
+          )
           await savePlan(resolvedDataDir, plan)
         }
 

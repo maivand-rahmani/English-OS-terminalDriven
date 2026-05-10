@@ -1,0 +1,58 @@
+[
+  {
+    "id": "min-5-exercises",
+    "field": "exercises",
+    "operator": "min",
+    "value": 5,
+    "severity": "error",
+    "message": "Lesson must have at least 5 exercises"
+  },
+  {
+    "id": "min-3-examples",
+    "field": "examples",
+    "operator": "min",
+    "value": 3,
+    "severity": "error",
+    "message": "Lesson must have at least 3 examples"
+  },
+  {
+    "id": "required-production-task",
+    "field": "productionTask",
+    "operator": "required",
+    "value": true,
+    "severity": "warning",
+    "message": "Lesson should include a production task"
+  },
+  {
+    "id": "required-common-mistakes",
+    "field": "commonMistakes",
+    "operator": "required",
+    "value": true,
+    "severity": "warning",
+    "message": "Lesson should include common mistakes section"
+  },
+  {
+    "id": "required-concept-refs",
+    "field": "concepts",
+    "operator": "min",
+    "value": 1,
+    "severity": "error",
+    "message": "Lesson must reference at least 1 concept"
+  },
+  {
+    "id": "required-estimated-duration",
+    "field": "estimatedMinutes",
+    "operator": "min",
+    "value": 1,
+    "severity": "error",
+    "message": "Lesson must have estimated duration"
+  },
+  {
+    "id": "required-difficulty-spread",
+    "field": "exercises[].difficulty",
+    "operator": "custom",
+    "value": 3,
+    "severity": "warning",
+    "message": "Exercises should span at least 3 distinct difficulty levels"
+  }
+]

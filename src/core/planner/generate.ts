@@ -7,6 +7,7 @@ import type { Lesson } from '../content/schemas.js'
 import type { SkillTrack } from '../schemas/common.js'
 import type { DailyPlan, PlanTask } from './schema.js'
 import { getDueMistakes } from '../progress/mistakes.js'
+export { generateAdaptivePlan } from './adaptivePlanner.js'
 import { overallLevel } from '../progress/levels.js'
 import {
   selectWeakSkillLesson,

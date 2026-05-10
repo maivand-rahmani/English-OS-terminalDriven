@@ -264,7 +264,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add ThemeProvider with semantic color resolution`
 
-- [ ] 3. AppShell Layout System
+- [x] 3. AppShell Layout System
 
   **What to do**:
   - Create `packages/tui-framework/src/components/AppShell.tsx`

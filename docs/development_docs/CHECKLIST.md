@@ -293,7 +293,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add AppShell with Sidebar, Content, StatusBar, TopBar layout`
 
-- [ ] 4. Screen Abstraction + Registry
+- [x] 4. Screen Abstraction + Registry
 
   **What to do**:
   - Create `packages/tui-framework/src/screens/Screen.ts` — Screen interface:
@@ -330,7 +330,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add Screen registry and provider`
 
-- [ ] 5. Layout Primitives (Panel, Card, Section, Divider, Spacer)
+- [x] 5. Layout Primitives (Panel, Card, Section, Divider, Spacer)
 
   **What to do**:
   - Create `packages/tui-framework/src/components/Panel.tsx` — bordered box with optional title, follows `<Box borderStyle="round" borderColor={...}>` pattern but using tokens
@@ -347,7 +347,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add Panel, Card, Section, Divider, Spacer primitives`
 
-- [ ] 6. StatusBar Component
+- [x] 6. StatusBar Component
 
   **What to do**:
   - Create `packages/tui-framework/src/components/StatusBar.tsx`
@@ -365,7 +365,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add StatusBar component`
 
-- [ ] 7. TopBar Component
+- [x] 7. TopBar Component
 
   **What to do**:
   - Create `packages/tui-framework/src/components/TopBar.tsx`

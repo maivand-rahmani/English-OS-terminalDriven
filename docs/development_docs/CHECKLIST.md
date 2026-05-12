@@ -491,7 +491,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add CommandPalette with fuzzy search and ActionRegistry`
 
-- [ ] 13. Modal System
+- [x] 13. Modal System
 
   **What to do**:
   - Create `packages/tui-framework/src/components/ModalProvider.tsx`

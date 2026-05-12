@@ -436,7 +436,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add Breadcrumbs component`
 
-- [ ] 11. Focus Engine (FocusScope + Focusable + Keyboard Scopes)
+- [x] 11. Focus Engine (FocusScope + Focusable + Keyboard Scopes)
 
   **What to do**:
   - Create `packages/tui-framework/src/interaction/FocusScope.tsx` — wraps a group of focusable items

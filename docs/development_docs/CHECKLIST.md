@@ -402,7 +402,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
 ### Phase 2 — Interaction (P0)
 
-- [ ] 9. Navigation Framework (Screen Stack + History)
+- [x] 9. Navigation Framework (Screen Stack + History)
 
   **What to do**:
   - Create `packages/tui-framework/src/navigation/NavigationProvider.tsx`

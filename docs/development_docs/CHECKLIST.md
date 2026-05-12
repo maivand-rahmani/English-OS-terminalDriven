@@ -419,7 +419,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add navigation stack with push/pop/history`
 
-- [ ] 10. Breadcrumb Component
+- [x] 10. Breadcrumb Component
 
   **What to do**:
   - Create `packages/tui-framework/src/components/Breadcrumbs.tsx`

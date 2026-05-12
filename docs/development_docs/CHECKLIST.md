@@ -460,7 +460,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add FocusScope and KeyboardScope system`
 
-- [ ] 12. Command Palette (Fuzzy Search + Action Registry)
+- [x] 12. Command Palette (Fuzzy Search + Action Registry)
 
   **What to do**:
   - Create `packages/tui-framework/src/commands/ActionRegistry.ts`:

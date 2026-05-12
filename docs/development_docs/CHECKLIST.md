@@ -509,7 +509,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add ModalProvider and modal stack`
 
-- [ ] 14. Keyboard Scope Registry
+- [x] 14. Keyboard Scope Registry
 
   **What to do**:
   - Create `packages/tui-framework/src/interaction/keyboardRegistry.ts`:
@@ -537,7 +537,7 @@ Phase 1 → Phase 2 → Phase 3 → Phase 4
 
   **Commit**: YES | Message: `feat(framework): add KeyboardRegistry replacing useKeyboardNav`
 
-- [ ] 15. Screen Transitions
+- [x] 15. Screen Transitions
 
   **What to do**:
   - Create `packages/tui-framework/src/navigation/ScreenTransition.tsx`

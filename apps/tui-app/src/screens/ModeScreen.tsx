@@ -4,7 +4,7 @@ import {
   Panel,
   Badge,
   useTheme,
-  useInputInScope,
+  useScopedInputInScope,
   useNavigationActions,
 } from '@maivandrahmani/englishos-tui-framework'
 import { useAppData } from '../context/index.js'
@@ -65,17 +65,21 @@ export function ModeScreen() {
 
   const [cursor, setCursor] = useState(0)
 
-  useInputInScope((_input, key) => {
+  useScopedInputInScope((event) => {
+    const { key } = event
     if (key.upArrow) {
       setCursor((c) => Math.max(0, c - 1))
+      event.stopPropagation()
       return
     }
     if (key.downArrow) {
       setCursor((c) => Math.min(modes.length - 1, c + 1))
+      event.stopPropagation()
       return
     }
     if (key.return) {
       push?.(modes[cursor].targetScreen)
+      event.stopPropagation()
     }
   }, 'navigation', {
     priority: 40,

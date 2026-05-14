@@ -13,7 +13,7 @@ import {
   StatusBar,
   TopBar,
   useCommandSession,
-  useInputInScope,
+  useScopedInputInScope,
   useNavigationActions,
   useNavigationState,
   type CommandSessionAPI,
@@ -330,13 +330,8 @@ function AppShellWithNav({
   const { exit } = useApp()
   const { currentScreen, currentScreenId, registry, canGoBack } = useNavigationState()
   const { push, pop, replace } = useNavigationActions()
-  const enterShouldFollowFocusRef = useRef(false)
 
   const sidebarItems = useMemo(() => sidebarItemsFromRegistry(registry), [registry])
-
-  useEffect(() => {
-    enterShouldFollowFocusRef.current = false
-  }, [currentScreenId])
 
   const ensureTerminalVisible = useCallback(() => {
     if (currentScreenId !== 'terminal') {
@@ -365,35 +360,32 @@ function AppShellWithNav({
     }
   }, [currentScreenId, replace])
 
-  useInputInScope((input, key) => {
+  useScopedInputInScope((event) => {
+    const { input, key } = event
     const lowerInput = input.toLowerCase()
 
-    if (key.upArrow || key.downArrow) {
-      enterShouldFollowFocusRef.current = true
-      return false
-    }
-
     if (input === ':') {
-      enterShouldFollowFocusRef.current = false
       openCommandLine()
+      event.stopPropagation()
       return true
     }
 
     if (lowerInput === 'q') {
-      enterShouldFollowFocusRef.current = false
       exit()
+      event.stopPropagation()
       return true
     }
 
     if (key.escape || lowerInput === 'b') {
-      enterShouldFollowFocusRef.current = false
       if (canGoBack) {
         pop()
+        event.stopPropagation()
         return true
       }
 
       if (currentScreenId !== 'dashboard') {
         replace('dashboard')
+        event.stopPropagation()
         return true
       }
 
@@ -401,13 +393,9 @@ function AppShellWithNav({
     }
 
     if (key.return) {
-      if (enterShouldFollowFocusRef.current) {
-        enterShouldFollowFocusRef.current = false
-        return false
-      }
-
       if (!isOnboarded) {
         runCommand('start')
+        event.stopPropagation()
         return true
       }
 
@@ -415,68 +403,85 @@ function AppShellWithNav({
         case 'dashboard':
         case 'plan':
           runCommand('start')
+          event.stopPropagation()
           return true
         case 'speak':
           runCommand('speak')
+          event.stopPropagation()
           return true
         case 'write':
           runCommand('write')
+          event.stopPropagation()
           return true
         case 'stats':
           runCommand('stats')
+          event.stopPropagation()
           return true
         case 'review':
           runCommand('review --interactive')
+          event.stopPropagation()
           return true
         case 'config':
           runCommand('config')
+          event.stopPropagation()
           return true
         case 'log':
           openCommandLine('log --minutes ')
+          event.stopPropagation()
           return true
         case 'terminal':
           openCommandLine()
+          event.stopPropagation()
           return true
         default:
           return false
       }
     }
 
-    enterShouldFollowFocusRef.current = false
-
     switch (lowerInput) {
       case 'd':
         navigateTo('dashboard')
+        event.stopPropagation()
         return true
       case 'p':
         navigateTo('plan')
+        event.stopPropagation()
         return true
       case 'l':
         navigateTo('lessons')
+        event.stopPropagation()
         return true
       case 't':
         navigateTo('stats')
+        event.stopPropagation()
         return true
       case 'r':
         navigateTo('review')
+        event.stopPropagation()
         return true
       case 's':
         navigateTo('speak')
+        event.stopPropagation()
         return true
       case 'w':
         navigateTo('write')
+        event.stopPropagation()
         return true
       case 'c':
         navigateTo('config')
+        event.stopPropagation()
         return true
       case 'g':
         navigateTo('log')
+        event.stopPropagation()
         return true
       case 'm':
         navigateTo('mode')
+        event.stopPropagation()
         return true
       case 'x':
         navigateTo('terminal')
+        event.stopPropagation()
         return true
       default:
         return false

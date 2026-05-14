@@ -5,7 +5,7 @@ import {
   Badge,
   EmptyState,
   useTheme,
-  useInputInScope,
+  useScopedInputInScope,
 } from '@maivandrahmani/englishos-tui-framework'
 import { useAppData } from '../context/index.js'
 
@@ -56,14 +56,17 @@ export function LessonDetailScreen() {
     setCursor(0)
   }, [lesson, progress, checklistIds.join('|')])
 
-  useInputInScope((_input, key) => {
+  useScopedInputInScope((event) => {
+    const { key } = event
     if (!lesson || lesson.checklist.length === 0) return
     if (key.upArrow) {
       setCursor((c) => Math.max(0, c - 1))
+      event.stopPropagation()
       return
     }
     if (key.downArrow) {
       setCursor((c) => Math.min(lesson.checklist.length - 1, c + 1))
+      event.stopPropagation()
       return
     }
     if (key.return) {
@@ -75,6 +78,7 @@ export function LessonDetailScreen() {
         else next.add(item.id)
         return next
       })
+      event.stopPropagation()
     }
   }, 'navigation', {
     priority: 40,

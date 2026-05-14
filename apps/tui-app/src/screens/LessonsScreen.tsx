@@ -5,7 +5,7 @@ import {
   Badge,
   EmptyState,
   useTheme,
-  useInputInScope,
+  useScopedInputInScope,
   useNavigationActions,
 } from '@maivandrahmani/englishos-tui-framework'
 import { useAppData } from '../context/index.js'
@@ -84,25 +84,29 @@ export function LessonsScreen() {
     }
   }, [selectedLessonId, selected, setSelectedLessonId])
 
-  useInputInScope((_input, key) => {
+  useScopedInputInScope((event) => {
+    const { key } = event
     if (rows.length === 0) return
     const currentIndex = Math.max(0, rows.findIndex((r) => r.lesson.id === selectedLessonId))
 
     if (key.upArrow) {
       const next = Math.max(0, currentIndex - 1)
       setSelectedLessonId(rows[next].lesson.id)
+      event.stopPropagation()
       return
     }
 
     if (key.downArrow) {
       const next = Math.min(rows.length - 1, currentIndex + 1)
       setSelectedLessonId(rows[next].lesson.id)
+      event.stopPropagation()
       return
     }
 
     if (key.return) {
       setSelectedLessonId(rows[currentIndex].lesson.id)
       push?.('lesson-detail')
+      event.stopPropagation()
     }
   }, 'navigation', {
     priority: 40,

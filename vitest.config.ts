@@ -7,8 +7,8 @@ export default defineConfig({
       'tests/**/*.test.tsx',
       'src/**/*.test.ts',
       'src/**/*.test.tsx',
-      'packages/**/*.test.ts',
-      'packages/**/*.test.tsx',
+      'apps/**/*.test.ts',
+      'apps/**/*.test.tsx',
     ],
   },
 })

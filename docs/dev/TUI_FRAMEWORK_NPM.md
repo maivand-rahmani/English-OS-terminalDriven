@@ -7,7 +7,7 @@ English OS now consumes its TUI framework exclusively from npm.
 ## Package
 
 - package: `@maivandrahmani/englishos-tui-framework`
-- active app dependency: `^0.2.0`
+- active app dependency: `^0.3.1`
 - active consumer: `apps/tui-app/`
 
 The old local workspace package `packages/tui-framework/` has been removed from this repo.
@@ -67,9 +67,10 @@ English OS currently uses the framework for:
 
 - app shell layout
 - screen registry + rendering
-- sidebar navigation
+- sidebar navigation with focus regions
 - status bar and top bar
 - scoped keyboard input
+- region-gated keyboard input for content vs sidebar
 - command-session state machine
 - process output rendering
 - shared primitives such as `Panel`, `Badge`, and `EmptyState`
@@ -90,6 +91,12 @@ The framework is generic. English OS still owns:
 - command routing decisions like `Enter -> start` or `Enter -> review --interactive`
 - the process runner implementation that points at this repo's CLI
 - disk refresh after a command exits
+
+The framework now owns the sidebar interaction model again:
+
+- `Tab` switches between `content` and `sidebar`
+- the built-in `Sidebar` is the actionable sidebar component
+- content screens use framework region-gated input hooks so arrow keys and `Enter` stay in the active region
 
 ## Rules for future changes
 

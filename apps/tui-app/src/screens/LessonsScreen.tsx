@@ -5,7 +5,7 @@ import {
   Badge,
   EmptyState,
   useTheme,
-  useScopedInputInScope,
+  useScopedInputInRegion,
   useNavigationActions,
 } from '@maivandrahmani/englishos-tui-framework'
 import { useAppData } from '../context/index.js'
@@ -84,7 +84,7 @@ export function LessonsScreen() {
     }
   }, [selectedLessonId, selected, setSelectedLessonId])
 
-  useScopedInputInScope((event) => {
+  useScopedInputInRegion((event) => {
     const { key } = event
     if (rows.length === 0) return
     const currentIndex = Math.max(0, rows.findIndex((r) => r.lesson.id === selectedLessonId))
@@ -108,7 +108,7 @@ export function LessonsScreen() {
       push?.('lesson-detail')
       event.stopPropagation()
     }
-  }, 'navigation', {
+  }, 'navigation', 'content', {
     priority: 40,
     deps: [push, rows, selectedLessonId, setSelectedLessonId],
   })

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -7,17 +7,21 @@ import {
   AppShell,
   CommandBar,
   FrameworkProvider,
+  Sidebar,
   ScreenProvider,
   ScreenRenderer,
   StatusBar,
   TopBar,
   useCommandSession,
+  useFocusableRegion,
+  useRegionContext,
   useScopedInputInScope,
   useNavigationActions,
   useNavigationState,
   type CommandSessionAPI,
   type ProcessRunner,
   type ScreenRegistry,
+  type SidebarItem,
 } from '@maivandrahmani/englishos-tui-framework'
 import { createCliProcessRunner } from './commandRunner.js'
 import { AppDataProvider } from './context/index.js'
@@ -270,55 +274,19 @@ function sidebarItemsFromRegistry(registry: ScreenRegistry): SidebarItem[] {
     }))
 }
 
-interface SidebarItem {
-  id: string
-  label: string
-  description?: string
-  category?: string
-}
+function AppContentRegion() {
+  const { isActive } = useFocusableRegion('content')
+  const { activeRegionId } = useRegionContext()
 
-function AppSidebar({
-  items,
-  currentScreenId,
-}: {
-  items: SidebarItem[]
-  currentScreenId: string
-}) {
   return (
     <Box flexDirection="column">
-      {CATEGORY_ORDER.map((category) => {
-        const order = SCREEN_ORDER_BY_CATEGORY[category as keyof typeof SCREEN_ORDER_BY_CATEGORY] ?? []
-        const categoryItems = items
-          .filter((item) => item.category === category)
-          .sort((left, right) => order.indexOf(left.id) - order.indexOf(right.id))
-
-        if (categoryItems.length === 0) {
-          return null
-        }
-
-        return (
-          <Box key={category} flexDirection="column" marginBottom={1}>
-            <Text dimColor>{SECTION_TITLES[category as keyof typeof SECTION_TITLES]}</Text>
-            {categoryItems.map((item) => {
-              const active = item.id === currentScreenId
-              return (
-                <Box key={item.id} flexDirection="column" marginTop={1}>
-                  <Text color={active ? 'cyan' : undefined} bold={active}>
-                    {active ? '•' : ' '} {item.label}
-                  </Text>
-                  {item.description ? (
-                    <Text color="gray">  {item.description}</Text>
-                  ) : null}
-                </Box>
-              )
-            })}
-          </Box>
-        )
-      })}
-
-      <Text dimColor>
-        Hotkeys: D P L T R S W C G M X
-      </Text>
+      <ScreenRenderer />
+      <Box marginTop={1} paddingX={1}>
+        <Text dimColor>
+          Focus: {activeRegionId ?? 'content'}  [Tab] Switch pane
+          {isActive ? '  Content active' : ''}
+        </Text>
+      </Box>
     </Box>
   )
 }
@@ -381,6 +349,7 @@ function AppShellWithNav({
   const { exit } = useApp()
   const { currentScreen, currentScreenId, registry, canGoBack } = useNavigationState()
   const { push, pop, replace } = useNavigationActions()
+  const { activeRegionId, setActiveRegion } = useRegionContext()
 
   const sidebarItems = useMemo(() => sidebarItemsFromRegistry(registry), [registry])
 
@@ -388,7 +357,8 @@ function AppShellWithNav({
     if (currentScreenId !== 'terminal') {
       push('terminal')
     }
-  }, [currentScreenId, push])
+    setActiveRegion('content')
+  }, [currentScreenId, push, setActiveRegion])
 
   const openCommandLine = useCallback((prefill = '') => {
     ensureTerminalVisible()
@@ -409,7 +379,8 @@ function AppShellWithNav({
     if (screenId !== currentScreenId) {
       replace(screenId)
     }
-  }, [currentScreenId, replace])
+    setActiveRegion('content')
+  }, [currentScreenId, replace, setActiveRegion])
 
   useScopedInputInScope((event) => {
     const { input, key } = event
@@ -430,12 +401,14 @@ function AppShellWithNav({
     if (key.escape || lowerInput === 'b') {
       if (canGoBack) {
         pop()
+        setActiveRegion('content')
         event.stopPropagation()
         return true
       }
 
       if (currentScreenId !== 'dashboard') {
         replace('dashboard')
+        setActiveRegion('content')
         event.stopPropagation()
         return true
       }
@@ -444,6 +417,10 @@ function AppShellWithNav({
     }
 
     if (key.return) {
+      if (activeRegionId === 'sidebar') {
+        return false
+      }
+
       if (!isOnboarded) {
         runCommand('start')
         event.stopPropagation()
@@ -548,6 +525,8 @@ function AppShellWithNav({
       openCommandLine,
       pop,
       replace,
+      activeRegionId,
+      setActiveRegion,
       runCommand,
     ],
   })
@@ -563,6 +542,7 @@ function AppShellWithNav({
         { keys: 'Esc', description: 'Close command line', scope: 'command' },
       ]
       : [
+        { keys: 'Tab', description: 'Switch pane', scope: 'navigation' },
         { keys: ':', description: 'Command', scope: 'navigation' },
         { keys: 'Enter', description: 'Primary action', scope: 'navigation' },
         { keys: 'Esc', description: 'Back', scope: 'navigation' },
@@ -573,11 +553,21 @@ function AppShellWithNav({
     <AppShell
       topBar={<TopBar appName="English OS" screenTitle={currentScreen.title} />}
       sidebar={(
-        <AppSidebar items={sidebarItems} currentScreenId={currentScreenId} />
+        <Sidebar
+          items={sidebarItems}
+          sectionTitles={SECTION_TITLES}
+          categoryOrder={CATEGORY_ORDER}
+          screenOrderByCategory={SCREEN_ORDER_BY_CATEGORY}
+          footer={(
+            <Text dimColor>
+              Hotkeys: D P L T R S W C G M X
+            </Text>
+          )}
+        />
       )}
       statusBar={<StatusBar mode={commandSession.mode} shortcuts={shortcuts} />}
     >
-      <ScreenRenderer />
+      <AppContentRegion />
     </AppShell>
   )
 }
@@ -657,7 +647,12 @@ function TuiAppRuntime({
 }) {
   return (
     <ScreenProvider registry={registry} defaultScreen={defaultScreen}>
-      <FrameworkProvider registry={registry} defaultScreen={defaultScreen}>
+      <FrameworkProvider
+        registry={registry}
+        defaultScreen={defaultScreen}
+        withRegionProvider
+        defaultRegion="content"
+      >
         <TuiAppSessionLayer
           appFields={appFields}
           refreshAppData={refreshAppData}

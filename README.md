@@ -1,483 +1,317 @@
-# English OS 2.0
+# English OS
 
-A terminal-driven English learning system for focused daily practice. English OS helps you build real skills through structured lessons, consistent output, and progress tracking. It works entirely in your terminal, keeps your data local, and respects your time.
+English OS is a terminal-native English learning system built around one idea: the same real command engine should power both direct CLI usage and a full-screen TUI.
 
-## What English OS Does
+It is not a demo shell around fake data. It loads real learner state from disk, runs real commands, imports real content packs, tracks progress locally, and supports structured daily practice across grammar, vocabulary, listening, speaking, and writing.
 
-English OS teaches through five independent CEFR-aligned tracks:
+## What it is
 
-- **Grammar** - Structures, usage, and contrastive mistakes
-- **Vocabulary** - Active vocabulary, collocations, and phrases
-- **Listening** - Comprehension, segmentation, and gist understanding
-- **Speaking** - Monologues, roleplays, fluency, and self-correction
-- **Writing** - Daily diary, work updates, opinions, and professional messages
+English OS combines:
 
-You progress from A2 to C2 through concrete topics, checklists, practice evidence, logs, mistake tracking, AI feedback, and weekly reviews.
+- a CLI for planning, lessons, practice, stats, review, logging, curriculum validation, and content management
+- a full-screen Ink TUI launched with `eng`
+- a local JSON-backed learner profile and progress store
+- installable content packs with lessons and resources
+- an adaptive curriculum foundation for A2-C2 learning
 
-## Development Status
+The product is designed to stay useful even if you never open the TUI. The TUI is a shell around the same command/core system, not a separate app with duplicated logic.
 
-- **V1.0: Complete ✓** — The full system engine (CLI, TUI, storage, scoring, AI, content packs, review loops) is implemented and tested.
-- **V2.0: Active Development** — Transforming into a concept-driven adaptive learning platform with content registry, concept graph, curriculum production, adaptive planning, AI validation, resource system, and analytics.
-- **Current TUI Baseline** — The shipped terminal app lives in `apps/tui-app/` and consumes the reusable UI framework from the npm package `@maivandrahmani/englishos-tui-framework`.
+## Core experience
 
-See [docs/development_docs/CHECKLIST.md](docs/development_docs/CHECKLIST.md) for the full development tracker.
-See [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md) and [docs/dev/TESTING.md](docs/dev/TESTING.md) for the active developer workflow.
+The active learner experience is built around five tracks:
 
-## Installation
+- `grammar`
+- `vocabulary`
+- `listening`
+- `speaking`
+- `writing`
 
-### Prerequisites
+Current shipped flows include:
 
-- Node.js 18 or higher
-- npm or compatible package manager
+- generate or refresh today’s study plan
+- browse installed lessons by level and track
+- open lesson details with checklist-based study flow
+- run practice for a specific or weakest skill
+- do speaking and writing tasks
+- log study sessions
+- review mistakes
+- inspect stats and weekly momentum
+- manage content packs
 
-### Install From Source
+## Current status
+
+The repo is in an active but usable state:
+
+- the CLI is functional
+- the TUI in `apps/tui-app` is the shipped frontend
+- the TUI framework is consumed from npm via `@maivandrahmani/englishos-tui-framework`
+- adaptive curriculum and master-pack foundations exist
+- the repo includes a full `master-pack` content baseline
+
+The best current references for the actual project shape are:
+
+- [Architecture](docs/dev/ARCHITECTURE.md)
+- [Testing](docs/dev/TESTING.md)
+- [Design rules](docs/development_docs/DESIGN.md)
+- [Active checklist](docs/development_docs/CHECKLIST.md)
+
+## Quick start
+
+### Requirements
+
+- Node.js 18+
+- npm
+
+### Install
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd english-os
-
-# Install dependencies
 npm install
-
-# Build the TypeScript project
-npm run build
-
-# The CLI is now available
-./dist/cli.js --help
 ```
 
-### Link Globally (Optional)
-
-To use the `eng` command from anywhere:
+### Run the CLI
 
 ```bash
-# Link the package globally
-npm link
-
-# Now you can use eng anywhere
-eng --help
-```
-
-Or use without linking:
-
-```bash
-# Run directly from the project directory
 npm run dev -- --help
 ```
 
-## API Key Setup
-
-English OS uses AI for speaking and writing feedback. This is optional. The app works fully without an API key.
-
-### Setting Up AI Feedback
-
-1. Get an API key from your AI provider
-2. Set the environment variable:
+### Launch the TUI
 
 ```bash
-# Add to your shell profile (~/.bashrc, ~/.zshrc, etc.)
-export ENGLISH_OS_API_KEY="your-api-key-here"
-
-# Optional: Customize the base URL
-export ENGLISH_OS_AI_BASE_URL="https://opencode.ai/zen/go/v1"
-
-# Optional: Use a different model
-export ENGLISH_OS_AI_MODEL="deepseek-v4-flash"
+npm run dev --
 ```
 
-### Default Configuration
-
-If you only set `ENGLISH_OS_API_KEY`, these defaults apply:
-
-- **Base URL**: `https://opencode.ai/zen/go/v1`
-- **Model**: `deepseek-v4-flash`
-
-### Verify AI Setup
+Or on macOS:
 
 ```bash
-eng config
+npm run app
 ```
 
-This shows whether AI is configured and which model is in use.
+### Build
 
-## CLI Commands
+```bash
+npm run build
+```
 
-### Launch the Dashboard
+### Optional global command
+
+```bash
+npm link
+eng --help
+```
+
+## First-run workflow
+
+A practical first-run flow looks like this:
+
+1. Install dependencies
+2. Import the master pack
+3. Generate today’s plan
+4. Open the TUI or use direct commands
+
+Example:
+
+```bash
+npm run dev -- --data-dir .tmp-english content import src/content/master-pack
+npm run dev -- --data-dir .tmp-english start
+npm run dev -- --data-dir .tmp-english
+```
+
+## Common commands
+
+### Open the app
 
 ```bash
 eng
 ```
 
-Opens the full-screen terminal UI showing:
-- Current CEFR level and streak
-- Skill bars for all five tracks
-- Today's learning plan
-- Weak spots and next actions
-- Embedded command entry via `:`
+Launches the full-screen TUI.
 
-For a dedicated app-style terminal window on macOS during development:
-
-```bash
-npm run app
-```
-
-### Create or View Today's Plan
+### Generate today’s plan
 
 ```bash
 eng start
+eng start --refresh
 ```
 
-Generates a daily plan including:
-- Grammar task
-- Vocabulary task
-- Listening task
-- Speaking or writing output task
-- Review task
-- Estimated total time
-
-### Open a Lesson
+### Open a lesson directly
 
 ```bash
 eng lesson <lesson-id>
-
-# Examples
-eng lesson b1-present-perfect
-eng lesson a2-daily-routines-vocabulary
 ```
 
-Displays:
-- Lesson title and CEFR level
-- Explanation with optional Russian hints
-- Examples
-- Practice exercises
-- Completion checklist
-
-### Practice a Skill
+### Practice
 
 ```bash
-eng practice [track]
-
-# Examples
-eng practice grammar
-eng practice speaking
 eng practice
-# Without a track, uses your weakest skill
+eng practice grammar
+eng practice listening
 ```
 
-Starts practice mode with drills appropriate for your level.
-
-### Speaking Practice
+### Speaking and writing
 
 ```bash
 eng speak
-```
-
-1. Presents a speaking prompt based on your level
-2. Starts a timer
-3. You speak aloud
-4. Type or paste your transcript
-5. AI provides feedback (if configured)
-
-### Writing Practice
-
-```bash
 eng write
 ```
 
-1. Presents a writing task
-2. You write your response
-3. AI provides corrections and suggestions (if configured)
-
-### Log a Session
-
-```bash
-eng log
-```
-
-Records a manual study session with:
-- Minutes studied
-- Tracks practiced
-- Topics covered
-- Speaking minutes
-- Writing words
-- Mistakes noticed
-- Notes
-
-### View Progress
-
-```bash
-eng stats
-```
-
-Shows:
-- Skill scores (0-100) for each track
-- CEFR level per skill
-- Weekly study minutes
-- Output days this week
-- Top weak topics
-- Recommended next action
-
-### Review Mode
+### Review and stats
 
 ```bash
 eng review
+eng stats
 ```
 
-Runs review mode for:
-- Due mistakes
-- Due topics
-- Quick recall prompts
-- Weekly reflection
+### Log a study session
 
-### Configuration
+```bash
+eng log --minutes 30 --tracks grammar,speaking
+```
+
+### Content packs
+
+```bash
+eng content list
+eng content validate <path>
+eng content import <path>
+eng content info <pack-id>
+```
+
+### Curriculum tools
+
+```bash
+eng curriculum validate
+```
+
+## TUI behavior
+
+The active TUI is keyboard-first.
+
+Important current behavior:
+
+- `:` opens the embedded command line
+- `q` quits
+- `Esc` goes back
+- `Tab` switches focus between content and sidebar
+- when content is focused, arrows and `Enter` belong to the active screen
+- when the sidebar is focused, arrows and `Enter` belong to the sidebar
+- hotkeys `d p l t r s w c g m x` jump to major screens
+
+The sidebar behavior is powered by the framework region model in `@maivandrahmani/englishos-tui-framework@^0.3.1`.
+
+## AI configuration
+
+AI feedback is optional.
+
+Set environment variables if you want speaking/writing feedback:
+
+```bash
+export ENGLISH_OS_API_KEY="your-api-key"
+export ENGLISH_OS_AI_BASE_URL="https://opencode.ai/zen/go/v1"
+export ENGLISH_OS_AI_MODEL="deepseek-v4-flash"
+```
+
+You can inspect the active configuration with:
 
 ```bash
 eng config
 ```
 
-View and update settings:
-- Daily goal minutes
-- AI enabled or disabled
-- Base URL and model
-- Data directory location
+## Data model
 
-### Content Pack Management
+Learner data is stored locally in a data directory, typically `~/.english-os`.
 
-List installed content packs:
+Important files include:
 
-```bash
-eng content list
-```
+- `profile.json`
+- `progress.json`
+- `sessions.json`
+- `mistakes.json`
+- `plan.json`
+- `config.json`
+- `ai-feedback.json`
+- installed content under the resolved content directory
 
-Validate a content pack before importing:
-
-```bash
-eng content validate <path>
-
-# Example
-eng content validate ./packs/b1-core
-```
-
-Import a content pack:
+For safe testing, use a temporary data directory:
 
 ```bash
-eng content import <path>
-
-# Example
-eng content import ./packs/b1-core
+npm run dev -- --data-dir .tmp-english
 ```
 
-Show information about a pack:
+## Repo layout
+
+```text
+src/
+  cli.tsx                 Commander entry point
+  commands/               CLI commands
+  core/                   Storage, planning, content, stats, progress, analytics
+
+apps/
+  tui-app/
+    src/
+      TuiApp.tsx          Active TUI shell
+      registry.ts         Screen registry
+      context/            Shared app data context
+      screens/            TUI screens and tests
+      commandRunner.ts    Embedded CLI process runner
+
+docs/
+  dev/                    Architecture, testing, framework notes
+  development_docs/       Active design/checklist docs
+
+src/content/
+  master-pack/            Installed/importable learning pack baseline
+```
+
+## Development workflow
+
+### Typecheck
 
 ```bash
-eng content info <pack-id>
-
-# Example
-eng content info b1-core
-```
-
-### Get Help
-
-```bash
-eng --help
-eng <command> --help
-
-# Examples
-eng lesson --help
-eng content --help
-```
-
-## Offline Mode
-
-English OS works fully offline. AI features require an API key, but all core learning features function without it.
-
-### What Works Offline
-
-- All lessons and exercises
-- Progress tracking and stats
-- Checklist completion
-- Speaking and writing modes (without AI feedback)
-- Daily plans
-- Review mode
-- Mistake logging
-- Session logging
-
-### What Requires an API Key
-
-- AI feedback on speaking transcripts
-- AI corrections on writing
-- AI-generated weekly reviews
-
-### Working Offline
-
-If you start a session without an API key configured:
-
-1. The app shows a brief message: "AI feedback not configured"
-2. You can complete all activities normally
-3. Your work is saved locally
-4. If you add an API key later, future sessions get AI feedback
-
-This design keeps you learning even without internet access or API credits.
-
-## Content Pack Import Workflow
-
-English OS uses content packs for lessons. Packs are directories containing a `manifest.json` and a `lessons/` folder.
-
-### Step 1: Obtain a Content Pack
-
-Content packs can be:
-- Downloaded from the project repository
-- Created by the community
-- Built yourself (see Content Format documentation)
-
-### Step 2: Validate the Pack
-
-Always validate before importing:
-
-```bash
-eng content validate ./path/to/pack
-```
-
-This checks:
-- Manifest structure
-- Lesson schema compliance
-- ID uniqueness
-- Required fields
-
-### Step 3: Import the Pack
-
-```bash
-eng content import ./path/to/pack
-```
-
-The pack is copied to your local content library. Your progress references stable lesson IDs, so pack updates will not erase your progress.
-
-### Step 4: List Installed Packs
-
-```bash
-eng content list
-```
-
-Shows all installed packs with:
-- Pack name and version
-- CEFR levels covered
-- Tracks included
-- Lesson counts
-
-### Step 5: Start Learning
-
-```bash
-eng lesson <lesson-id-from-pack>
-```
-
-### Example Workflow
-
-```bash
-# Download a pack (example paths)
-cd ~/Downloads
-unzip b1-core-pack.zip
-
-# Validate before importing
-eng content validate ./b1-core
-
-# Import if valid
-eng content import ./b1-core
-
-# Verify installation
-eng content list
-
-# Start a lesson
-eng lesson b1-present-perfect
-```
-
-## Data Storage
-
-All your data is stored locally in:
-
-```
-~/.english-os/
-  profile.json      # Your learner profile
-  progress.json     # Progress and scores
-  sessions.json     # Study session history
-  mistakes.json     # Recorded mistakes
-  reviews.json      # Review history
-  ai-feedback.json  # AI feedback history
-  config.json       # App configuration
-  content/          # Imported content packs
-```
-
-The app creates this directory on first run. Your data never leaves your machine unless you choose to share it.
-
-## Development Scripts
-
-When working with the source code:
-
-```bash
-# Run in development mode
-npm run dev
-
-# Open the TUI in a dedicated terminal window (macOS helper)
-npm run app
-
-# Build the project
-npm run build
-
-# Run tests
-npm test
-
-# Run type checker
 npm run typecheck
-
-# Lint code
-npm run lint
-
-# Format code
-npm run format
 ```
 
-## CEFR Levels
+### Run tests
 
-English OS supports five CEFR levels:
+```bash
+npm test
+```
 
-- **A2** - Elementary (can communicate in simple routine tasks)
-- **B1** - Threshold (can deal with most situations while traveling)
-- **B2** - Vantage (can interact with native speakers fluently)
-- **C1** - Advanced (can use language flexibly for social, academic, professional purposes)
-- **C2** - Mastery (can express oneself spontaneously, very fluently, precisely)
+### Run focused TUI tests
 
-Each skill track progresses independently. You can be B1 in grammar and A2 in speaking.
+```bash
+npx vitest run apps/tui-app/src/TuiApp.test.tsx \
+  apps/tui-app/src/screens/LessonsScreen.test.tsx \
+  apps/tui-app/src/screens/LessonDetailScreen.test.tsx \
+  apps/tui-app/src/screens/ModeScreen.test.tsx
+```
 
-## Getting Started
+### Manual TUI smoke
 
-1. Install the app (see Installation section)
-2. Optionally set up an API key for AI feedback
-3. Import a content pack:
-   ```bash
-   eng content validate ./packs/b1-core
-   eng content import ./packs/b1-core
-   ```
-4. Launch the dashboard:
-   ```bash
-   eng
-   ```
-5. Start your first session:
-   ```bash
-   eng start
-   ```
+For real keyboard behavior, use a real TTY:
 
-## Tips for Effective Use
+```bash
+node --import tsx src/cli.tsx --data-dir /tmp/english-os-smoke
+```
 
-- **Study daily** - Even 20 minutes is better than occasional long sessions
-- **Complete the output task** - Every plan includes speaking or writing. This is where real learning happens.
-- **Review mistakes regularly** - Use `eng review` to reinforce weak areas
-- **Track your stats** - Run `eng stats` weekly to see progress
-- **Stay offline when needed** - The app works fully without AI or internet
+Recommended smoke flow:
 
-## Support
+1. Launch `eng`
+2. Press `Enter` on onboarding if needed
+3. Open `:` and run `stats`
+4. Press `Tab` to move focus to the sidebar
+5. Use arrows and `Enter` to navigate
+6. Confirm the selected screen opens cleanly
 
-For issues, feature requests, or contributions, see the project repository.
+## Documentation map
 
-## License
+- [Architecture](docs/dev/ARCHITECTURE.md)
+- [Testing](docs/dev/TESTING.md)
+- [TUI framework usage](docs/dev/TUI_FRAMEWORK_NPM.md)
+- [Active design rules](docs/development_docs/DESIGN.md)
+- [Active checklist](docs/development_docs/CHECKLIST.md)
 
-See LICENSE file in the project root.
+## Notes
+
+- This repo intentionally keeps the TUI framework out of the repo source tree and consumes it from npm.
+- If a TUI framework bug appears, the preferred path is to fix it upstream and then bump the package here.
+- The current README is meant to describe the actual shipped repo state, not an aspirational product vision.

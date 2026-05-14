@@ -2,7 +2,7 @@
 
 > Last updated: 2026-05-14
 > Active frontend package: `apps/tui-app`
-> External framework package: `@maivandrahmani/englishos-tui-framework@^0.2.0`
+> External framework package: `@maivandrahmani/englishos-tui-framework@^0.3.1`
 
 This document describes the design and UX rules for the shipped English OS TUI.
 
@@ -57,6 +57,7 @@ Rules:
 - preserve explicit `ScreenProvider -> FrameworkProvider` layering until the framework contract changes upstream
 - import framework APIs only from `@maivandrahmani/englishos-tui-framework`
 - do not reintroduce local framework sources into this repo
+- region focus is enabled in the shipped app through `FrameworkProvider`
 
 ## 4. Interaction modes
 
@@ -77,11 +78,13 @@ Mode rules:
 
 Global rules currently shipped by the app:
 
+- `Tab` switches focus between content and sidebar
 - `:` opens the command line
 - `q` quits the app
 - `Esc` goes back, or returns to dashboard when there is no back stack
 - `Enter` triggers the primary action for the active screen
-- arrow-key sidebar focus followed by `Enter` should open the selected sidebar item, not hijack into the terminal
+- when sidebar focus is active, arrows + `Enter` belong to the sidebar
+- when content focus is active, arrows + `Enter` belong to the active screen
 - hotkeys `d p l t r s w c g m x` jump to major screens
 
 Process-mode rules:

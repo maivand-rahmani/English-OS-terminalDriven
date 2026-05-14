@@ -73,8 +73,9 @@ Recommended smoke scenarios after changing input, navigation, or command-session
 2. Press `Enter` on onboarding and confirm `start` runs
 3. Confirm the TUI returns to `navigation` mode after the command exits
 4. Open the command line with `:` and run `stats` or `config`
-5. Move in the sidebar with arrows and press `Enter`
-6. Confirm the selected screen opens instead of the terminal hijacking the action
+5. Press `Tab` and confirm focus moves from content to sidebar
+6. Move in the sidebar with arrows and press `Enter`
+7. Confirm the selected screen opens instead of the terminal hijacking the action
 
 ## TUI screen tests
 
@@ -85,6 +86,7 @@ Use these wrappers depending on what the screen uses:
 - `ThemeProvider` when the screen only needs theme tokens
 - `FrameworkProvider` when the screen uses framework navigation or scoped input hooks
 - `AppDataProvider` for all app screens
+- when a screen uses focus-region hooks, enable `withRegionProvider` and `defaultRegion="content"` in the test wrapper
 
 Typical pattern:
 
@@ -97,7 +99,12 @@ const registry = new ScreenRegistry()
 registry.register({ id: 'dashboard', title: 'Dashboard', component: () => null, sidebar: true, category: 'main' })
 
 render(
-  <FrameworkProvider registry={registry} defaultScreen="dashboard">
+  <FrameworkProvider
+    registry={registry}
+    defaultScreen="dashboard"
+    withRegionProvider
+    defaultRegion="content"
+  >
     <AppDataProvider {...defaults()}>
       <DashboardScreen />
     </AppDataProvider>

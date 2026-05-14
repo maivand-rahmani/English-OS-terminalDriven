@@ -38,7 +38,12 @@ const registry = createRegistry()
 
 function Wrapper({ children }: { children: React.ReactNode }) {
   return (
-    <FrameworkProvider registry={registry} defaultScreen="lesson-detail">
+    <FrameworkProvider
+      registry={registry}
+      defaultScreen="lesson-detail"
+      withRegionProvider
+      defaultRegion="content"
+    >
       <AppDataProvider
         profile={null}
         progress={null}

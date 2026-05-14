@@ -97,12 +97,12 @@ function createWeeklyStats() {
 }
 
 function flush() {
-  return new Promise((resolve) => setTimeout(resolve, 0))
+  return new Promise((resolve) => setTimeout(resolve, 20))
 }
 
 describe('TuiApp lesson navigation', () => {
-  it('opens the selected lesson instead of triggering sidebar navigation', async () => {
-    const app = render(
+  function renderApp() {
+    return render(
       <TuiApp
         registry={buildRegistry()}
         defaultScreen="lessons"
@@ -121,14 +121,16 @@ describe('TuiApp lesson navigation', () => {
         contentDir=""
       />,
     )
+  }
 
-    app.stdin.write('\u001B[B')
-    await flush()
+  it('opens the current lesson from the content region', async () => {
+    const app = renderApp()
+
     app.stdin.write('\r')
     await flush()
 
     const frame = app.lastFrame() ?? ''
     expect(frame).toContain('Lesson Detail')
-    expect(frame).toContain('Everyday Vocabulary')
+    expect(frame).toContain('Verb Tenses Overview')
   })
 })

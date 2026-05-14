@@ -18,8 +18,10 @@ You progress from A2 to C2 through concrete topics, checklists, practice evidenc
 
 - **V1.0: Complete ✓** — The full system engine (CLI, TUI, storage, scoring, AI, content packs, review loops) is implemented and tested.
 - **V2.0: Active Development** — Transforming into a concept-driven adaptive learning platform with content registry, concept graph, curriculum production, adaptive planning, AI validation, resource system, and analytics.
+- **Current TUI Baseline** — The shipped terminal app lives in `apps/tui-app/` and consumes the reusable UI framework from the npm package `@maivandrahmani/englishos-tui-framework`.
 
 See [docs/development_docs/CHECKLIST.md](docs/development_docs/CHECKLIST.md) for the full development tracker.
+See [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md) and [docs/dev/TESTING.md](docs/dev/TESTING.md) for the active developer workflow.
 
 ## Installation
 
@@ -112,6 +114,13 @@ Opens the full-screen terminal UI showing:
 - Skill bars for all five tracks
 - Today's learning plan
 - Weak spots and next actions
+- Embedded command entry via `:`
+
+For a dedicated app-style terminal window on macOS during development:
+
+```bash
+npm run app
+```
 
 ### Create or View Today's Plan
 
@@ -407,6 +416,9 @@ When working with the source code:
 ```bash
 # Run in development mode
 npm run dev
+
+# Open the TUI in a dedicated terminal window (macOS helper)
+npm run app
 
 # Build the project
 npm run build

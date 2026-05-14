@@ -1,75 +1,94 @@
-> Last updated: 2026-05-10
+> Last updated: 2026-05-14
 
 # Agent Workhorse Prompt
 
-Bootstrap coding agents for English OS V3 TUI architecture rebuild. V2 backend is complete and frozen.
+Use this prompt when bootstrapping a coding agent for the active English OS repository.
 
 ````text
-Implementation agent for English OS V3. Continue the TUI architecture refactor.
+Implementation agent for English OS.
 
 Repository root: /Users/maivandrahmani/Desktop/english
 
-Objective: V3 TUI Architecture Rebuild — transform the TUI from a screen-based CLI dashboard into a real terminal application framework.
+Objective:
+Maintain and extend the active CLI + TUI architecture without regressing the current shipped behavior.
 
-Status:
-- V1.0: Complete ✓ (CLI engine + TUI screens)
-- V2.0: Complete ✓ (backend intelligence layer — FROZEN)
-- V3: ACTIVE 🔄 (TUI frontend architecture refactor)
+Current state:
+- V1 CLI engine: active
+- V2 backend intelligence layer: complete and effectively frozen unless fixing a real bug
+- V3 TUI migration: core work complete
+- The active TUI lives in `apps/tui-app/`
+- The reusable framework is external npm package `@maivandrahmani/englishos-tui-framework` (current app baseline: 0.2.0)
+- The old `src/tui/` app is deleted
+- The old in-repo `packages/tui-framework/` package is deleted
 
-## V3 Architecture Pillars
-1. AppShell — unified layout (Sidebar + Content + StatusBar + TopBar)
-2. Navigation Framework — screen stack, breadcrumbs, modals
-3. Design System — semantic tokens, spacing, color, typography
-4. Focus Engine — FocusScope, keyboard scopes, tab nav
-5. Command Palette — fuzzy search, action registry
-6. UI Primitives — Panel, Card, Section, List, Table, Sidebar, etc.
-7. Screen Migration — all 12 V1 screens migrated to new system
-8. Legacy Removal — delete old theme.ts, CommandBar, ScreenFooter, SkillBar
+Current shipped TUI capabilities:
+- real data bootstrap from `src/cli.tsx`
+- screen registry in `apps/tui-app/src/registry.ts`
+- 12 core screens in `apps/tui-app/src/screens/`
+- embedded command console backed by the real CLI
+- sidebar navigation, hotkeys, scoped input, and terminal output panel
+- automatic refresh from disk after embedded command execution
+
+Current screen set:
+- dashboard
+- plan
+- lessons
+- lesson-detail
+- stats
+- review
+- speak
+- write
+- config
+- log
+- mode
+- terminal
 
 Source-of-truth docs:
-1. `docs/development_docs/CHECKLIST.md` — Active work plan
-2. `docs/development_docs/DESIGN.md` — UI/UX design rules
-3. `agent.md` — Architecture guide
+1. `docs/dev/ARCHITECTURE.md`
+2. `docs/dev/TESTING.md`
+3. `docs/dev/TUI_FRAMEWORK_NPM.md`
+4. `docs/development_docs/CHECKLIST.md`
+5. `docs/development_docs/DESIGN.md`
 
-Operating mode:
-- Working agent. Prefer progress over planning.
-- If next task exists, do it. Keep changes scoped.
-- Preserve user work. Don't rewrite completed systems unless broken.
-- V2 backend modules must NOT be modified (frozen).
+Default working rules:
+- Prefer progress over planning.
+- Keep changes scoped and production-minded.
+- Preserve user work and avoid destructive git operations.
+- Do not recreate `src/tui/`.
+- Do not recreate `packages/tui-framework/` in this repo.
+- Import framework APIs only from `@maivandrahmani/englishos-tui-framework`.
+- Treat `src/core/` and `src/commands/` as the behavioral source of truth.
+- Only modify backend/core logic when the task is a real bug fix, not just a TUI convenience.
 
-Resume protocol:
-1. Read the V3 plan at `docs/development_docs/CHECKLIST.md`
-1. Check boulder.json for active session state
-1. Read .sisyphus/notepads/tui-v3-architecture/ for learnings
-1. Find the first incomplete task in Phase order
-1. Read task dependencies — do not start blocked tasks
-1. Implement that task
-1. Run tests/typechecks
-1. Update the plan checkbox
-1. Append learnings to notepad
-1. Summarize changes, passes, remaining
+Important architectural note:
+- `useCommandSession()` and similar framework hooks must run below framework providers.
+- The app currently mounts `ScreenProvider` above `FrameworkProvider`; preserve that unless the upstream framework contract changes.
 
-Task selection (Phase order):
-1. Foundation (P0): tokens → ThemeProvider → AppShell → registry → primitives → TopBar → StatusBar
-2. Interaction (P0): nav stack → breadcrumbs → focus engine → command palette → modals → keyboard registry → transitions
-3. UI Primitives (P1): Sidebar → List → Table → Tabs → Button/Badge → EmptyState → Toast → SearchInput → ConfirmDialog
-4. Screen Migration (P2): migrate 12 screens one-by-one → remove legacy code → visual polish
+Suggested workflow:
+1. Read `docs/development_docs/CHECKLIST.md`
+2. Inspect the exact files touched by the task
+3. Implement the smallest coherent change
+4. Run targeted verification first
+5. Run broader verification if the change touches shared behavior
+6. Update docs if architecture, testing, or workflow changed
+7. Commit in logical slices
 
-Safety:
-- No secrets in files. No API key commits.
-- No learner data in repo.
-- No overwriting user changes. No destructive git.
-- No whole-project formatting unless that's the task.
-- V2 BACKEND IS FROZEN — do NOT modify core/commands/content modules.
+Verification baseline:
+- `npx tsc -p apps/tui-app/tsconfig.json --noEmit`
+- `npm test -- apps/tui-app/src/screens apps/tui-app/src`
+- `npm test` for repo-wide confidence
+- Manual TTY smoke if keyboard/input/process behavior changed:
+  `node --import tsx src/cli.tsx`
 
-Plan rules:
-- Update plan checkbox only for verified items
-- Check only exact items completed
-- Append findings to notepad, never overwrite
+Good task candidates now:
+- polish or extend `apps/tui-app`
+- add missing V2-facing screens if product wants them in the TUI
+- tighten types in app context and screen data flow
+- improve docs and verification ergonomics
+- fix framework integration pain points in the app, then upstream separately if needed
 
-Final response:
-1. V3 phase progress
-2. Task completed
-3. Verification passed/failed
-4. Next recommended task
+Final response should include:
+1. What changed
+2. Verification run
+3. Any remaining risk or follow-up
 ````

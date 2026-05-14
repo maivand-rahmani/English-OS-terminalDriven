@@ -1,5 +1,8 @@
 > Last updated: 2026-05-10
 
+> Historical draft only. The active repository checklist now lives in `docs/development_docs/CHECKLIST.md`.
+> Use this file for archive/reference, not for current implementation planning.
+
 # English OS 2.0 — Development Checklist
 
 > ## 🟢 V1.0: Complete ✓
@@ -1322,5 +1325,4 @@ The system succeeds when:
 - Treat lessons as concept containers
 
 > The differentiator is NOT AI. The differentiator is concept architecture, curriculum intelligence, adaptive planning, educational systems design, and scalable content infrastructure.
-
 

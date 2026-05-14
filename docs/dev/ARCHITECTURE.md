@@ -1,519 +1,222 @@
 # Architecture
 
-This document describes the architecture of English OS 2.0. It explains how the system is organized, the responsibilities of each layer, and how data flows through the application.
+> Last updated: 2026-05-14
+
+This document describes the active architecture of English OS.
 
 ## Overview
 
-English OS is a terminal-native application built with TypeScript and Node.js. It follows a layered architecture that separates concerns and keeps the codebase maintainable. The architecture supports both interactive terminal UI (TUI) and direct command-line usage.
+English OS is a terminal-native TypeScript application. The same command modules power two user experiences:
 
-## Design Principles
+1. Direct CLI commands such as `eng start`, `eng review`, and `eng stats`
+2. A full-screen Ink TUI launched by running `eng` with no subcommand
 
-1. **Terminal First** - Everything works from the terminal. The app is not a web app with a CLI wrapper.
-2. **Local First** - All learner data lives locally. AI is a coach, not the source of truth.
-3. **Layered Separation** - Each layer has clear responsibilities and minimal dependencies on other layers.
-4. **Testability** - Business logic is testable without rendering terminal UI or making network calls.
+The repo no longer contains a local TUI framework package or the old `src/tui/` app. The active TUI lives in `apps/tui-app/` and consumes the published npm package `@maivandrahmani/englishos-tui-framework`.
 
-## Architecture Layers
+## Repo Layout
 
-The system is organized into five layers, from user-facing to infrastructure:
+```text
+src/
+  cli.tsx                 Commander entry point
+  commands/               CLI command handlers
+  core/                   Business logic, storage, content, planning, stats
 
-```
-CLI Layer       (command parsing, routing)
-    |
-TUI Layer       (Ink/React components, screens)
-    |
-Core Layer      (business logic, planning, scoring)
-    |
-Storage Layer   (JSON persistence, file I/O)
-    |
-Content Layer   (lesson packs, curriculum data)
-```
+apps/
+  tui-app/
+    src/
+      TuiApp.tsx          Active TUI application shell and command session wiring
+      registry.ts         Screen registry
+      context/            App data context
+      screens/            Active TUI screens + tests
+      commandRunner.ts    App-level process runner for embedded commands
 
-## V2.0 Architecture Evolution
+bin/
+  eng-app                 macOS launcher helper
 
-V1.0 established a five-layer architecture (CLI → TUI → Core → Storage → Content).
-V2.0 adds new subsystems while preserving this layering:
-
-┌─────────────────────────────────────────────────────┐
-│                   V2.0 ADDITIONS                      │
-├─────────────────────────────────────────────────────┤
-│ Content Registry    │  Concept Graph                  │
-│ (in-memory index)   │  (prerequisite/reinforcement)   │
-├─────────────────────┼─────────────────────────────────┤
-│ Adaptive Planner    │  Resource System                │
-│ (mastery-aware)     │  (external materials)           │
-├─────────────────────┼─────────────────────────────────┤
-│ Analytics Pipeline  │  Authoring Tools                │
-│ (retention trends)  │  (content creation)             │
-└─────────────────────┴─────────────────────────────────┘
-         │                        │
-         ▼                        ▼
-┌─────────────────────────────────────────────────────┐
-│              V1.0 FOUNDATION (5 Layers)              │
-│  CLI → TUI → Core → Storage → Content               │
-└─────────────────────────────────────────────────────┘
-
-### CLI Layer
-
-**Location**: `src/commands/`, `src/cli.tsx`
-
-**Responsibilities**:
-- Parse command-line arguments
-- Route to appropriate handlers
-- Set process exit codes
-- Display command help
-
-**Key Files**:
-- `src/cli.tsx` - Entry point, Commander setup
-- `src/commands/index.ts` - Command definitions
-- `src/commands/start.ts`, `lesson.ts`, `practice.ts`, etc. - Individual command handlers
-
-**Rules**:
-- No business logic in this layer
-- Delegate to Core layer for data operations
-- Use TUI layer for interactive flows
-
-### TUI Layer
-
-**Location**: `src/tui/`
-
-**Responsibilities**:
-- Render full-screen terminal interface
-- Handle user input and navigation
-- Display lessons, stats, and feedback
-- Manage interactive timers and forms
-
-**Key Files**:
-- `src/tui/App.tsx` - Main app component with routing
-- `src/tui/screens/*.tsx` - Individual screens (Dashboard, Lesson, Stats, etc.)
-- `src/tui/components/*.tsx` - Reusable components (SkillBar, CommandBar, etc.)
-- `src/tui/theme.ts` - Color and styling constants
-
-**Rules**:
-- Receive prepared view models from Core layer
-- Keep presentation logic separate from business logic
-- Support keyboard navigation (arrows, Enter, q, Esc)
-- Handle terminal resizing gracefully
-
-### Core Layer
-
-**Location**: `src/core/`
-
-**Responsibilities**:
-- Business logic and domain operations
-- Curriculum lookup and content selection
-- Progress calculation and scoring
-- Review scheduling and mistake tracking
-- Daily plan generation
-- AI request orchestration
-
-**Submodules**:
-
-#### AI (`src/core/ai/`)
-- `provider.ts` - AI model provider setup
-- `prompts.ts` - Prompt templates for speaking, writing, weekly reviews
-- `feedback.ts` - Feedback processing and validation
-- `schemas.ts` - Zod schemas for AI response validation
-
-#### Content (`src/core/content/`)
-- `packs.ts` - Content pack loading and management
-- `selectors.ts` - Lesson selection and filtering
-- `schemas.ts` - Zod schemas for lessons, exercises, manifests
-- `validate.ts` - Pack validation logic
-
-#### Planning (`src/core/planner/`)
-- `generate.ts` - Daily plan generation
-- `schema.ts` - Plan data structures
-
-#### Progress (`src/core/progress/`)
-- `completion.ts` - Topic completion tracking
-- `scoring.ts` - Skill score calculation
-- `levels.ts` - CEFR level management
-- `exercises.ts` - Exercise attempt tracking
-- `mistakes.ts` - Mistake recording and patterns
-- `weakSpots.ts` - Weak area detection
-
-#### Review (`src/core/review/`)
-- `scheduler.ts` - Review scheduling algorithm
-- `intervals.ts` - Spaced repetition intervals
-- `summary.ts` - Weekly summary generation
-
-#### Storage (`src/core/storage/`)
-- `paths.ts` - Data directory resolution
-- `jsonStore.ts` - Atomic JSON read/write
-- `defaults.ts` - Default data creation
-
-#### Schemas (`src/core/schemas/`)
-- `common.ts` - Shared types (CEFR levels, skill tracks)
-- `profile.ts` - Learner profile schema
-- `progress.ts` - Progress and scores schema
-- `config.ts` - Configuration schema
-
-#### Content Registry (V2.0 New)
-- In-memory index for O(1) content lookups
-- Maps: lessonsById, conceptsById, exercisesByConcept, lessonsByTrack, lessonsByLevel
-- Lazy loading with cache invalidation
-- Auto-regenerated on pack import/remove
-- Registry serialization for fast startup
-
-#### Concept Graph (V2.0 New)
-- Directed acyclic graph of learning concepts
-- Prerequisite edges (concept A → concept B requires A first)
-- Reinforcement edges (related concepts that strengthen each other)
-- Contrast relationships (easily confused concepts)
-- Topological ordering for curriculum sequencing
-- Mastery scores per concept (0.0-1.0)
-- Forgetting risk prediction
-
-#### Adaptive Planner (V2.0 New)
-- Mastery-aware daily plan generation
-- Prerequisite enforcement (don't skip foundations)
-- Forgetting risk prioritization
-- Interleaving across concept domains
-- Session balancing (variety within a session)
-- Difficulty calibration based on success rate
-
-#### Resource System (V2.0 New)
-- External learning material integration
-- Resource types: YouTube, article, podcast, audio, transcript, dialogue
-- Resource schema with CEFR level, concept tags, duration
-- Lesson-resource mapping
-- Watch/read scheduling into daily plans
-
-#### Analytics (V2.0 New)
-- Concept mastery heatmaps
-- Weak area detection across concepts
-- Retention trend analysis
-- Curriculum bottleneck identification
-- Time-to-mastery estimates
-- Learning pace recommendations
-
-**Rules**:
-- Pure functions where possible
-- No direct file system calls (use Storage layer)
-- No terminal rendering (return data structures)
-- Fully testable without UI or network
-
-### Storage Layer
-
-**Location**: `src/core/storage/`
-
-**Responsibilities**:
-- Locate and create data directory
-- Read and write JSON files
-- Validate loaded data with Zod
-- Create backups on corruption
-- Handle atomic writes
-
-**Key Files**:
-- `src/core/storage/paths.ts` - Resolves `~/.english-os/` directory
-- `src/core/storage/jsonStore.ts` - Safe JSON persistence
-- `src/core/storage/defaults.ts` - Creates default files on first run
-
-**Data Directory Structure**:
-```
-~/.english-os/
-  profile.json
-  progress.json
-  sessions.json
-  mistakes.json
-  reviews.json
-  ai-feedback.json
-  config.json
-  content/
-    <pack-id>/
-      manifest.json
-      lessons/
+eng.command               Double-click launcher for macOS
 ```
 
-**Rules**:
-- Only layer that calls `fs` module directly
-- Validate all loaded data before returning
-- Create `.bak` files before overwriting corrupted data
-- Use atomic writes (write to temp, then rename)
+## Runtime Layers
 
-### Content Layer
+```text
+CLI entry (`src/cli.tsx`)
+  -> loads persisted learner data and content
+  -> renders `@app/tui` when no subcommand is given
 
-**Location**: `src/content/`, `~/.english-os/content/`
+TUI app (`apps/tui-app`)
+  -> composes providers, app shell, registry, screen rendering, embedded command console
 
-**Responsibilities**:
-- Store lessons, exercises, and prompts
-- Define CEFR skill mappings
-- Provide curriculum data to Core layer
-- Support installable content packs
+Core modules (`src/core`)
+  -> planning, scoring, review, content registry, storage helpers, analytics primitives
 
-**Content Pack Structure**:
-```
-pack-name/
-  manifest.json
-  lessons/
-    grammar/
-      lesson-1.json
-      lesson-2.json
-    vocabulary/
-    listening/
-    speaking/
-    writing/
+Storage + content (`src/core/storage`, `src/content`, data dir)
+  -> JSON persistence and installed lesson packs
 ```
 
-**Manifest Format**:
-```json
-{
-  "id": "b1-core",
-  "name": "B1 Core Grammar",
-  "version": "1.0.0",
-  "description": "Essential B1 grammar topics",
-  "author": "English OS Team",
-  "levels": ["B1"],
-  "tracks": ["grammar", "vocabulary"],
-  "lessonCount": 42,
-  "minAppVersion": "1.0.0",
-  "createdAt": "2026-01-01T00:00:00Z",
-  "updatedAt": "2026-01-01T00:00:00Z"
-}
+## Default Launch Flow
+
+When the user runs `eng` with no subcommand:
+
+1. `src/cli.tsx` resolves `dataDir` and `contentDir`
+2. It loads persisted data from disk:
+   - `profile.json`
+   - `progress.json`
+   - `sessions.json`
+   - `mistakes.json`
+   - `plan.json`
+   - `config.json`
+   - `ai-feedback.json`
+3. It initializes the content registry and collects available lessons
+4. It dynamically imports Ink and `@app/tui`
+5. It builds a `ScreenRegistry` and renders `TuiApp`
+
+This keeps CLI startup lightweight and ensures the TUI starts from real persisted data instead of placeholders.
+
+## TUI Architecture
+
+### Framework split
+
+The reusable framework is external:
+
+- npm package: `@maivandrahmani/englishos-tui-framework`
+- current app dependency: `^0.2.0`
+- local `packages/tui-framework/` sources have been removed from this repo
+
+The framework provides:
+
+- `FrameworkProvider`
+- `ScreenProvider` and `ScreenRenderer`
+- `AppShell`, `TopBar`, `Sidebar`, `StatusBar`
+- navigation hooks
+- scoped keyboard input hooks
+- `useCommandSession`, `CommandBar`, `ProcessOutputPanel`
+- design-system primitives such as `Panel`, `Badge`, `EmptyState`, `Table`, `List`
+
+### App composition
+
+`apps/tui-app/src/TuiApp.tsx` is the active TUI entry.
+
+It is responsible for:
+
+- holding the current in-memory app snapshot
+- refreshing data from disk after embedded commands finish
+- composing the framework providers and app providers
+- wiring the embedded command session to the same CLI binary
+- translating global hotkeys into navigation or command execution
+
+Active provider structure:
+
+```text
+ScreenProvider
+  -> FrameworkProvider
+    -> AppDataProvider
+      -> AppShellWithNav
+      -> CommandBar (when command/process mode is active)
 ```
 
-**Rules**:
-- Content is data, not code
-- Packs are validated before import
-- Lesson IDs must be stable across pack versions
-- Progress references lesson IDs, not file paths
+Note: the app currently keeps an explicit `ScreenProvider` above `FrameworkProvider` because the published framework still expects screen context to exist before navigation hooks are used.
 
-### V2.0 Content Pack (Extended)
+### App data context
 
-V2.0 extends the content pack format with concepts and resources:
+`apps/tui-app/src/context/AppDataProvider.tsx` exposes shared state to screens:
 
-**Extended Pack Structure**:
-```
-pack-name/
-  manifest.json          # Extended with conceptCount, resourceCount
-  concepts.json          # Concept graph definitions
-  lessons/
-    grammar/
-      lesson-1.json      # Now references conceptIds
-  resources/
-    youtube/
-    articles/
-    podcasts/
-```
+- profile
+- progress
+- sessions
+- mistakes
+- plan
+- lessons
+- config
+- AI feedback
+- weekly stats
+- mistake patterns
+- terminal output/status metadata
+- selected lesson id
 
-**Extended Manifest**:
-```json
-{
-  "id": "b1-core",
-  "name": "B1 Core Grammar",
-  "version": "2.0.0",
-  "description": "Essential B1 grammar with concept graph",
-  "author": "English OS Team",
-  "levels": ["B1"],
-  "tracks": ["grammar", "vocabulary"],
-  "lessonCount": 42,
-  "conceptCount": 85,
-  "resourceCount": 24,
-  "minAppVersion": "2.0.0",
-  "createdAt": "2026-01-01T00:00:00Z",
-  "updatedAt": "2026-01-01T00:00:00Z",
-  "hasConceptGraph": true
-}
-```
+Screens consume this context directly instead of receiving large prop chains.
 
-**Concepts File Format**:
-```json
-{
-  "concepts": [
-    {
-      "id": "present-perfect",
-      "name": "Present Perfect",
-      "description": "Actions from past with present relevance",
-      "level": "B1",
-      "prerequisites": ["past-simple", "have-auxiliary"],
-      "reinforces": ["present-perfect-continuous"],
-      "contrastsWith": ["past-simple", "present-simple"]
-    }
-  ]
-}
-```
+### Screen registry
 
-**Resource Format**:
-```json
-{
-  "resources": [
-    {
-      "id": "yt-present-perfect-guide",
-      "type": "youtube",
-      "title": "Present Perfect Explained",
-      "url": "https://youtube.com/watch?v=...",
-      "duration": 480,
-      "level": "B1",
-      "conceptIds": ["present-perfect"],
-      "tags": ["grammar", "visual"]
-    }
-  ]
-}
-```
+`apps/tui-app/src/registry.ts` registers the current screen set:
 
-## File Structure
+- `dashboard`
+- `plan`
+- `lessons`
+- `lesson-detail`
+- `stats`
+- `review`
+- `speak`
+- `write`
+- `config`
+- `log`
+- `mode`
+- `terminal`
 
-```
-english-os/
-  src/
-    cli.tsx                    # CLI entry point
-    commands/                  # CLI command handlers
-      index.ts
-      start.ts
-      lesson.ts
-      practice.ts
-      speak.ts
-      write.ts
-      log.ts
-      stats.ts
-      review.ts
-      config.ts
-      content.ts
-    tui/                       # Terminal UI components
-      App.tsx
-      theme.ts
-      components/
-        AppFrame.tsx
-        SkillBar.tsx
-        CommandBar.tsx
-      screens/
-        DashboardScreen.tsx
-        LessonScreen.tsx
-        StatsScreen.tsx
-        ...
-    core/                      # Business logic
-      ai/                      # AI provider and prompts
-      content/                 # Content pack management
-      planner/                 # Daily plan generation
-      progress/                # Scoring and progress
-      review/                  # Review scheduling
-      storage/                 # Data persistence
-      schemas/                 # Zod schemas
-    content/                   # Bundled content (optional)
-      lessons/
-      prompts/
-  tests/                       # Test files
-  docs/                        # Documentation
-  package.json
-  tsconfig.json
-  vitest.config.ts
-```
+The sidebar-visible screens are grouped into `main`, `learning`, and `system` categories.
 
-## Data Flow
+### Embedded command console
 
-### Starting a Lesson
+The TUI command line is not a fake terminal. It runs real CLI commands through `apps/tui-app/src/commandRunner.ts`.
 
-1. CLI layer parses `eng lesson <id>` command
-2. Command handler calls Core layer to load lesson
-3. Core layer queries Content layer for lesson data
-4. Core layer checks Storage layer for progress
-5. Lesson data and progress combined into view model
-6. Either: TUI layer renders LessonScreen, or CLI layer prints lesson text
+Flow:
 
-### Completing an Exercise
+1. `useCommandSession()` enters `command` mode
+2. the user submits a command such as `start`, `stats`, or `review --interactive`
+3. `createCliProcessRunner()` spawns the project CLI with the same `--data-dir`
+4. stdout/stderr stream into `TerminalScreen`
+5. on exit, `TuiApp` refreshes profile/progress/sessions/mistakes/plan/config/feedback/lessons from disk
+6. the TUI returns to `navigation` mode automatically
 
-1. TUI layer captures user answer
-2. Calls Core layer to validate and record attempt
-3. Core layer updates score via scoring module
-4. Core layer calls Storage layer to persist progress
-5. TUI layer displays result and next steps
+This keeps CLI and TUI behavior aligned: the TUI is a shell around the same command engine, not a separate implementation.
 
-### Daily Plan Generation
+## Current Interaction Model
 
-1. `eng start` command triggers plan generation
-2. Core layer loads profile and progress from Storage
-3. Planner module analyzes weak spots and due reviews
-4. Content layer provides available lessons
-5. Plan is constructed with required components
-6. Plan displayed via TUI or CLI output
+Global navigation is handled in `AppShellWithNav`.
 
-### AI Feedback Flow
+Primary behaviors:
 
-1. User submits speaking transcript or writing
-2. Core layer checks if AI is configured
-3. If yes: Prompt builder creates structured prompt
-4. AI provider sends request to configured endpoint
-5. Response validated against Zod schema
-6. Feedback stored in Storage layer
-7. User-friendly summary displayed
+- `:` opens the command line
+- `q` quits
+- `Esc` goes back or returns to dashboard
+- hotkeys `d p l t r s w c g m x` navigate to major screens
+- `Enter` on a screen runs its primary command
+- `Enter` after moving the sidebar focus opens the selected sidebar item instead of forcing the primary command
+- command completion automatically returns from `process` mode to `navigation`
 
-### Concept-Based Planning (V2.0)
+## Source of Truth Boundaries
 
-1. Adaptive Planner loads concept graph from Content Registry
-2. Analyzes mastery gaps and forgetting risk per concept
-3. Applies prerequisite constraints (no skipping)
-4. Selects lessons that cover weak concepts
-5. Schedules spaced repetition for due concepts
-6. Optionally schedules related resources
-7. Generates balanced daily plan
+### CLI and core
 
-## Key Design Decisions
+`src/commands/` and `src/core/` remain the source of truth for application behavior.
 
-### Why Local JSON Storage?
+The TUI should:
 
-- Simplicity - No database setup required
-- Transparency - Users can inspect their data
-- Portability - Easy to backup or migrate
-- Speed - No network latency for reads
+- render data
+- launch existing commands
+- refresh after command completion
 
-### Why Content Packs?
+The TUI should not duplicate backend logic that already exists in the command or core layers.
 
-- Separates system engine from curriculum
-- Allows community contributions
-- Enables updates without code changes
-- Supports different learning paths (developer English, academic, etc.)
+### Storage
 
-### Why Ink for TUI?
+All persisted learner data still lives in the local data directory, typically `~/.english-os/`.
 
-- React-based - Familiar component model
-- Testable - ink-testing-library for component tests
-- Flexible - Can render conditionally based on terminal size
-- Mature - Well-documented, actively maintained
+The TUI reads from that data indirectly via the CLI bootstrap and app refresh helpers. Command execution writes through the existing storage/core modules.
 
-### Why @ai-sdk/openai-compatible?
+## Testing Boundary
 
-- Works with any OpenAI-compatible endpoint
-- Type-safe responses
-- Built-in streaming support
-- Consistent API across providers
+Current verification is split into:
 
-## Testing Architecture
+- full repo tests with Vitest
+- `apps/tui-app` screen tests with `ink-testing-library`
+- TTY smoke checks for real keyboard/input behavior
 
-Tests are organized to match the architecture:
+See `docs/dev/TESTING.md` for the active workflow.
 
-- **Unit tests** - Core layer functions (scoring, planning, validation)
-- **Component tests** - TUI components using ink-testing-library
-- **Integration tests** - Command handlers with mocked storage
-- **Smoke tests** - CLI commands using execa
+## Guardrails
 
-See TESTING.md for detailed testing guide.
-
-## Extension Points
-
-The architecture supports extension in several ways:
-
-1. **New Content Packs** - Add curriculum without code changes
-2. **New AI Providers** - Swap provider implementation in `core/ai/`
-3. **New Commands** - Add to `commands/` directory
-4. **New Screens** - Add to `tui/screens/` directory
-5. **Custom Storage** - Replace JSON with SQLite by implementing storage interface
-6. **Concept Graph Extensions** - Add custom concept relationships per pack
-7. **Resource Plugins** - Connect external content providers
-8. **Analytics Exports** - Export learning data for external analysis
-
-## Performance Considerations
-
-- Content packs are loaded once and cached
-- Skill scores calculated incrementally, not from scratch
-- JSON files kept small by splitting by concern
-- TUI renders only visible components
-- AI calls are async and non-blocking
-
-## Security Considerations
-
-- API key stored only in environment variable
-- No sensitive data in logs or output
-- Content packs validated before loading
-- User data stored outside repository
-- No network calls except to configured AI endpoint
+- Do not recreate `src/tui/`
+- Do not recreate `packages/tui-framework/` in this repo
+- Import the framework only from `@maivandrahmani/englishos-tui-framework`
+- Keep command-session hooks below the framework providers
+- Treat `src/core/` and `src/commands/` as the behavioral source of truth unless a real bug requires backend changes

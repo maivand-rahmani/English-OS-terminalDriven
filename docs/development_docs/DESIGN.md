@@ -1,260 +1,187 @@
-# TUI V3 — Design System & UI Rules
+# Active TUI Design Rules
 
-## 0. Philosophy
+> Last updated: 2026-05-14
+> Active frontend package: `apps/tui-app`
+> External framework package: `@maivandrahmani/englishos-tui-framework@^0.2.0`
 
-TUI V3 is not a CLI wrapper. It is a **terminal-native application interface** that behaves like a lightweight desktop app rendered in text form.
+This document describes the design and UX rules for the shipped English OS TUI.
 
-Core principles:
+It replaces the older V3 concept doc that described aspirational components and layouts which do not exist in the current app.
 
-* ⚡ Clarity over decoration
-* 🧠 Information density without chaos
-* 🎯 One screen = one intent
-* 🧩 Composability over duplication
-* 🪶 Minimal visual noise, maximum signal
+## 1. Product shape
 
----
+The active TUI is a terminal-native shell around the real English OS CLI.
 
-## 1. Layout System
+That means:
 
-### 1.1 Screen Structure (mandatory)
+- screens render persisted learner data
+- the command line runs real CLI commands
+- process output is visible inside the TUI
+- the app refreshes from disk after commands finish
 
-Every screen MUST follow this structure:
+The TUI is not allowed to drift into a separate fake frontend with demo-only behavior.
 
+## 2. Layout contract
+
+The active shell is composed in `apps/tui-app/src/TuiApp.tsx`.
+
+Current structure:
+
+```text
+TopBar
+Sidebar | Screen content
+StatusBar
+CommandBar (only in command/process mode)
 ```
-HEADER
-CONTENT
-CONTENT (optional second panel)
-FOOTER
-```
-
-### 1.2 Sections
-
-* Header: screen title + context info (level, date, mode)
-* Content: main data visualization
-* Footer: navigation + shortcuts
-
-### 1.3 Panel Rules
-
-* Maximum 2 vertical content panels per screen
-* Nested panels allowed only inside content (not header/footer)
-* No deep nesting beyond 2 levels
-
----
-
-## 2. Spacing & Density
-
-### 2.1 Spacing scale
-
-Fixed scale only:
-
-* 0 → no space
-* 1 → tight (default)
-* 2 → standard separation
-* 3 → section break
-
-No arbitrary spacing values allowed.
-
-### 2.2 Density rules
-
-* Terminal width < 80 → compact mode automatically
-* Terminal width ≥ 100 → expanded layout allowed
-* Never exceed 2 columns layout
-
----
-
-## 3. Typography Rules
-
-Ink Text usage:
-
-| Style       | Usage                    |
-| ----------- | ------------------------ |
-| bold        | headers, section titles  |
-| dimColor    | metadata, secondary info |
-| color=cyan  | navigation, focus        |
-| color=green | success, mastery         |
-| color=red   | errors, weak points      |
 
 Rules:
 
-* No overuse of bold
-* No more than 2 color accents per screen section
-* Primary text must remain neutral (white/default)
+- keep the shell compact and readable at standard terminal widths
+- prefer one primary content column; use a second panel only when it clearly improves scanning
+- avoid decorative ASCII art and oversized headers
+- status and shortcut guidance should stay in shared shell chrome, not be duplicated per screen
 
----
+## 3. Provider and framework contract
 
-## 4. Color System
+The current provider stack is:
 
-Defined semantic palette:
-
-* 🟢 success → mastery, completed states
-* 🔴 error → weak concepts, mistakes
-* 🟡 warning → attention needed
-* 🔵 info → analytics, stats
-* ⚪ primary → neutral content
-* ⚫ secondary → metadata
-* 🟣 focus → navigation / active state
+```text
+ScreenProvider
+  -> FrameworkProvider
+    -> AppDataProvider
+```
 
 Rules:
 
-* Colors are semantic, not decorative
-* Never assign colors arbitrarily
+- do not move command-session hooks above framework providers
+- preserve explicit `ScreenProvider -> FrameworkProvider` layering until the framework contract changes upstream
+- import framework APIs only from `@maivandrahmani/englishos-tui-framework`
+- do not reintroduce local framework sources into this repo
 
----
+## 4. Interaction modes
 
-## 5. Component System
+The TUI has three interaction modes:
 
-### 5.1 Required shared components
+- `navigation`
+- `command`
+- `process`
 
-* ScreenFooter (mandatory everywhere)
-* MasteryBar
-* SkillBar (existing)
-* ResourceCard
-* TrendIndicator
-* ConceptHeatmap
+Mode rules:
 
-### 5.2 Component rules
+- `navigation` is the default screen-browsing mode
+- `command` is for free-form CLI command entry
+- `process` is for interacting with a running CLI command
+- command completion should return the app to `navigation`
 
-* Components MUST be stateless unless explicitly required
-* No side effects inside components
-* No direct CLI calls inside UI components
+## 5. Keyboard rules
 
----
+Global rules currently shipped by the app:
 
-## 6. Navigation System
+- `:` opens the command line
+- `q` quits the app
+- `Esc` goes back, or returns to dashboard when there is no back stack
+- `Enter` triggers the primary action for the active screen
+- arrow-key sidebar focus followed by `Enter` should open the selected sidebar item, not hijack into the terminal
+- hotkeys `d p l t r s w c g m x` jump to major screens
 
-### 6.1 Modes
+Process-mode rules:
 
-* navigation mode (default)
-* command mode (:)
-* process mode (CLI running)
+- `Enter` sends a newline to the running process
+- command input sends stdin to the active process
+- `Esc` stops the process
 
-### 6.2 Rules
+## 6. Screen rules
 
-* Single-key navigation only (K, A, U, L, S, W, etc.)
-* No multi-key combos
-* No modal stacking
-* Esc always returns to Dashboard
+The active screen set is:
 
----
+- Dashboard
+- Plan
+- Lessons
+- Lesson Detail
+- Stats
+- Review
+- Speak
+- Write
+- Config
+- Log
+- Mode
+- Terminal
 
-## 7. Screen Design Rules
+Every shipped screen must:
 
-Each screen MUST:
+- have a clear single job
+- render real data from `AppDataProvider`
+- handle empty states without placeholders
+- avoid hardcoded fake/demo content unless explicitly marked as test-only fixtures
+- avoid calling hooks conditionally
+- avoid spawning processes directly inside presentational screen components
 
-* Have a single primary purpose
-* Show loading / empty / data states
-* Never mix 3+ unrelated domains
+## 7. Data rules
 
-### Forbidden patterns:
+Source of truth:
 
-* Multiple dashboards in one screen
-* Mixed analytics + editing UI
-* Inline forms inside read-only screens
+- business behavior lives in `src/commands/` and `src/core/`
+- TUI data bootstrap starts in `src/cli.tsx`
+- app-wide shared UI data lives in `AppDataProvider`
+- embedded command execution is owned by `apps/tui-app/src/commandRunner.ts`
 
----
+Design implication:
 
-## 8. Data Visualization Rules
+- screens should explain and expose state clearly
+- screens should not duplicate planner, scoring, review, or storage logic
+- fake client-side copies of backend workflows are not acceptable when the real command already exists
 
-Allowed:
+## 8. Visual rules
 
-* Bars (SkillBar, MasteryBar)
-* Lists
-* Compact tables
-* Simple grids (max 2 columns)
+Use the framework primitives and Ink styling conservatively.
 
-Not allowed:
+Prefer:
 
-* Charts (line, pie, complex graphs)
-* Animations
-* Overdecorated ASCII art
+- short headings
+- compact panels
+- semantic color use
+- dim metadata instead of noisy labels
+- clear section grouping
 
----
+Avoid:
 
-## 9. State & Performance
+- placeholder paragraphs
+- repeated boilerplate footers inside screens
+- large walls of raw JSON
+- multi-panel density that becomes unreadable in a terminal
+- decorative color use without meaning
 
-* No blocking renders
-* Lazy-load heavy data via hooks
-* Avoid recomputation in render loops
-* Keep render functions pure
+## 9. Terminal and command UX
 
----
-
-## 10. Empty State Design
-
-Every screen MUST define empty state:
-
-Format:
-
-```
-[Title]
-Short explanation (1–2 lines)
-Suggested action
-```
-
-Example:
-
-```
-No concepts found
-Import a content pack to start learning
-```
-
----
-
-## 11. Footer Rules
-
-Footer is ALWAYS visible and MUST include:
-
-* Navigation shortcuts
-* Command entry hint (:)
-* Quit hint (Q)
+The embedded command area is a command console, not a fake shell emulator.
 
 Rules:
 
-* Must be consistent across all screens
-* Must be generated via ScreenFooter component
-* No manual footer duplication allowed
+- use `CommandBar` for command/process input
+- use `ProcessOutputPanel` and `TerminalScreen` for command output
+- keep prompts explicit, for example `eng>` for commands and `stdin>` for running processes
+- prefer launching existing CLI commands over rebuilding the behavior in-screen
+- refresh the app snapshot after process exit so the user sees the new persisted state immediately
 
----
+## 10. Testing and review expectations
 
-## 12. Interaction Rules
+Any meaningful TUI design or behavior change should be verified with:
 
-* Arrow keys: list navigation
-* Enter: select / drill-down
-* Esc/B: back
-* Q: quit
-* : : command mode
+- `npx tsc -p apps/tui-app/tsconfig.json --noEmit`
+- `npm test -- apps/tui-app/src/screens apps/tui-app/src`
+- `npm test` when shared behavior changes
+- manual TTY smoke checks when keyboard or process behavior changes
 
-No exceptions.
+See `docs/dev/TESTING.md` for the exact workflow.
 
----
+## 11. Anti-patterns
 
-## 13. V3 Goal Alignment
+Do not introduce these again:
 
-This design system supports:
-
-* TUI-first product experience
-* High-density learning analytics
-* Concept-driven learning UI
-* Scalable screen architecture for future AI tutor features
-
----
-
-## 14. Anti-Patterns (strict)
-
-❌ No CLI-style output dumps
-❌ No raw JSON rendering
-❌ No inconsistent spacing
-❌ No per-screen custom UI systems
-❌ No duplicated layout logic
-
----
-
-## 15. Final Rule
-
-If something does not clearly improve:
-
-* readability
-* navigation speed
-* or cognitive clarity
-
-→ it does not belong in the UI.
+- placeholder screens that only look complete
+- demo data inside production screens when real data exists
+- fake terminal panels with no working input path
+- hook-using components invoked as plain functions
+- duplicated navigation systems outside the framework shell
+- local copies of the framework package
+- resurrecting `src/tui/` as a second app implementation

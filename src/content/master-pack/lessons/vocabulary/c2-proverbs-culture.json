@@ -1,0 +1,98 @@
+{
+  "id": "c2-proverbs-culture",
+  "title": "Proverbs Culture",
+  "level": "C2",
+  "track": "vocabulary",
+  "estimatedMinutes": 39,
+  "tags": [
+    "c2",
+    "vocabulary",
+    "proverbs-culture"
+  ],
+  "concepts": [
+    "c2-proverbs-culture"
+  ],
+  "primaryCompetencyId": "c2-perform-high-precision-rhetoric",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-reading",
+    "bc-b2-c1-stories",
+    "voa-idioms"
+  ],
+  "prerequisites": [
+    "c2-idiomatic-expressions"
+  ],
+  "explanation": {
+    "english": "This lesson builds proverbs culture so you can use rhetorical control, stylistic variation, and precision across demanding contexts. in presentations. Notice the pattern, compare it with common learner issues such as proverbs culture form, proverbs culture usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "The key words in proverbs culture become easier to remember when they appear in a familiar presentations situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-proverbs-culture-check-1",
+      "label": "I can explain the main idea behind proverbs culture",
+      "required": true
+    },
+    {
+      "id": "c2-proverbs-culture-check-2",
+      "label": "I can use proverbs culture to support perform high precision rhetoric",
+      "required": true
+    },
+    {
+      "id": "c2-proverbs-culture-check-3",
+      "label": "I can correct at least one common mistake related to proverbs culture",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-proverbs-culture-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for proverbs culture: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 7
+    },
+    {
+      "id": "c2-proverbs-culture-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 8
+    },
+    {
+      "id": "c2-proverbs-culture-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with proverbs culture.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 7
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "proverbs culture form",
+      "correction": "Use a clearer proverbs culture form that matches the communicative goal.",
+      "explanation": "This lesson treats proverbs culture form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "proverbs culture usage",
+      "correction": "Use a clearer proverbs culture form that matches the communicative goal.",
+      "explanation": "This lesson treats proverbs culture usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

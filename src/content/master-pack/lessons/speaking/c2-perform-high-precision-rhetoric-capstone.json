@@ -1,0 +1,113 @@
+{
+  "id": "c2-perform-high-precision-rhetoric-capstone",
+  "title": "Perform High Precision Rhetoric Capstone",
+  "level": "C2",
+  "track": "speaking",
+  "estimatedMinutes": 35,
+  "tags": [
+    "c2",
+    "speaking",
+    "capstone",
+    "presentations",
+    "meetings",
+    "media"
+  ],
+  "concepts": [
+    "c2-rhetorical-devices",
+    "c2-stylistic-variation",
+    "c2-humor-irony",
+    "c1-fronting-emphasis"
+  ],
+  "primaryCompetencyId": "c2-perform-high-precision-rhetoric",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-advice",
+    "bc-b2-speaking"
+  ],
+  "prerequisites": [
+    "c1-negotiate-nuance-and-persuasion-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates perform high precision rhetoric across rhetorical devices, stylistic variation, humor irony, fronting emphasis. The goal is to perform the competency in a realistic presentations setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain rhetorical devices in a simple presentations conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-perform-high-precision-rhetoric-capstone-check-1",
+      "label": "I can complete a realistic perform high precision rhetoric task",
+      "required": true
+    },
+    {
+      "id": "c2-perform-high-precision-rhetoric-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "c2-perform-high-precision-rhetoric-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-rhetorical-devices-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how rhetorical devices helps you with perform high precision rhetoric.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 8
+    },
+    {
+      "id": "c2-rhetorical-devices-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 9
+    },
+    {
+      "id": "c2-rhetorical-devices-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing rhetorical devices.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 8
+    }
+  ],
+  "productionTask": {
+    "id": "c2-perform-high-precision-rhetoric-capstone-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic presentations situation and show how rhetorical devices supports perform high precision rhetoric.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "rhetorical devices form",
+      "correction": "Use a clearer performance strategy for perform high precision rhetoric.",
+      "explanation": "This capstone revisits rhetorical devices form as part of whole-task performance."
+    },
+    {
+      "pattern": "rhetorical devices usage",
+      "correction": "Use a clearer performance strategy for perform high precision rhetoric.",
+      "explanation": "This capstone revisits rhetorical devices usage as part of whole-task performance."
+    }
+  ]
+}

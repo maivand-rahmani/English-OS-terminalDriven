@@ -1,0 +1,15 @@
+{
+  "id": "master-pack-foundation",
+  "name": "Adaptive Master Pack Foundation",
+  "version": "0.1.0",
+  "description": "Authoring skeleton and rules for the adaptive A2-C2 master pack. This pack is intentionally empty and exists to define the contract for future content creation.",
+  "author": "english-os",
+  "license": "MIT",
+  "levels": ["A2", "B1", "B2", "C1", "C2"],
+  "tracks": ["grammar", "vocabulary", "listening", "speaking", "writing"],
+  "lessonCount": 0,
+  "resourceCount": 0,
+  "minAppVersion": "1.0.0",
+  "createdAt": "2026-05-14T00:00:00.000Z",
+  "updatedAt": "2026-05-14T00:00:00.000Z"
+}

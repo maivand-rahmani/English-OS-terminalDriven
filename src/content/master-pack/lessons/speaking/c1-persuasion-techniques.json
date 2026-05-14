@@ -1,0 +1,108 @@
+{
+  "id": "c1-persuasion-techniques",
+  "title": "Persuasion Techniques",
+  "level": "C1",
+  "track": "speaking",
+  "estimatedMinutes": 39,
+  "tags": [
+    "c1",
+    "speaking",
+    "persuasion-techniques"
+  ],
+  "concepts": [
+    "c1-persuasion-techniques"
+  ],
+  "primaryCompetencyId": "c1-negotiate-nuance-and-persuasion",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-advice",
+    "bc-b2-speaking",
+    "bc-b2-persuading"
+  ],
+  "prerequisites": [
+    "c1-professional-reports"
+  ],
+  "explanation": {
+    "english": "This lesson builds persuasion techniques so you can express nuanced stances, persuade diplomatically, and manage subtle disagreement. in meetings. Notice the pattern, compare it with common learner issues such as persuasion techniques form, persuasion techniques usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain persuasion techniques in a simple meetings conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-persuasion-techniques-check-1",
+      "label": "I can explain the main idea behind persuasion techniques",
+      "required": true
+    },
+    {
+      "id": "c1-persuasion-techniques-check-2",
+      "label": "I can use persuasion techniques to support negotiate nuance and persuasion",
+      "required": true
+    },
+    {
+      "id": "c1-persuasion-techniques-check-3",
+      "label": "I can correct at least one common mistake related to persuasion techniques",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-persuasion-techniques-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how persuasion techniques helps you with negotiate nuance and persuasion.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 7
+    },
+    {
+      "id": "c1-persuasion-techniques-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 8
+    },
+    {
+      "id": "c1-persuasion-techniques-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing persuasion techniques.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 7
+    }
+  ],
+  "productionTask": {
+    "id": "c1-persuasion-techniques-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic meetings situation and show how persuasion techniques supports negotiate nuance and persuasion.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "persuasion techniques form",
+      "correction": "Use a clearer persuasion techniques form that matches the communicative goal.",
+      "explanation": "This lesson treats persuasion techniques form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "persuasion techniques usage",
+      "correction": "Use a clearer persuasion techniques form that matches the communicative goal.",
+      "explanation": "This lesson treats persuasion techniques usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

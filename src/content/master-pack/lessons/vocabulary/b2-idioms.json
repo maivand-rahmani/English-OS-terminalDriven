@@ -1,0 +1,98 @@
+{
+  "id": "b2-idioms",
+  "title": "Idioms",
+  "level": "B2",
+  "track": "vocabulary",
+  "estimatedMinutes": 36,
+  "tags": [
+    "b2",
+    "vocabulary",
+    "idioms"
+  ],
+  "concepts": [
+    "b2-idioms"
+  ],
+  "primaryCompetencyId": "b2-manage-discussion-and-argument",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b1-b2-vocabulary",
+    "voa-level2",
+    "voa-idioms"
+  ],
+  "prerequisites": [
+    "b2-formal-register"
+  ],
+  "explanation": {
+    "english": "This lesson builds idioms so you can sustain discussion, compare options, and argue a position with support. in meetings. Notice the pattern, compare it with common learner issues such as idioms form, idioms usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "The key words in idioms become easier to remember when they appear in a familiar meetings situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-idioms-check-1",
+      "label": "I can explain the main idea behind idioms",
+      "required": true
+    },
+    {
+      "id": "b2-idioms-check-2",
+      "label": "I can use idioms to support manage discussion and argument",
+      "required": true
+    },
+    {
+      "id": "b2-idioms-check-3",
+      "label": "I can correct at least one common mistake related to idioms",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-idioms-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for idioms: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 6
+    },
+    {
+      "id": "b2-idioms-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 7
+    },
+    {
+      "id": "b2-idioms-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with idioms.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 6
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "idioms form",
+      "correction": "Use a clearer idioms form that matches the communicative goal.",
+      "explanation": "This lesson treats idioms form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "idioms usage",
+      "correction": "Use a clearer idioms form that matches the communicative goal.",
+      "explanation": "This lesson treats idioms usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

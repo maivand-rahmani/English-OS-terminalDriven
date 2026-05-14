@@ -3,6 +3,11 @@ import { CefrLevelSchema } from '../schemas/common.js'
 import type { CefrLevel } from '../schemas/common.js'
 import type { IntegrityIssue } from './registry.js'
 import type { TaxonomyRegistry } from './taxonomyRegistry.js'
+import { readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
 // ── Schema ──
 
@@ -15,6 +20,12 @@ export const ConceptSchema = z.object({
   reinforces: z.array(z.string()),
   contrasts: z.array(z.string()),
   difficulty: z.number().int().min(1).max(10),
+  primaryCompetencies: z.array(z.string()).default([]),
+  commonErrors: z.array(z.string()).default([]),
+  confusableWith: z.array(z.string()).default([]),
+  transferRisk: z.array(z.string()).default([]),
+  repairStrategies: z.array(z.string()).default([]),
+  fossilizationRisk: z.enum(['low', 'medium', 'high']).default('low'),
 })
 
 export type Concept = z.infer<typeof ConceptSchema>
@@ -525,6 +536,15 @@ let _instance: ConceptRegistry | null = null
 export function initConceptRegistry(): ConceptRegistry {
   if (!_instance) {
     _instance = new ConceptRegistry()
+    try {
+      const raw = readFileSync(join(__dirname, 'data', 'concepts.json'), 'utf-8')
+      const parsed = ConceptSchema.array().parse(JSON.parse(raw))
+      for (const concept of parsed) {
+        _instance.add(concept)
+      }
+    } catch {
+      // Keep an empty registry when canonical data is unavailable.
+    }
   }
   return _instance
 }

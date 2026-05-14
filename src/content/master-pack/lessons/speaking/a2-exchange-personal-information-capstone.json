@@ -1,0 +1,108 @@
+{
+  "id": "a2-exchange-personal-information-capstone",
+  "title": "Exchange Personal Information Capstone",
+  "level": "A2",
+  "track": "speaking",
+  "estimatedMinutes": 35,
+  "tags": [
+    "a2",
+    "speaking",
+    "capstone",
+    "daily-life",
+    "social-life"
+  ],
+  "concepts": [
+    "a2-greetings",
+    "a2-questions-wh"
+  ],
+  "primaryCompetencyId": "a2-exchange-personal-information",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "clarification",
+  "resources": [
+    "bc-a2-speaking"
+  ],
+  "prerequisites": [],
+  "explanation": {
+    "english": "This capstone lesson integrates exchange personal information across greetings, questions wh. The goal is to perform the competency in a realistic daily life setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Greetings\" и используй её для цели \"Exchange Personal Information\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain greetings in a simple daily life conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-exchange-personal-information-capstone-check-1",
+      "label": "I can complete a realistic exchange personal information task",
+      "required": true
+    },
+    {
+      "id": "a2-exchange-personal-information-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "a2-exchange-personal-information-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-greetings-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how greetings helps you with exchange personal information.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 2
+    },
+    {
+      "id": "a2-greetings-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 3
+    },
+    {
+      "id": "a2-greetings-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing greetings.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 2
+    }
+  ],
+  "productionTask": {
+    "id": "a2-exchange-personal-information-capstone-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic daily life situation and show how greetings supports exchange personal information.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "greetings form",
+      "correction": "Use a clearer performance strategy for exchange personal information.",
+      "explanation": "This capstone revisits greetings form as part of whole-task performance."
+    },
+    {
+      "pattern": "greetings usage",
+      "correction": "Use a clearer performance strategy for exchange personal information.",
+      "explanation": "This capstone revisits greetings usage as part of whole-task performance."
+    }
+  ]
+}

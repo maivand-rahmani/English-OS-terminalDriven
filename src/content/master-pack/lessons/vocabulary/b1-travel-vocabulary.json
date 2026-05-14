@@ -1,0 +1,98 @@
+{
+  "id": "b1-travel-vocabulary",
+  "title": "Travel Vocabulary",
+  "level": "B1",
+  "track": "vocabulary",
+  "estimatedMinutes": 27,
+  "tags": [
+    "b1",
+    "vocabulary",
+    "travel-vocabulary"
+  ],
+  "concepts": [
+    "b1-travel-vocabulary"
+  ],
+  "primaryCompetencyId": "b1-narrate-experiences-and-plans",
+  "supportingCompetencyIds": [],
+  "contextDomain": "travel",
+  "cognitiveOperation": "narration",
+  "resources": [
+    "bc-b1-b2-vocabulary",
+    "voa-level2"
+  ],
+  "prerequisites": [
+    "b1-comparatives"
+  ],
+  "explanation": {
+    "english": "This lesson builds travel vocabulary so you can describe experiences, plans, and events in connected language. in travel. Notice the pattern, compare it with common learner issues such as travel vocabulary form, travel vocabulary usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Travel Vocabulary\" и используй её для цели \"Narrate Experiences And Plans\". Сначала замечай форму, затем применяй её в контексте travel."
+  },
+  "examples": [
+    {
+      "english": "The key words in travel vocabulary become easier to remember when they appear in a familiar travel situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-travel-vocabulary-check-1",
+      "label": "I can explain the main idea behind travel vocabulary",
+      "required": true
+    },
+    {
+      "id": "b1-travel-vocabulary-check-2",
+      "label": "I can use travel vocabulary to support narrate experiences and plans",
+      "required": true
+    },
+    {
+      "id": "b1-travel-vocabulary-check-3",
+      "label": "I can correct at least one common mistake related to travel vocabulary",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-travel-vocabulary-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for travel vocabulary: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 3
+    },
+    {
+      "id": "b1-travel-vocabulary-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 4
+    },
+    {
+      "id": "b1-travel-vocabulary-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with travel vocabulary.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 3
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "travel vocabulary form",
+      "correction": "Use a clearer travel vocabulary form that matches the communicative goal.",
+      "explanation": "This lesson treats travel vocabulary form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "travel vocabulary usage",
+      "correction": "Use a clearer travel vocabulary form that matches the communicative goal.",
+      "explanation": "This lesson treats travel vocabulary usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

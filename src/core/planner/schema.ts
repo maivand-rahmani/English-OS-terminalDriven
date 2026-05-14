@@ -1,5 +1,9 @@
 import { z } from 'zod'
-import { SkillTrackSchema } from '../schemas/common.js'
+import {
+  SkillTrackSchema,
+  ContextDomainSchema,
+  CognitiveOperationSchema,
+} from '../schemas/common.js'
 
 // A single task in the daily plan
 export const PlanTaskSchema = z.object({
@@ -12,6 +16,9 @@ export const PlanTaskSchema = z.object({
   estimatedMinutes: z.number().int().positive(),
   priority: z.enum(['high', 'medium', 'low']).default('medium'),
   conceptIds: z.array(z.string()).optional(),
+  competencyId: z.string().optional(),
+  contextDomain: ContextDomainSchema.optional(),
+  cognitiveOperation: CognitiveOperationSchema.optional(),
   difficulty: z.number().int().min(1).max(10).optional(),
   reason: z.string().optional(),
 })

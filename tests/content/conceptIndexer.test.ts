@@ -88,6 +88,23 @@ describe('LessonConceptIndexer — build', () => {
     expect(indexer.getLessonsForConcept('tenses')).toEqual([])
     expect(indexer.getLessonsForConcept('verbs')).toEqual(['l2'])
   })
+
+  it('indexes lessons by competency and context', () => {
+    const indexer = new LessonConceptIndexer()
+    const conceptReg = new ConceptRegistry()
+    conceptReg.add(makeConcept('tenses'))
+
+    indexer.build([
+      makeLesson('l1', {
+        concepts: ['tenses'],
+        primaryCompetencyId: 'b1-narrate-experiences-and-plans',
+        contextDomain: 'travel',
+      }),
+    ], conceptReg)
+
+    expect(indexer.getLessonsForCompetency('b1-narrate-experiences-and-plans')).toEqual(['l1'])
+    expect(indexer.getLessonsForContext('travel')).toEqual(['l1'])
+  })
 })
 
 describe('LessonConceptIndexer — getLessonsForConcept', () => {

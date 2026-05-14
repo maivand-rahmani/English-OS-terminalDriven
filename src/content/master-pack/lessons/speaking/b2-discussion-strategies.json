@@ -1,0 +1,108 @@
+{
+  "id": "b2-discussion-strategies",
+  "title": "Discussion Strategies",
+  "level": "B2",
+  "track": "speaking",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b2",
+    "speaking",
+    "discussion-strategies"
+  ],
+  "concepts": [
+    "b2-discussion-strategies"
+  ],
+  "primaryCompetencyId": "b2-manage-discussion-and-argument",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b2-speaking",
+    "bc-b2-persuading",
+    "bc-b1-agreeing-pdf"
+  ],
+  "prerequisites": [
+    "b2-presentation-skills"
+  ],
+  "explanation": {
+    "english": "This lesson builds discussion strategies so you can sustain discussion, compare options, and argue a position with support. in meetings. Notice the pattern, compare it with common learner issues such as discussion strategies form, discussion strategies usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain discussion strategies in a simple meetings conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-discussion-strategies-check-1",
+      "label": "I can explain the main idea behind discussion strategies",
+      "required": true
+    },
+    {
+      "id": "b2-discussion-strategies-check-2",
+      "label": "I can use discussion strategies to support manage discussion and argument",
+      "required": true
+    },
+    {
+      "id": "b2-discussion-strategies-check-3",
+      "label": "I can correct at least one common mistake related to discussion strategies",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-discussion-strategies-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how discussion strategies helps you with manage discussion and argument.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 4
+    },
+    {
+      "id": "b2-discussion-strategies-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 5
+    },
+    {
+      "id": "b2-discussion-strategies-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing discussion strategies.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 4
+    }
+  ],
+  "productionTask": {
+    "id": "b2-discussion-strategies-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic meetings situation and show how discussion strategies supports manage discussion and argument.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "discussion strategies form",
+      "correction": "Use a clearer discussion strategies form that matches the communicative goal.",
+      "explanation": "This lesson treats discussion strategies form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "discussion strategies usage",
+      "correction": "Use a clearer discussion strategies form that matches the communicative goal.",
+      "explanation": "This lesson treats discussion strategies usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "b1-write-connected-personal-texts-capstone",
+  "title": "Write Connected Personal Texts Capstone",
+  "level": "B1",
+  "track": "writing",
+  "estimatedMinutes": 35,
+  "tags": [
+    "b1",
+    "writing",
+    "capstone",
+    "work",
+    "travel",
+    "education"
+  ],
+  "concepts": [
+    "b1-comparatives",
+    "b1-reported-speech-intro",
+    "a2-questions-wh"
+  ],
+  "primaryCompetencyId": "b1-write-connected-personal-texts",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-b1-writing",
+    "bc-b1-reflective-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "a2-write-simple-practical-messages-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates write connected personal texts across comparatives, reported speech intro, questions wh. The goal is to perform the competency in a realistic work setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Comparatives\" и используй её для цели \"Write Connected Personal Texts\". Сначала замечай форму, затем применяй её в контексте work."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of comparatives in a work context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-write-connected-personal-texts-capstone-check-1",
+      "label": "I can complete a realistic write connected personal texts task",
+      "required": true
+    },
+    {
+      "id": "b1-write-connected-personal-texts-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b1-write-connected-personal-texts-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-comparatives-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use comparatives in a clear write connected personal texts task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 8
+    },
+    {
+      "id": "b1-comparatives-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 7
+    },
+    {
+      "id": "b1-comparatives-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common comparatives mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 7
+    }
+  ],
+  "productionTask": {
+    "id": "b1-write-connected-personal-texts-capstone-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic work situation and show how comparatives supports write connected personal texts.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "comparatives form",
+      "correction": "Use a clearer performance strategy for write connected personal texts.",
+      "explanation": "This capstone revisits comparatives form as part of whole-task performance."
+    },
+    {
+      "pattern": "comparatives usage",
+      "correction": "Use a clearer performance strategy for write connected personal texts.",
+      "explanation": "This capstone revisits comparatives usage as part of whole-task performance."
+    }
+  ]
+}

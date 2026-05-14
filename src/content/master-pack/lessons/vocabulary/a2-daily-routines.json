@@ -1,0 +1,98 @@
+{
+  "id": "a2-daily-routines",
+  "title": "Daily Routines",
+  "level": "A2",
+  "track": "vocabulary",
+  "estimatedMinutes": 27,
+  "tags": [
+    "a2",
+    "vocabulary",
+    "daily-routines"
+  ],
+  "concepts": [
+    "a2-daily-routines"
+  ],
+  "primaryCompetencyId": "a2-exchange-personal-information",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "clarification",
+  "resources": [
+    "bc-a2-vocabulary",
+    "voa-level1"
+  ],
+  "prerequisites": [
+    "a2-prepositions-place"
+  ],
+  "explanation": {
+    "english": "This lesson builds daily routines so you can introduce yourself, talk about familiar facts, and exchange simple personal information. in daily life. Notice the pattern, compare it with common learner issues such as daily routines form, daily routines usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Daily Routines\" и используй её для цели \"Exchange Personal Information\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "The key words in daily routines become easier to remember when they appear in a familiar daily life situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-daily-routines-check-1",
+      "label": "I can explain the main idea behind daily routines",
+      "required": true
+    },
+    {
+      "id": "a2-daily-routines-check-2",
+      "label": "I can use daily routines to support exchange personal information",
+      "required": true
+    },
+    {
+      "id": "a2-daily-routines-check-3",
+      "label": "I can correct at least one common mistake related to daily routines",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-daily-routines-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for daily routines: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 3
+    },
+    {
+      "id": "a2-daily-routines-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 4
+    },
+    {
+      "id": "a2-daily-routines-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with daily routines.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 3
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "daily routines form",
+      "correction": "Use a clearer daily routines form that matches the communicative goal.",
+      "explanation": "This lesson treats daily routines form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "daily routines usage",
+      "correction": "Use a clearer daily routines form that matches the communicative goal.",
+      "explanation": "This lesson treats daily routines usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

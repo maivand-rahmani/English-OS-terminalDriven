@@ -1,0 +1,27 @@
+{
+  "id": "master-pack",
+  "name": "Adaptive English Master Pack",
+  "version": "1.0.0",
+  "description": "A full A2-C2 adaptive curriculum pack with concept coverage, competency capstones, and curated web resources.",
+  "author": "english-os",
+  "license": "MIT",
+  "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "tracks": [
+    "grammar",
+    "vocabulary",
+    "listening",
+    "speaking",
+    "writing"
+  ],
+  "lessonCount": 74,
+  "resourceCount": 44,
+  "minAppVersion": "1.0.0",
+  "createdAt": "2026-05-14T00:00:00.000Z",
+  "updatedAt": "2026-05-14T00:00:00.000Z"
+}

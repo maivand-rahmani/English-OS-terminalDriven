@@ -1,0 +1,98 @@
+{
+  "id": "a2-food-drink",
+  "title": "Food Drink",
+  "level": "A2",
+  "track": "vocabulary",
+  "estimatedMinutes": 30,
+  "tags": [
+    "a2",
+    "vocabulary",
+    "food-drink"
+  ],
+  "concepts": [
+    "a2-food-drink"
+  ],
+  "primaryCompetencyId": "a2-exchange-personal-information",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "clarification",
+  "resources": [
+    "bc-a2-vocabulary",
+    "voa-level1"
+  ],
+  "prerequisites": [
+    "a2-daily-routines"
+  ],
+  "explanation": {
+    "english": "This lesson builds food drink so you can introduce yourself, talk about familiar facts, and exchange simple personal information. in daily life. Notice the pattern, compare it with common learner issues such as food drink form, food drink usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Food Drink\" и используй её для цели \"Exchange Personal Information\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "The key words in food drink become easier to remember when they appear in a familiar daily life situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-food-drink-check-1",
+      "label": "I can explain the main idea behind food drink",
+      "required": true
+    },
+    {
+      "id": "a2-food-drink-check-2",
+      "label": "I can use food drink to support exchange personal information",
+      "required": true
+    },
+    {
+      "id": "a2-food-drink-check-3",
+      "label": "I can correct at least one common mistake related to food drink",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-food-drink-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for food drink: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 4
+    },
+    {
+      "id": "a2-food-drink-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 5
+    },
+    {
+      "id": "a2-food-drink-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with food drink.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 4
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "food drink form",
+      "correction": "Use a clearer food drink form that matches the communicative goal.",
+      "explanation": "This lesson treats food drink form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "food drink usage",
+      "correction": "Use a clearer food drink form that matches the communicative goal.",
+      "explanation": "This lesson treats food drink usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

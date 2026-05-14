@@ -1,0 +1,106 @@
+{
+  "id": "a2-understand-clear-everyday-input-capstone",
+  "title": "Understand Clear Everyday Input Capstone",
+  "level": "A2",
+  "track": "listening",
+  "estimatedMinutes": 30,
+  "tags": [
+    "a2",
+    "listening",
+    "capstone",
+    "daily-life",
+    "travel"
+  ],
+  "concepts": [
+    "a2-greetings",
+    "a2-daily-routines",
+    "a2-food-drink"
+  ],
+  "primaryCompetencyId": "a2-understand-clear-everyday-input",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "inference",
+  "resources": [
+    "bc-a2-listening"
+  ],
+  "prerequisites": [],
+  "explanation": {
+    "english": "This capstone lesson integrates understand clear everyday input across greetings, daily routines, food drink. The goal is to perform the competency in a realistic daily life setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Greetings\" и используй её для цели \"Understand Clear Everyday Input\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "In the recording, the speaker introduces the topic before giving the key detail.",
+      "note": "Listen for structure first."
+    },
+    {
+      "english": "The second speaker signals agreement, then adds a short contrast.",
+      "note": "Notice discourse markers."
+    },
+    {
+      "english": "At the end, the conversation returns to the main point in a more natural way.",
+      "note": "Track how ideas are recycled."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-understand-clear-everyday-input-capstone-check-1",
+      "label": "I can complete a realistic understand clear everyday input task",
+      "required": true
+    },
+    {
+      "id": "a2-understand-clear-everyday-input-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "a2-understand-clear-everyday-input-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-greetings-gist",
+      "type": "free-answer",
+      "prompt": "After listening, write the main idea in one sentence.",
+      "explanation": "Practise gist before detail.",
+      "difficulty": 2
+    },
+    {
+      "id": "a2-greetings-detail",
+      "type": "multiple-choice",
+      "prompt": "What kind of detail should you listen for first: purpose, random words, or every grammar choice?",
+      "answer": "purpose",
+      "explanation": "Purpose and structure usually help before isolated details.",
+      "difficulty": 2
+    },
+    {
+      "id": "a2-greetings-reflect",
+      "type": "free-answer",
+      "prompt": "Name one signal word or phrase that helped you follow the recording.",
+      "explanation": "Notice the cues that organize speech.",
+      "difficulty": 3
+    }
+  ],
+  "inputComplexity": {
+    "lexicalDensity": 0.28,
+    "speechRateWpm": 105,
+    "accent": "international",
+    "noiseLevel": 0.05,
+    "discourseComplexity": 0.25,
+    "syntacticComplexity": 0.22
+  },
+  "commonMistakes": [
+    {
+      "pattern": "greetings form",
+      "correction": "Use a clearer performance strategy for understand clear everyday input.",
+      "explanation": "This capstone revisits greetings form as part of whole-task performance."
+    },
+    {
+      "pattern": "greetings usage",
+      "correction": "Use a clearer performance strategy for understand clear everyday input.",
+      "explanation": "This capstone revisits greetings usage as part of whole-task performance."
+    }
+  ]
+}

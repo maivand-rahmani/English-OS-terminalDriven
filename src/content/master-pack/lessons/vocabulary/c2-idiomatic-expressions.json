@@ -1,0 +1,98 @@
+{
+  "id": "c2-idiomatic-expressions",
+  "title": "Idiomatic Expressions",
+  "level": "C2",
+  "track": "vocabulary",
+  "estimatedMinutes": 36,
+  "tags": [
+    "c2",
+    "vocabulary",
+    "idiomatic-expressions"
+  ],
+  "concepts": [
+    "c2-idiomatic-expressions"
+  ],
+  "primaryCompetencyId": "c2-perform-high-precision-rhetoric",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-reading",
+    "bc-b2-c1-stories",
+    "voa-idioms"
+  ],
+  "prerequisites": [
+    "c2-specialized-vocabulary"
+  ],
+  "explanation": {
+    "english": "This lesson builds idiomatic expressions so you can use rhetorical control, stylistic variation, and precision across demanding contexts. in presentations. Notice the pattern, compare it with common learner issues such as idiomatic expressions form, idiomatic expressions usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "The key words in idiomatic expressions become easier to remember when they appear in a familiar presentations situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-idiomatic-expressions-check-1",
+      "label": "I can explain the main idea behind idiomatic expressions",
+      "required": true
+    },
+    {
+      "id": "c2-idiomatic-expressions-check-2",
+      "label": "I can use idiomatic expressions to support perform high precision rhetoric",
+      "required": true
+    },
+    {
+      "id": "c2-idiomatic-expressions-check-3",
+      "label": "I can correct at least one common mistake related to idiomatic expressions",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-idiomatic-expressions-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for idiomatic expressions: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 6
+    },
+    {
+      "id": "c2-idiomatic-expressions-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 7
+    },
+    {
+      "id": "c2-idiomatic-expressions-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with idiomatic expressions.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 6
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "idiomatic expressions form",
+      "correction": "Use a clearer idiomatic expressions form that matches the communicative goal.",
+      "explanation": "This lesson treats idiomatic expressions form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "idiomatic expressions usage",
+      "correction": "Use a clearer idiomatic expressions form that matches the communicative goal.",
+      "explanation": "This lesson treats idiomatic expressions usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

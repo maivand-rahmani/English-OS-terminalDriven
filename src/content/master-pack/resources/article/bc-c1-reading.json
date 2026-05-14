@@ -1,0 +1,15 @@
+{
+  "id": "bc-c1-reading",
+  "type": "article",
+  "title": "British Council C1 Reading",
+  "url": "https://learnenglish.britishcouncil.org/free-resources/reading/c1",
+  "level": "C1",
+  "concepts": [
+    "c1-academic-essays",
+    "c1-professional-reports",
+    "c2-specialized-vocabulary"
+  ],
+  "source": "British Council",
+  "description": "Advanced reading practice for complex and specialised texts.",
+  "duration": 1200
+}

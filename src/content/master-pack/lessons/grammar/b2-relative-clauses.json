@@ -1,0 +1,97 @@
+{
+  "id": "b2-relative-clauses",
+  "title": "Relative Clauses",
+  "level": "B2",
+  "track": "grammar",
+  "estimatedMinutes": 39,
+  "tags": [
+    "b2",
+    "grammar",
+    "relative-clauses"
+  ],
+  "concepts": [
+    "b2-relative-clauses"
+  ],
+  "primaryCompetencyId": "b2-handle-complex-structure-and-reference",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "comparison",
+  "resources": [
+    "bc-b1-b2-grammar"
+  ],
+  "prerequisites": [
+    "b2-passive-voice"
+  ],
+  "explanation": {
+    "english": "This lesson builds relative clauses so you can control complex structures and reference across longer spoken and written texts. in work. Notice the pattern, compare it with common learner issues such as relative clauses form, relative clauses usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of relative clauses in a practical work situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-relative-clauses-check-1",
+      "label": "I can explain the main idea behind relative clauses",
+      "required": true
+    },
+    {
+      "id": "b2-relative-clauses-check-2",
+      "label": "I can use relative clauses to support handle complex structure and reference",
+      "required": true
+    },
+    {
+      "id": "b2-relative-clauses-check-3",
+      "label": "I can correct at least one common mistake related to relative clauses",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-relative-clauses-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits relative clauses: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 7
+    },
+    {
+      "id": "b2-relative-clauses-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 8
+    },
+    {
+      "id": "b2-relative-clauses-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 7
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "relative clauses form",
+      "correction": "Use a clearer relative clauses form that matches the communicative goal.",
+      "explanation": "This lesson treats relative clauses form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "relative clauses usage",
+      "correction": "Use a clearer relative clauses form that matches the communicative goal.",
+      "explanation": "This lesson treats relative clauses usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

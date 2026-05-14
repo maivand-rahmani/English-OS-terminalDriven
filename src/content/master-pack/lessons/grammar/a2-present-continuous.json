@@ -1,0 +1,98 @@
+{
+  "id": "a2-present-continuous",
+  "title": "Present Continuous",
+  "level": "A2",
+  "track": "grammar",
+  "estimatedMinutes": 30,
+  "tags": [
+    "a2",
+    "grammar",
+    "present-continuous"
+  ],
+  "concepts": [
+    "a2-present-continuous"
+  ],
+  "primaryCompetencyId": "a2-describe-routines-and-abilities",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "explanation",
+  "resources": [
+    "bc-a2-grammar"
+  ],
+  "prerequisites": [
+    "a2-present-simple"
+  ],
+  "explanation": {
+    "english": "This lesson builds present continuous so you can describe everyday routines, habits, and simple abilities with familiar language. in daily life. Notice the pattern, compare it with common learner issues such as present continuous form, present continuous usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Present Continuous\" и используй её для цели \"Describe Routines And Abilities\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of present continuous in a practical daily life situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-present-continuous-check-1",
+      "label": "I can explain the main idea behind present continuous",
+      "required": true
+    },
+    {
+      "id": "a2-present-continuous-check-2",
+      "label": "I can use present continuous to support describe routines and abilities",
+      "required": true
+    },
+    {
+      "id": "a2-present-continuous-check-3",
+      "label": "I can correct at least one common mistake related to present continuous",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-present-continuous-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits present continuous: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 4
+    },
+    {
+      "id": "a2-present-continuous-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 5
+    },
+    {
+      "id": "a2-present-continuous-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 4
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "present continuous form",
+      "correction": "Use a clearer present continuous form that matches the communicative goal.",
+      "explanation": "This lesson treats present continuous form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "present continuous usage",
+      "correction": "Use a clearer present continuous form that matches the communicative goal.",
+      "explanation": "This lesson treats present continuous usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

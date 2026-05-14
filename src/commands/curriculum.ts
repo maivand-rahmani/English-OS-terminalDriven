@@ -4,6 +4,7 @@ import chalk from 'chalk'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { getDataDir, getContentDir } from '../core/storage/paths.js'
+import { defaultProgress } from '../core/storage/defaults.js'
 import {
   initCurriculumBlueprint,
   getCurriculumBlueprint,
@@ -11,6 +12,7 @@ import {
 } from '../core/content/curriculumBlueprint.js'
 import { initRegistry } from '../core/content/registry.js'
 import { initConceptRegistry } from '../core/content/conceptRegistry.js'
+import { initCompetencyRegistry } from '../core/content/competencyRegistry.js'
 import { LessonConceptIndexer } from '../core/content/conceptIndexer.js'
 import { validateCurriculumAlignment } from '../core/content/curriculumValidator.js'
 import { readJSON } from '../core/storage/jsonStore.js'
@@ -174,6 +176,7 @@ export function register(program: Command): void {
         const progress = await readJSON(join(dataDir, 'progress.json'), ProgressSchema, {
           skillScores: { grammar: 10, vocabulary: 10, listening: 5, speaking: 5, writing: 5 },
           completedTopics: [], lessonChecklistState: {}, scoreEvents: [],
+          adaptiveState: defaultProgress().adaptiveState,
         })
         const blueprint = getBlueprint()
         const currentLevel = profile.currentLevel
@@ -255,11 +258,12 @@ export function register(program: Command): void {
         const contentDir = getContentDir(dataDir)
         const registry = initRegistry(contentDir)
         const conceptReg = initConceptRegistry()
+        const competencyReg = initCompetencyRegistry()
         const indexer = new LessonConceptIndexer()
         const allLessons = registry.getAllLessons()
         indexer.build(allLessons, conceptReg)
         const blueprint = hasCurriculumBlueprint() ? getCurriculumBlueprint() : initCurriculumBlueprint()
-        const report = validateCurriculumAlignment(blueprint, conceptReg, indexer)
+        const report = validateCurriculumAlignment(blueprint, conceptReg, indexer, competencyReg)
 
         console.log()
         console.log(chalk.bold('Curriculum Alignment Report'))
@@ -297,6 +301,16 @@ export function register(program: Command): void {
           console.log(`  ${chalk.cyan(skill.padEnd(12))} ${color(`${pct}%`)}  (${snap.coveredConcepts}/${snap.totalConcepts} concepts)`)
         }
         console.log()
+
+        if (report.coverage.perCompetency) {
+          console.log(chalk.bold('Coverage per competency:'))
+          for (const [competencyId, snap] of Object.entries(report.coverage.perCompetency)) {
+            const pct = Math.round(snap.ratio * 100)
+            const color = pct >= 80 ? chalk.green : pct >= 50 ? chalk.yellow : chalk.red
+            console.log(`  ${chalk.cyan(competencyId.padEnd(36))} ${color(`${pct}%`)}  (${snap.coveredConcepts} lesson links)`)
+          }
+          console.log()
+        }
 
         if (report.levelBoundaryIssues.length > 0) {
           console.log(chalk.yellow(`Boundary issues (${report.levelBoundaryIssues.length}):`))

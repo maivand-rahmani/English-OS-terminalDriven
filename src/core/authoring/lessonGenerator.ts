@@ -199,6 +199,7 @@ export function generateLessonTemplate(params: LessonTemplateParams): Lesson {
     estimatedMinutes,
     tags: [track, levelLower, slug],
     concepts: [concept],
+    supportingCompetencyIds: [],
     resources: [],
     prerequisites: [],
     explanation: {

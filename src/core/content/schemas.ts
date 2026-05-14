@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { CefrLevelSchema, SkillTrackSchema } from '../schemas/common.js'
+import {
+  CefrLevelSchema,
+  SkillTrackSchema,
+  CognitiveOperationSchema,
+  ContextDomainSchema,
+} from '../schemas/common.js'
 
 // ── Resource types ──
 
@@ -31,6 +36,18 @@ export const CommonMistakeSchema = z.object({
 }).describe('A common mistake pattern with correction')
 
 export type CommonMistake = z.infer<typeof CommonMistakeSchema>
+
+export const InputComplexitySchema = z.object({
+  lexicalDensity: z.number().min(0).max(1),
+  speechRateWpm: z.number().int().min(60).max(260).optional(),
+  accent: z.enum(['american', 'british', 'international', 'mixed']).optional(),
+  noiseLevel: z.number().min(0).max(1).optional(),
+  discourseComplexity: z.number().min(0).max(1),
+  syntacticComplexity: z.number().min(0).max(1),
+})
+  .describe('Input complexity metadata used for adaptive listening/reading progression')
+
+export type InputComplexity = z.infer<typeof InputComplexitySchema>
 
 // A single exercise item within a lesson
 export const ExerciseSchema = z.object({
@@ -66,6 +83,10 @@ export const LessonSchema = z.object({
   estimatedMinutes: z.number().int().positive(),
   tags: z.array(z.string()),
   concepts: z.array(z.string()).default([]),
+  primaryCompetencyId: z.string().optional(),
+  supportingCompetencyIds: z.array(z.string()).default([]),
+  cognitiveOperation: CognitiveOperationSchema.optional(),
+  contextDomain: ContextDomainSchema.optional(),
   resources: z.array(z.string()).default([]),
   prerequisites: z.array(z.string()),
   explanation: z.object({ english: z.string(), russianHint: z.string().optional() }),
@@ -74,6 +95,7 @@ export const LessonSchema = z.object({
   exercises: z.array(ExerciseSchema),
   productionTask: ProductionTaskSchema.optional(),
   commonMistakes: z.array(CommonMistakeSchema).optional(),
+  inputComplexity: InputComplexitySchema.optional(),
 }).describe('A lesson combining explanation, examples, checklist, exercises, and optional production task')
 
 export type Lesson = z.infer<typeof LessonSchema>

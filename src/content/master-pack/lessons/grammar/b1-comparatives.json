@@ -1,0 +1,98 @@
+{
+  "id": "b1-comparatives",
+  "title": "Comparatives",
+  "level": "B1",
+  "track": "grammar",
+  "estimatedMinutes": 39,
+  "tags": [
+    "b1",
+    "grammar",
+    "comparatives"
+  ],
+  "concepts": [
+    "b1-comparatives"
+  ],
+  "primaryCompetencyId": "b1-express-opinions-and-conditions",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b1-b2-grammar"
+  ],
+  "prerequisites": [
+    "b1-first-conditional"
+  ],
+  "explanation": {
+    "english": "This lesson builds comparatives so you can express opinions, preferences, and likely outcomes with supporting reasons. in work. Notice the pattern, compare it with common learner issues such as comparatives form, comparatives usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Comparatives\" и используй её для цели \"Express Opinions And Conditions\". Сначала замечай форму, затем применяй её в контексте work."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of comparatives in a practical work situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-comparatives-check-1",
+      "label": "I can explain the main idea behind comparatives",
+      "required": true
+    },
+    {
+      "id": "b1-comparatives-check-2",
+      "label": "I can use comparatives to support express opinions and conditions",
+      "required": true
+    },
+    {
+      "id": "b1-comparatives-check-3",
+      "label": "I can correct at least one common mistake related to comparatives",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-comparatives-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits comparatives: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 7
+    },
+    {
+      "id": "b1-comparatives-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 8
+    },
+    {
+      "id": "b1-comparatives-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 7
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "comparatives form",
+      "correction": "Use a clearer comparatives form that matches the communicative goal.",
+      "explanation": "This lesson treats comparatives form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "comparatives usage",
+      "correction": "Use a clearer comparatives form that matches the communicative goal.",
+      "explanation": "This lesson treats comparatives usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

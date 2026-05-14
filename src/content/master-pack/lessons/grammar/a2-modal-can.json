@@ -1,0 +1,99 @@
+{
+  "id": "a2-modal-can",
+  "title": "Modal Can",
+  "level": "A2",
+  "track": "grammar",
+  "estimatedMinutes": 33,
+  "tags": [
+    "a2",
+    "grammar",
+    "modal-can"
+  ],
+  "concepts": [
+    "a2-modal-can"
+  ],
+  "primaryCompetencyId": "a2-describe-routines-and-abilities",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "explanation",
+  "resources": [
+    "bc-a2-grammar",
+    "voa-modals"
+  ],
+  "prerequisites": [
+    "a2-food-drink"
+  ],
+  "explanation": {
+    "english": "This lesson builds modal can so you can describe everyday routines, habits, and simple abilities with familiar language. in daily life. Notice the pattern, compare it with common learner issues such as modal can form, modal can usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Modal Can\" и используй её для цели \"Describe Routines And Abilities\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of modal can in a practical daily life situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-modal-can-check-1",
+      "label": "I can explain the main idea behind modal can",
+      "required": true
+    },
+    {
+      "id": "a2-modal-can-check-2",
+      "label": "I can use modal can to support describe routines and abilities",
+      "required": true
+    },
+    {
+      "id": "a2-modal-can-check-3",
+      "label": "I can correct at least one common mistake related to modal can",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-modal-can-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits modal can: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 5
+    },
+    {
+      "id": "a2-modal-can-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 6
+    },
+    {
+      "id": "a2-modal-can-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 5
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "modal can form",
+      "correction": "Use a clearer modal can form that matches the communicative goal.",
+      "explanation": "This lesson treats modal can form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "modal can usage",
+      "correction": "Use a clearer modal can form that matches the communicative goal.",
+      "explanation": "This lesson treats modal can usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

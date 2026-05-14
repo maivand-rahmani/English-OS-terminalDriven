@@ -1,0 +1,98 @@
+{
+  "id": "c2-advanced-cohesion",
+  "title": "Advanced Cohesion",
+  "level": "C2",
+  "track": "grammar",
+  "estimatedMinutes": 42,
+  "tags": [
+    "c2",
+    "grammar",
+    "advanced-cohesion"
+  ],
+  "concepts": [
+    "c2-advanced-cohesion"
+  ],
+  "primaryCompetencyId": "c2-manage-native-like-cohesion-and-variation",
+  "supportingCompetencyIds": [],
+  "contextDomain": "media",
+  "cognitiveOperation": "abstraction",
+  "resources": [
+    "bc-c1-grammar",
+    "voa-sentence-patterns"
+  ],
+  "prerequisites": [
+    "c2-stylistic-variation"
+  ],
+  "explanation": {
+    "english": "This lesson builds advanced cohesion so you can control advanced cohesion, ellipsis, idiomaticity, and stylistic shifts. in media. Notice the pattern, compare it with common learner issues such as advanced cohesion form, advanced cohesion usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of advanced cohesion in a practical media situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-advanced-cohesion-check-1",
+      "label": "I can explain the main idea behind advanced cohesion",
+      "required": true
+    },
+    {
+      "id": "c2-advanced-cohesion-check-2",
+      "label": "I can use advanced cohesion to support manage native like cohesion and variation",
+      "required": true
+    },
+    {
+      "id": "c2-advanced-cohesion-check-3",
+      "label": "I can correct at least one common mistake related to advanced cohesion",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-advanced-cohesion-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits advanced cohesion: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 8
+    },
+    {
+      "id": "c2-advanced-cohesion-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 9
+    },
+    {
+      "id": "c2-advanced-cohesion-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 8
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "advanced cohesion form",
+      "correction": "Use a clearer advanced cohesion form that matches the communicative goal.",
+      "explanation": "This lesson treats advanced cohesion form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "advanced cohesion usage",
+      "correction": "Use a clearer advanced cohesion form that matches the communicative goal.",
+      "explanation": "This lesson treats advanced cohesion usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "b2-argument-essays",
+  "title": "Argument Essays",
+  "level": "B2",
+  "track": "writing",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b2",
+    "writing",
+    "argument-essays"
+  ],
+  "concepts": [
+    "b2-argument-essays"
+  ],
+  "primaryCompetencyId": "b2-deliver-structured-formal-output",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-b2-writing",
+    "bc-b2-cv-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "b2-reported-speech"
+  ],
+  "explanation": {
+    "english": "This lesson builds argument essays so you can produce structured formal presentations, essays, and explanations. in presentations. Notice the pattern, compare it with common learner issues such as argument essays form, argument essays usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of argument essays in a presentations context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-argument-essays-check-1",
+      "label": "I can explain the main idea behind argument essays",
+      "required": true
+    },
+    {
+      "id": "b2-argument-essays-check-2",
+      "label": "I can use argument essays to support deliver structured formal output",
+      "required": true
+    },
+    {
+      "id": "b2-argument-essays-check-3",
+      "label": "I can correct at least one common mistake related to argument essays",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-argument-essays-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use argument essays in a clear deliver structured formal output task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 5
+    },
+    {
+      "id": "b2-argument-essays-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 4
+    },
+    {
+      "id": "b2-argument-essays-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common argument essays mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 4
+    }
+  ],
+  "productionTask": {
+    "id": "b2-argument-essays-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic presentations situation and show how argument essays supports deliver structured formal output.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "argument essays form",
+      "correction": "Use a clearer argument essays form that matches the communicative goal.",
+      "explanation": "This lesson treats argument essays form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "argument essays usage",
+      "correction": "Use a clearer argument essays form that matches the communicative goal.",
+      "explanation": "This lesson treats argument essays usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "c1-modal-perfects",
+  "title": "Modal Perfects",
+  "level": "C1",
+  "track": "grammar",
+  "estimatedMinutes": 39,
+  "tags": [
+    "c1",
+    "grammar",
+    "modal-perfects"
+  ],
+  "concepts": [
+    "c1-modal-perfects"
+  ],
+  "primaryCompetencyId": "c1-control-advanced-grammar-and-style",
+  "supportingCompetencyIds": [],
+  "contextDomain": "education",
+  "cognitiveOperation": "abstraction",
+  "resources": [
+    "bc-c1-grammar",
+    "voa-modals"
+  ],
+  "prerequisites": [
+    "c1-inversion"
+  ],
+  "explanation": {
+    "english": "This lesson builds modal perfects so you can use advanced grammatical and stylistic patterns for precision and emphasis. in education. Notice the pattern, compare it with common learner issues such as modal perfects form, modal perfects usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of modal perfects in a practical education situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-modal-perfects-check-1",
+      "label": "I can explain the main idea behind modal perfects",
+      "required": true
+    },
+    {
+      "id": "c1-modal-perfects-check-2",
+      "label": "I can use modal perfects to support control advanced grammar and style",
+      "required": true
+    },
+    {
+      "id": "c1-modal-perfects-check-3",
+      "label": "I can correct at least one common mistake related to modal perfects",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-modal-perfects-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits modal perfects: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 7
+    },
+    {
+      "id": "c1-modal-perfects-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 8
+    },
+    {
+      "id": "c1-modal-perfects-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 7
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "modal perfects form",
+      "correction": "Use a clearer modal perfects form that matches the communicative goal.",
+      "explanation": "This lesson treats modal perfects form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "modal perfects usage",
+      "correction": "Use a clearer modal perfects form that matches the communicative goal.",
+      "explanation": "This lesson treats modal perfects usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

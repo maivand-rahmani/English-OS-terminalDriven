@@ -16,6 +16,7 @@ import { overallLevel } from '../core/progress/levels.js'
 import { generateAdaptivePlan, savePlan, loadPlan } from '../core/planner/generate.js'
 import { initRegistry } from '../core/content/registry.js'
 import { hasConceptRegistry, getConceptRegistry } from '../core/content/conceptRegistry.js'
+import { hasCompetencyRegistry, getCompetencyRegistry } from '../core/content/competencyRegistry.js'
 import { hasMasteryRegistry, getMasteryRegistry } from '../core/content/masteryRegistry.js'
 import { LessonConceptIndexer, hasLessonConceptIndexer, getLessonConceptIndexer } from '../core/content/conceptIndexer.js'
 
@@ -89,6 +90,7 @@ export function register(program: Command, options?: { dataDir?: string }): void
             { profile, progress, sessions, mistakes, lessons: allLessons },
             {
               conceptReg: hasConceptRegistry() ? getConceptRegistry() : undefined,
+              competencyReg: hasCompetencyRegistry() ? getCompetencyRegistry() : undefined,
               masteryReg: hasMasteryRegistry() ? getMasteryRegistry() : undefined,
               indexer: hasLessonConceptIndexer() ? getLessonConceptIndexer() : indexer,
             },

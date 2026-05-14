@@ -1,0 +1,115 @@
+{
+  "id": "b2-deliver-structured-formal-output-capstone",
+  "title": "Deliver Structured Formal Output Capstone",
+  "level": "B2",
+  "track": "writing",
+  "estimatedMinutes": 35,
+  "tags": [
+    "b2",
+    "writing",
+    "capstone",
+    "presentations",
+    "education",
+    "work"
+  ],
+  "concepts": [
+    "b2-presentation-skills",
+    "b2-passive-voice",
+    "b2-formal-register",
+    "b1-modal-verbs"
+  ],
+  "primaryCompetencyId": "b2-deliver-structured-formal-output",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-b2-writing",
+    "bc-b2-cv-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "b1-write-connected-personal-texts-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates deliver structured formal output across presentation skills, passive voice, formal register, modal verbs. The goal is to perform the competency in a realistic presentations setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of presentation skills in a presentations context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-deliver-structured-formal-output-capstone-check-1",
+      "label": "I can complete a realistic deliver structured formal output task",
+      "required": true
+    },
+    {
+      "id": "b2-deliver-structured-formal-output-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b2-deliver-structured-formal-output-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-presentation-skills-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use presentation skills in a clear deliver structured formal output task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 9
+    },
+    {
+      "id": "b2-presentation-skills-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 8
+    },
+    {
+      "id": "b2-presentation-skills-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common presentation skills mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 8
+    }
+  ],
+  "productionTask": {
+    "id": "b2-deliver-structured-formal-output-capstone-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic presentations situation and show how presentation skills supports deliver structured formal output.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "presentation skills form",
+      "correction": "Use a clearer performance strategy for deliver structured formal output.",
+      "explanation": "This capstone revisits presentation skills form as part of whole-task performance."
+    },
+    {
+      "pattern": "presentation skills usage",
+      "correction": "Use a clearer performance strategy for deliver structured formal output.",
+      "explanation": "This capstone revisits presentation skills usage as part of whole-task performance."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "c2-stylistic-variation",
+  "title": "Stylistic Variation",
+  "level": "C2",
+  "track": "grammar",
+  "estimatedMinutes": 39,
+  "tags": [
+    "c2",
+    "grammar",
+    "stylistic-variation"
+  ],
+  "concepts": [
+    "c2-stylistic-variation"
+  ],
+  "primaryCompetencyId": "c2-manage-native-like-cohesion-and-variation",
+  "supportingCompetencyIds": [],
+  "contextDomain": "media",
+  "cognitiveOperation": "abstraction",
+  "resources": [
+    "bc-c1-grammar",
+    "bc-b2-c1-stories"
+  ],
+  "prerequisites": [
+    "c2-ellipsis-substitution"
+  ],
+  "explanation": {
+    "english": "This lesson builds stylistic variation so you can control advanced cohesion, ellipsis, idiomaticity, and stylistic shifts. in media. Notice the pattern, compare it with common learner issues such as stylistic variation form, stylistic variation usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of stylistic variation in a practical media situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-stylistic-variation-check-1",
+      "label": "I can explain the main idea behind stylistic variation",
+      "required": true
+    },
+    {
+      "id": "c2-stylistic-variation-check-2",
+      "label": "I can use stylistic variation to support manage native like cohesion and variation",
+      "required": true
+    },
+    {
+      "id": "c2-stylistic-variation-check-3",
+      "label": "I can correct at least one common mistake related to stylistic variation",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-stylistic-variation-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits stylistic variation: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 7
+    },
+    {
+      "id": "c2-stylistic-variation-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 8
+    },
+    {
+      "id": "c2-stylistic-variation-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 7
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "stylistic variation form",
+      "correction": "Use a clearer stylistic variation form that matches the communicative goal.",
+      "explanation": "This lesson treats stylistic variation form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "stylistic variation usage",
+      "correction": "Use a clearer stylistic variation form that matches the communicative goal.",
+      "explanation": "This lesson treats stylistic variation usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

@@ -58,6 +58,14 @@ describe('ConceptSchema', () => {
     expect(ConceptSchema.safeParse(makeConcept({ difficulty: 1 })).success).toBe(true)
     expect(ConceptSchema.safeParse(makeConcept({ difficulty: 10 })).success).toBe(true)
   })
+
+  it('applies adaptive metadata defaults', () => {
+    const parsed = ConceptSchema.parse(makeConcept())
+    expect(parsed.primaryCompetencies).toEqual([])
+    expect(parsed.commonErrors).toEqual([])
+    expect(parsed.repairStrategies).toEqual([])
+    expect(parsed.fossilizationRisk).toBe('low')
+  })
 })
 
 // ── CRUD ──
@@ -679,6 +687,13 @@ describe('ConceptRegistry — module singleton', () => {
     expect(hasConceptRegistry()).toBe(false)
     initConceptRegistry()
     expect(hasConceptRegistry()).toBe(true)
+  })
+
+  it('initConceptRegistry seeds canonical concept data', () => {
+    const reg = initConceptRegistry()
+    expect(reg.has('a2-present-simple')).toBe(true)
+    expect(reg.has('c2-rhetorical-devices')).toBe(true)
+    expect(reg.getAll().length).toBeGreaterThan(40)
   })
 
   it('resetConceptRegistry clears the singleton', () => {

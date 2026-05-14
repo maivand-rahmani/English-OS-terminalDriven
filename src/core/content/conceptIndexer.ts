@@ -1,5 +1,6 @@
 import type { ConceptRegistry } from './conceptRegistry.js'
 import type { Lesson } from './schemas.js'
+import type { ContextDomain } from '../schemas/common.js'
 
 export interface ConceptCoverageStats {
   conceptId: string
@@ -26,6 +27,8 @@ export interface CoverageDistribution {
 export class LessonConceptIndexer {
   private _conceptToLessons = new Map<string, Set<string>>()
   private _lessonToConcepts = new Map<string, Set<string>>()
+  private _competencyToLessons = new Map<string, Set<string>>()
+  private _contextToLessons = new Map<ContextDomain, Set<string>>()
 
   build(
     lessons: Array<Lesson & { packId: string }>,
@@ -33,6 +36,8 @@ export class LessonConceptIndexer {
   ): void {
     this._conceptToLessons.clear()
     this._lessonToConcepts.clear()
+    this._competencyToLessons.clear()
+    this._contextToLessons.clear()
 
     for (const lesson of lessons) {
       const lessonConcepts = lesson.concepts ?? []
@@ -47,6 +52,20 @@ export class LessonConceptIndexer {
       }
 
       this._lessonToConcepts.set(lesson.id, conceptSet)
+
+      if (lesson.primaryCompetencyId) {
+        if (!this._competencyToLessons.has(lesson.primaryCompetencyId)) {
+          this._competencyToLessons.set(lesson.primaryCompetencyId, new Set())
+        }
+        this._competencyToLessons.get(lesson.primaryCompetencyId)!.add(lesson.id)
+      }
+
+      if (lesson.contextDomain) {
+        if (!this._contextToLessons.has(lesson.contextDomain)) {
+          this._contextToLessons.set(lesson.contextDomain, new Set())
+        }
+        this._contextToLessons.get(lesson.contextDomain)!.add(lesson.id)
+      }
     }
   }
 
@@ -57,6 +76,16 @@ export class LessonConceptIndexer {
 
   getConceptsForLesson(lessonId: string): string[] {
     const set = this._lessonToConcepts.get(lessonId)
+    return set ? Array.from(set) : []
+  }
+
+  getLessonsForCompetency(competencyId: string): string[] {
+    const set = this._competencyToLessons.get(competencyId)
+    return set ? Array.from(set) : []
+  }
+
+  getLessonsForContext(contextDomain: ContextDomain): string[] {
+    const set = this._contextToLessons.get(contextDomain)
     return set ? Array.from(set) : []
   }
 

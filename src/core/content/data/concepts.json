@@ -1,0 +1,1906 @@
+[
+  {
+    "id": "a2-greetings",
+    "name": "Greetings",
+    "taxonomy": "speaking/greetings",
+    "level": "A2",
+    "prerequisites": [],
+    "reinforces": [
+      "a2-present-simple"
+    ],
+    "contrasts": [],
+    "difficulty": 2,
+    "primaryCompetencies": [
+      "a2-exchange-personal-information"
+    ],
+    "commonErrors": [
+      "greetings-form",
+      "greetings-usage"
+    ],
+    "confusableWith": [],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "a2-present-simple",
+    "name": "Present Simple",
+    "taxonomy": "grammar/present-simple",
+    "level": "A2",
+    "prerequisites": [
+      "a2-greetings"
+    ],
+    "reinforces": [
+      "a2-present-continuous"
+    ],
+    "contrasts": [
+      "a2-greetings"
+    ],
+    "difficulty": 3,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "present-simple-form",
+      "present-simple-usage"
+    ],
+    "confusableWith": [
+      "a2-greetings"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "a2-present-continuous",
+    "name": "Present Continuous",
+    "taxonomy": "grammar/present-continuous",
+    "level": "A2",
+    "prerequisites": [
+      "a2-present-simple"
+    ],
+    "reinforces": [
+      "a2-past-simple"
+    ],
+    "contrasts": [
+      "a2-present-simple"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "present-continuous-form",
+      "present-continuous-usage"
+    ],
+    "confusableWith": [
+      "a2-present-simple"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "a2-past-simple",
+    "name": "Past Simple",
+    "taxonomy": "grammar/past-simple",
+    "level": "A2",
+    "prerequisites": [
+      "a2-present-continuous"
+    ],
+    "reinforces": [
+      "a2-basic-adjectives"
+    ],
+    "contrasts": [
+      "a2-present-continuous"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "past-simple-form",
+      "past-simple-usage"
+    ],
+    "confusableWith": [
+      "a2-present-continuous"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "a2-basic-adjectives",
+    "name": "Basic Adjectives",
+    "taxonomy": "grammar/basic-adjectives",
+    "level": "A2",
+    "prerequisites": [
+      "a2-past-simple"
+    ],
+    "reinforces": [
+      "a2-prepositions-place"
+    ],
+    "contrasts": [
+      "a2-past-simple"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "basic-adjectives-form",
+      "basic-adjectives-usage"
+    ],
+    "confusableWith": [
+      "a2-past-simple"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "a2-prepositions-place",
+    "name": "Prepositions Place",
+    "taxonomy": "grammar/prepositions-place",
+    "level": "A2",
+    "prerequisites": [
+      "a2-basic-adjectives"
+    ],
+    "reinforces": [
+      "a2-daily-routines"
+    ],
+    "contrasts": [
+      "a2-basic-adjectives"
+    ],
+    "difficulty": 2,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "prepositions-place-form",
+      "prepositions-place-usage"
+    ],
+    "confusableWith": [
+      "a2-basic-adjectives"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "a2-daily-routines",
+    "name": "Daily Routines",
+    "taxonomy": "vocabulary/daily-routines",
+    "level": "A2",
+    "prerequisites": [
+      "a2-prepositions-place"
+    ],
+    "reinforces": [
+      "a2-food-drink"
+    ],
+    "contrasts": [
+      "a2-prepositions-place"
+    ],
+    "difficulty": 3,
+    "primaryCompetencies": [
+      "a2-exchange-personal-information"
+    ],
+    "commonErrors": [
+      "daily-routines-form",
+      "daily-routines-usage"
+    ],
+    "confusableWith": [
+      "a2-prepositions-place"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "a2-food-drink",
+    "name": "Food Drink",
+    "taxonomy": "vocabulary/food-drink",
+    "level": "A2",
+    "prerequisites": [
+      "a2-daily-routines"
+    ],
+    "reinforces": [
+      "a2-modal-can"
+    ],
+    "contrasts": [
+      "a2-daily-routines"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "a2-exchange-personal-information"
+    ],
+    "commonErrors": [
+      "food-drink-form",
+      "food-drink-usage"
+    ],
+    "confusableWith": [
+      "a2-daily-routines"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "a2-modal-can",
+    "name": "Modal Can",
+    "taxonomy": "grammar/modal-can",
+    "level": "A2",
+    "prerequisites": [
+      "a2-food-drink"
+    ],
+    "reinforces": [
+      "a2-questions-wh"
+    ],
+    "contrasts": [
+      "a2-food-drink"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "modal-can-form",
+      "modal-can-usage"
+    ],
+    "confusableWith": [
+      "a2-food-drink"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "a2-questions-wh",
+    "name": "Questions Wh",
+    "taxonomy": "grammar/questions-wh",
+    "level": "A2",
+    "prerequisites": [
+      "a2-modal-can"
+    ],
+    "reinforces": [],
+    "contrasts": [
+      "a2-modal-can"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "commonErrors": [
+      "questions-wh-form",
+      "questions-wh-usage"
+    ],
+    "confusableWith": [
+      "a2-modal-can"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-present-perfect",
+    "name": "Present Perfect",
+    "taxonomy": "grammar/present-perfect",
+    "level": "B1",
+    "prerequisites": [],
+    "reinforces": [
+      "b1-past-continuous"
+    ],
+    "contrasts": [],
+    "difficulty": 3,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "present-perfect-form",
+      "present-perfect-usage"
+    ],
+    "confusableWith": [],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-past-continuous",
+    "name": "Past Continuous",
+    "taxonomy": "grammar/past-continuous",
+    "level": "B1",
+    "prerequisites": [
+      "b1-present-perfect"
+    ],
+    "reinforces": [
+      "b1-future-will"
+    ],
+    "contrasts": [
+      "b1-present-perfect"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "past-continuous-form",
+      "past-continuous-usage"
+    ],
+    "confusableWith": [
+      "b1-present-perfect"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-future-will",
+    "name": "Future Will",
+    "taxonomy": "grammar/future-will",
+    "level": "B1",
+    "prerequisites": [
+      "b1-past-continuous"
+    ],
+    "reinforces": [
+      "b1-first-conditional"
+    ],
+    "contrasts": [
+      "b1-past-continuous"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "future-will-form",
+      "future-will-usage"
+    ],
+    "confusableWith": [
+      "b1-past-continuous"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-first-conditional",
+    "name": "First Conditional",
+    "taxonomy": "grammar/first-conditional",
+    "level": "B1",
+    "prerequisites": [
+      "b1-future-will"
+    ],
+    "reinforces": [
+      "b1-comparatives"
+    ],
+    "contrasts": [
+      "b1-future-will"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "first-conditional-form",
+      "first-conditional-usage"
+    ],
+    "confusableWith": [
+      "b1-future-will"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-comparatives",
+    "name": "Comparatives",
+    "taxonomy": "grammar/comparatives",
+    "level": "B1",
+    "prerequisites": [
+      "b1-first-conditional"
+    ],
+    "reinforces": [
+      "b1-travel-vocabulary"
+    ],
+    "contrasts": [
+      "b1-first-conditional"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "comparatives-form",
+      "comparatives-usage"
+    ],
+    "confusableWith": [
+      "b1-first-conditional"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b1-travel-vocabulary",
+    "name": "Travel Vocabulary",
+    "taxonomy": "vocabulary/travel-vocabulary",
+    "level": "B1",
+    "prerequisites": [
+      "b1-comparatives"
+    ],
+    "reinforces": [
+      "b1-opinion-expressions"
+    ],
+    "contrasts": [
+      "b1-comparatives"
+    ],
+    "difficulty": 3,
+    "primaryCompetencies": [
+      "b1-narrate-experiences-and-plans"
+    ],
+    "commonErrors": [
+      "travel-vocabulary-form",
+      "travel-vocabulary-usage"
+    ],
+    "confusableWith": [
+      "b1-comparatives"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b1-opinion-expressions",
+    "name": "Opinion Expressions",
+    "taxonomy": "speaking/opinion-expressions",
+    "level": "B1",
+    "prerequisites": [
+      "b1-travel-vocabulary"
+    ],
+    "reinforces": [
+      "b1-phrasal-verbs-common"
+    ],
+    "contrasts": [
+      "b1-travel-vocabulary"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "b1-narrate-experiences-and-plans"
+    ],
+    "commonErrors": [
+      "opinion-expressions-form",
+      "opinion-expressions-usage"
+    ],
+    "confusableWith": [
+      "b1-travel-vocabulary"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b1-phrasal-verbs-common",
+    "name": "Phrasal Verbs Common",
+    "taxonomy": "grammar/phrasal-verbs-common",
+    "level": "B1",
+    "prerequisites": [
+      "b1-opinion-expressions"
+    ],
+    "reinforces": [
+      "b1-time-clauses"
+    ],
+    "contrasts": [
+      "b1-opinion-expressions"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "phrasal-verbs-common-form",
+      "phrasal-verbs-common-usage"
+    ],
+    "confusableWith": [
+      "b1-opinion-expressions"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b1-time-clauses",
+    "name": "Time Clauses",
+    "taxonomy": "grammar/time-clauses",
+    "level": "B1",
+    "prerequisites": [
+      "b1-phrasal-verbs-common"
+    ],
+    "reinforces": [
+      "b1-reported-speech-intro"
+    ],
+    "contrasts": [
+      "b1-phrasal-verbs-common"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "time-clauses-form",
+      "time-clauses-usage"
+    ],
+    "confusableWith": [
+      "b1-phrasal-verbs-common"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b1-reported-speech-intro",
+    "name": "Reported Speech Intro",
+    "taxonomy": "writing/reported-speech-intro",
+    "level": "B1",
+    "prerequisites": [
+      "b1-time-clauses"
+    ],
+    "reinforces": [
+      "b1-modal-verbs"
+    ],
+    "contrasts": [
+      "b1-time-clauses"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "b1-write-connected-personal-texts"
+    ],
+    "commonErrors": [
+      "reported-speech-intro-form",
+      "reported-speech-intro-usage"
+    ],
+    "confusableWith": [
+      "b1-time-clauses"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b1-modal-verbs",
+    "name": "Modal Verbs",
+    "taxonomy": "grammar/modal-verbs",
+    "level": "B1",
+    "prerequisites": [
+      "b1-reported-speech-intro"
+    ],
+    "reinforces": [],
+    "contrasts": [
+      "b1-reported-speech-intro"
+    ],
+    "difficulty": 3,
+    "primaryCompetencies": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "commonErrors": [
+      "modal-verbs-form",
+      "modal-verbs-usage"
+    ],
+    "confusableWith": [
+      "b1-reported-speech-intro"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-second-conditional",
+    "name": "Second Conditional",
+    "taxonomy": "grammar/second-conditional",
+    "level": "B2",
+    "prerequisites": [],
+    "reinforces": [
+      "b2-third-conditional"
+    ],
+    "contrasts": [],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "second-conditional-form",
+      "second-conditional-usage"
+    ],
+    "confusableWith": [],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-third-conditional",
+    "name": "Third Conditional",
+    "taxonomy": "grammar/third-conditional",
+    "level": "B2",
+    "prerequisites": [
+      "b2-second-conditional"
+    ],
+    "reinforces": [
+      "b2-passive-voice"
+    ],
+    "contrasts": [
+      "b2-second-conditional"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "third-conditional-form",
+      "third-conditional-usage"
+    ],
+    "confusableWith": [
+      "b2-second-conditional"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-passive-voice",
+    "name": "Passive Voice",
+    "taxonomy": "grammar/passive-voice",
+    "level": "B2",
+    "prerequisites": [
+      "b2-third-conditional"
+    ],
+    "reinforces": [
+      "b2-relative-clauses"
+    ],
+    "contrasts": [
+      "b2-third-conditional"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "passive-voice-form",
+      "passive-voice-usage"
+    ],
+    "confusableWith": [
+      "b2-third-conditional"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-relative-clauses",
+    "name": "Relative Clauses",
+    "taxonomy": "grammar/relative-clauses",
+    "level": "B2",
+    "prerequisites": [
+      "b2-passive-voice"
+    ],
+    "reinforces": [
+      "b2-reported-speech"
+    ],
+    "contrasts": [
+      "b2-passive-voice"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "relative-clauses-form",
+      "relative-clauses-usage"
+    ],
+    "confusableWith": [
+      "b2-passive-voice"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-reported-speech",
+    "name": "Reported Speech",
+    "taxonomy": "writing/reported-speech",
+    "level": "B2",
+    "prerequisites": [
+      "b2-relative-clauses"
+    ],
+    "reinforces": [
+      "b2-argument-essays"
+    ],
+    "contrasts": [
+      "b2-relative-clauses"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "b2-deliver-structured-formal-output"
+    ],
+    "commonErrors": [
+      "reported-speech-form",
+      "reported-speech-usage"
+    ],
+    "confusableWith": [
+      "b2-relative-clauses"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-argument-essays",
+    "name": "Argument Essays",
+    "taxonomy": "writing/argument-essays",
+    "level": "B2",
+    "prerequisites": [
+      "b2-reported-speech"
+    ],
+    "reinforces": [
+      "b2-formal-register"
+    ],
+    "contrasts": [
+      "b2-reported-speech"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "b2-deliver-structured-formal-output"
+    ],
+    "commonErrors": [
+      "argument-essays-form",
+      "argument-essays-usage"
+    ],
+    "confusableWith": [
+      "b2-reported-speech"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "b2-formal-register",
+    "name": "Formal Register",
+    "taxonomy": "grammar/formal-register",
+    "level": "B2",
+    "prerequisites": [
+      "b2-argument-essays"
+    ],
+    "reinforces": [
+      "b2-idioms"
+    ],
+    "contrasts": [
+      "b2-argument-essays"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "formal-register-form",
+      "formal-register-usage"
+    ],
+    "confusableWith": [
+      "b2-argument-essays"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-idioms",
+    "name": "Idioms",
+    "taxonomy": "vocabulary/idioms",
+    "level": "B2",
+    "prerequisites": [
+      "b2-formal-register"
+    ],
+    "reinforces": [
+      "b2-collocations"
+    ],
+    "contrasts": [
+      "b2-formal-register"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "b2-manage-discussion-and-argument"
+    ],
+    "commonErrors": [
+      "idioms-form",
+      "idioms-usage"
+    ],
+    "confusableWith": [
+      "b2-formal-register"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-collocations",
+    "name": "Collocations",
+    "taxonomy": "vocabulary/collocations",
+    "level": "B2",
+    "prerequisites": [
+      "b2-idioms"
+    ],
+    "reinforces": [
+      "b2-presentation-skills"
+    ],
+    "contrasts": [
+      "b2-idioms"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "b2-manage-discussion-and-argument"
+    ],
+    "commonErrors": [
+      "collocations-form",
+      "collocations-usage"
+    ],
+    "confusableWith": [
+      "b2-idioms"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-presentation-skills",
+    "name": "Presentation Skills",
+    "taxonomy": "speaking/presentation-skills",
+    "level": "B2",
+    "prerequisites": [
+      "b2-collocations"
+    ],
+    "reinforces": [
+      "b2-discussion-strategies"
+    ],
+    "contrasts": [
+      "b2-collocations"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "b2-manage-discussion-and-argument"
+    ],
+    "commonErrors": [
+      "presentation-skills-form",
+      "presentation-skills-usage"
+    ],
+    "confusableWith": [
+      "b2-collocations"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-discussion-strategies",
+    "name": "Discussion Strategies",
+    "taxonomy": "speaking/discussion-strategies",
+    "level": "B2",
+    "prerequisites": [
+      "b2-presentation-skills"
+    ],
+    "reinforces": [
+      "b2-cohesive-devices"
+    ],
+    "contrasts": [
+      "b2-presentation-skills"
+    ],
+    "difficulty": 4,
+    "primaryCompetencies": [
+      "b2-manage-discussion-and-argument"
+    ],
+    "commonErrors": [
+      "discussion-strategies-form",
+      "discussion-strategies-usage"
+    ],
+    "confusableWith": [
+      "b2-presentation-skills"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "b2-cohesive-devices",
+    "name": "Cohesive Devices",
+    "taxonomy": "grammar/cohesive-devices",
+    "level": "B2",
+    "prerequisites": [
+      "b2-discussion-strategies"
+    ],
+    "reinforces": [],
+    "contrasts": [
+      "b2-discussion-strategies"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "commonErrors": [
+      "cohesive-devices-form",
+      "cohesive-devices-usage"
+    ],
+    "confusableWith": [
+      "b2-discussion-strategies"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c1-mixed-conditionals",
+    "name": "Mixed Conditionals",
+    "taxonomy": "grammar/mixed-conditionals",
+    "level": "C1",
+    "prerequisites": [],
+    "reinforces": [
+      "c1-inversion"
+    ],
+    "contrasts": [],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "mixed-conditionals-form",
+      "mixed-conditionals-usage"
+    ],
+    "confusableWith": [],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c1-inversion",
+    "name": "Inversion",
+    "taxonomy": "grammar/inversion",
+    "level": "C1",
+    "prerequisites": [
+      "c1-mixed-conditionals"
+    ],
+    "reinforces": [
+      "c1-modal-perfects"
+    ],
+    "contrasts": [
+      "c1-mixed-conditionals"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "inversion-form",
+      "inversion-usage"
+    ],
+    "confusableWith": [
+      "c1-mixed-conditionals"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c1-modal-perfects",
+    "name": "Modal Perfects",
+    "taxonomy": "grammar/modal-perfects",
+    "level": "C1",
+    "prerequisites": [
+      "c1-inversion"
+    ],
+    "reinforces": [
+      "c1-cleft-sentences"
+    ],
+    "contrasts": [
+      "c1-inversion"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "modal-perfects-form",
+      "modal-perfects-usage"
+    ],
+    "confusableWith": [
+      "c1-inversion"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c1-cleft-sentences",
+    "name": "Cleft Sentences",
+    "taxonomy": "grammar/cleft-sentences",
+    "level": "C1",
+    "prerequisites": [
+      "c1-modal-perfects"
+    ],
+    "reinforces": [
+      "c1-advanced-passive"
+    ],
+    "contrasts": [
+      "c1-modal-perfects"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "cleft-sentences-form",
+      "cleft-sentences-usage"
+    ],
+    "confusableWith": [
+      "c1-modal-perfects"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-advanced-passive",
+    "name": "Advanced Passive",
+    "taxonomy": "grammar/advanced-passive",
+    "level": "C1",
+    "prerequisites": [
+      "c1-cleft-sentences"
+    ],
+    "reinforces": [
+      "c1-academic-essays"
+    ],
+    "contrasts": [
+      "c1-cleft-sentences"
+    ],
+    "difficulty": 9,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "advanced-passive-form",
+      "advanced-passive-usage"
+    ],
+    "confusableWith": [
+      "c1-cleft-sentences"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c1-academic-essays",
+    "name": "Academic Essays",
+    "taxonomy": "writing/academic-essays",
+    "level": "C1",
+    "prerequisites": [
+      "c1-advanced-passive"
+    ],
+    "reinforces": [
+      "c1-professional-reports"
+    ],
+    "contrasts": [
+      "c1-advanced-passive"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "c1-produce-professional-and-academic-genre"
+    ],
+    "commonErrors": [
+      "academic-essays-form",
+      "academic-essays-usage"
+    ],
+    "confusableWith": [
+      "c1-advanced-passive"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-professional-reports",
+    "name": "Professional Reports",
+    "taxonomy": "writing/professional-reports",
+    "level": "C1",
+    "prerequisites": [
+      "c1-academic-essays"
+    ],
+    "reinforces": [
+      "c1-persuasion-techniques"
+    ],
+    "contrasts": [
+      "c1-academic-essays"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "c1-produce-professional-and-academic-genre"
+    ],
+    "commonErrors": [
+      "professional-reports-form",
+      "professional-reports-usage"
+    ],
+    "confusableWith": [
+      "c1-academic-essays"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-persuasion-techniques",
+    "name": "Persuasion Techniques",
+    "taxonomy": "speaking/persuasion-techniques",
+    "level": "C1",
+    "prerequisites": [
+      "c1-professional-reports"
+    ],
+    "reinforces": [
+      "c1-nuance-certainty"
+    ],
+    "contrasts": [
+      "c1-professional-reports"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "c1-negotiate-nuance-and-persuasion"
+    ],
+    "commonErrors": [
+      "persuasion-techniques-form",
+      "persuasion-techniques-usage"
+    ],
+    "confusableWith": [
+      "c1-professional-reports"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-nuance-certainty",
+    "name": "Nuance Certainty",
+    "taxonomy": "grammar/nuance-certainty",
+    "level": "C1",
+    "prerequisites": [
+      "c1-persuasion-techniques"
+    ],
+    "reinforces": [
+      "c1-literary-devices"
+    ],
+    "contrasts": [
+      "c1-persuasion-techniques"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "nuance-certainty-form",
+      "nuance-certainty-usage"
+    ],
+    "confusableWith": [
+      "c1-persuasion-techniques"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-literary-devices",
+    "name": "Literary Devices",
+    "taxonomy": "grammar/literary-devices",
+    "level": "C1",
+    "prerequisites": [
+      "c1-nuance-certainty"
+    ],
+    "reinforces": [
+      "c1-fronting-emphasis"
+    ],
+    "contrasts": [
+      "c1-nuance-certainty"
+    ],
+    "difficulty": 9,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "literary-devices-form",
+      "literary-devices-usage"
+    ],
+    "confusableWith": [
+      "c1-nuance-certainty"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c1-fronting-emphasis",
+    "name": "Fronting Emphasis",
+    "taxonomy": "grammar/fronting-emphasis",
+    "level": "C1",
+    "prerequisites": [
+      "c1-literary-devices"
+    ],
+    "reinforces": [],
+    "contrasts": [
+      "c1-literary-devices"
+    ],
+    "difficulty": 5,
+    "primaryCompetencies": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "commonErrors": [
+      "fronting-emphasis-form",
+      "fronting-emphasis-usage"
+    ],
+    "confusableWith": [
+      "c1-literary-devices"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-ellipsis-substitution",
+    "name": "Ellipsis Substitution",
+    "taxonomy": "grammar/ellipsis-substitution",
+    "level": "C2",
+    "prerequisites": [],
+    "reinforces": [
+      "c2-stylistic-variation"
+    ],
+    "contrasts": [],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "c2-manage-native-like-cohesion-and-variation"
+    ],
+    "commonErrors": [
+      "ellipsis-substitution-form",
+      "ellipsis-substitution-usage"
+    ],
+    "confusableWith": [],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c2-stylistic-variation",
+    "name": "Stylistic Variation",
+    "taxonomy": "grammar/stylistic-variation",
+    "level": "C2",
+    "prerequisites": [
+      "c2-ellipsis-substitution"
+    ],
+    "reinforces": [
+      "c2-advanced-cohesion"
+    ],
+    "contrasts": [
+      "c2-ellipsis-substitution"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "c2-manage-native-like-cohesion-and-variation"
+    ],
+    "commonErrors": [
+      "stylistic-variation-form",
+      "stylistic-variation-usage"
+    ],
+    "confusableWith": [
+      "c2-ellipsis-substitution"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c2-advanced-cohesion",
+    "name": "Advanced Cohesion",
+    "taxonomy": "grammar/advanced-cohesion",
+    "level": "C2",
+    "prerequisites": [
+      "c2-stylistic-variation"
+    ],
+    "reinforces": [
+      "c2-nuanced-conditionals"
+    ],
+    "contrasts": [
+      "c2-stylistic-variation"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "c2-manage-native-like-cohesion-and-variation"
+    ],
+    "commonErrors": [
+      "advanced-cohesion-form",
+      "advanced-cohesion-usage"
+    ],
+    "confusableWith": [
+      "c2-stylistic-variation"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c2-nuanced-conditionals",
+    "name": "Nuanced Conditionals",
+    "taxonomy": "grammar/nuanced-conditionals",
+    "level": "C2",
+    "prerequisites": [
+      "c2-advanced-cohesion"
+    ],
+    "reinforces": [
+      "c2-specialized-vocabulary"
+    ],
+    "contrasts": [
+      "c2-advanced-cohesion"
+    ],
+    "difficulty": 9,
+    "primaryCompetencies": [
+      "c2-manage-native-like-cohesion-and-variation"
+    ],
+    "commonErrors": [
+      "nuanced-conditionals-form",
+      "nuanced-conditionals-usage"
+    ],
+    "confusableWith": [
+      "c2-advanced-cohesion"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "high"
+  },
+  {
+    "id": "c2-specialized-vocabulary",
+    "name": "Specialized Vocabulary",
+    "taxonomy": "vocabulary/specialized-vocabulary",
+    "level": "C2",
+    "prerequisites": [
+      "c2-nuanced-conditionals"
+    ],
+    "reinforces": [
+      "c2-idiomatic-expressions"
+    ],
+    "contrasts": [
+      "c2-nuanced-conditionals"
+    ],
+    "difficulty": 10,
+    "primaryCompetencies": [
+      "c2-perform-high-precision-rhetoric"
+    ],
+    "commonErrors": [
+      "specialized-vocabulary-form",
+      "specialized-vocabulary-usage"
+    ],
+    "confusableWith": [
+      "c2-nuanced-conditionals"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-idiomatic-expressions",
+    "name": "Idiomatic Expressions",
+    "taxonomy": "vocabulary/idiomatic-expressions",
+    "level": "C2",
+    "prerequisites": [
+      "c2-specialized-vocabulary"
+    ],
+    "reinforces": [
+      "c2-proverbs-culture"
+    ],
+    "contrasts": [
+      "c2-specialized-vocabulary"
+    ],
+    "difficulty": 6,
+    "primaryCompetencies": [
+      "c2-perform-high-precision-rhetoric"
+    ],
+    "commonErrors": [
+      "idiomatic-expressions-form",
+      "idiomatic-expressions-usage"
+    ],
+    "confusableWith": [
+      "c2-specialized-vocabulary"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-proverbs-culture",
+    "name": "Proverbs Culture",
+    "taxonomy": "vocabulary/proverbs-culture",
+    "level": "C2",
+    "prerequisites": [
+      "c2-idiomatic-expressions"
+    ],
+    "reinforces": [
+      "c2-rhetorical-devices"
+    ],
+    "contrasts": [
+      "c2-idiomatic-expressions"
+    ],
+    "difficulty": 7,
+    "primaryCompetencies": [
+      "c2-perform-high-precision-rhetoric"
+    ],
+    "commonErrors": [
+      "proverbs-culture-form",
+      "proverbs-culture-usage"
+    ],
+    "confusableWith": [
+      "c2-idiomatic-expressions"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "vocabulary-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-rhetorical-devices",
+    "name": "Rhetorical Devices",
+    "taxonomy": "grammar/rhetorical-devices",
+    "level": "C2",
+    "prerequisites": [
+      "c2-proverbs-culture"
+    ],
+    "reinforces": [
+      "c2-publishable-writing"
+    ],
+    "contrasts": [
+      "c2-proverbs-culture"
+    ],
+    "difficulty": 8,
+    "primaryCompetencies": [
+      "c2-manage-native-like-cohesion-and-variation"
+    ],
+    "commonErrors": [
+      "rhetorical-devices-form",
+      "rhetorical-devices-usage"
+    ],
+    "confusableWith": [
+      "c2-proverbs-culture"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "grammar-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-publishable-writing",
+    "name": "Publishable Writing",
+    "taxonomy": "writing/publishable-writing",
+    "level": "C2",
+    "prerequisites": [
+      "c2-rhetorical-devices"
+    ],
+    "reinforces": [
+      "c2-humor-irony"
+    ],
+    "contrasts": [
+      "c2-rhetorical-devices"
+    ],
+    "difficulty": 9,
+    "primaryCompetencies": [
+      "c2-produce-publishable-polished-output"
+    ],
+    "commonErrors": [
+      "publishable-writing-form",
+      "publishable-writing-usage"
+    ],
+    "confusableWith": [
+      "c2-rhetorical-devices"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "writing-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  },
+  {
+    "id": "c2-humor-irony",
+    "name": "Humor Irony",
+    "taxonomy": "speaking/humor-irony",
+    "level": "C2",
+    "prerequisites": [
+      "c2-publishable-writing"
+    ],
+    "reinforces": [],
+    "contrasts": [
+      "c2-publishable-writing"
+    ],
+    "difficulty": 10,
+    "primaryCompetencies": [
+      "c2-perform-high-precision-rhetoric"
+    ],
+    "commonErrors": [
+      "humor-irony-form",
+      "humor-irony-usage"
+    ],
+    "confusableWith": [
+      "c2-publishable-writing"
+    ],
+    "transferRisk": [
+      "ru-interference",
+      "speaking-overgeneralization"
+    ],
+    "repairStrategies": [
+      "contrastive-drill",
+      "minimal-pair-rewrite",
+      "contextual-retrieval"
+    ],
+    "fossilizationRisk": "medium"
+  }
+]

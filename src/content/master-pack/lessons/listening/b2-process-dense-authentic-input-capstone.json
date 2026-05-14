@@ -1,0 +1,110 @@
+{
+  "id": "b2-process-dense-authentic-input-capstone",
+  "title": "Process Dense Authentic Input Capstone",
+  "level": "B2",
+  "track": "listening",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b2",
+    "listening",
+    "capstone",
+    "media",
+    "presentations",
+    "meetings"
+  ],
+  "concepts": [
+    "b2-collocations",
+    "b2-idioms",
+    "b2-cohesive-devices",
+    "b1-modal-verbs"
+  ],
+  "primaryCompetencyId": "b2-process-dense-authentic-input",
+  "supportingCompetencyIds": [],
+  "contextDomain": "media",
+  "cognitiveOperation": "inference",
+  "resources": [
+    "bc-b2-listening",
+    "bc-b2-business-interview-pdf"
+  ],
+  "prerequisites": [
+    "b1-follow-standard-familiar-input-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates process dense authentic input across collocations, idioms, cohesive devices, modal verbs. The goal is to perform the competency in a realistic media setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "In the recording, the speaker introduces the topic before giving the key detail.",
+      "note": "Listen for structure first."
+    },
+    {
+      "english": "The second speaker signals agreement, then adds a short contrast.",
+      "note": "Notice discourse markers."
+    },
+    {
+      "english": "At the end, the conversation returns to the main point in a more natural way.",
+      "note": "Track how ideas are recycled."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-process-dense-authentic-input-capstone-check-1",
+      "label": "I can complete a realistic process dense authentic input task",
+      "required": true
+    },
+    {
+      "id": "b2-process-dense-authentic-input-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b2-process-dense-authentic-input-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-collocations-gist",
+      "type": "free-answer",
+      "prompt": "After listening, write the main idea in one sentence.",
+      "explanation": "Practise gist before detail.",
+      "difficulty": 7
+    },
+    {
+      "id": "b2-collocations-detail",
+      "type": "multiple-choice",
+      "prompt": "What kind of detail should you listen for first: purpose, random words, or every grammar choice?",
+      "answer": "purpose",
+      "explanation": "Purpose and structure usually help before isolated details.",
+      "difficulty": 7
+    },
+    {
+      "id": "b2-collocations-reflect",
+      "type": "free-answer",
+      "prompt": "Name one signal word or phrase that helped you follow the recording.",
+      "explanation": "Notice the cues that organize speech.",
+      "difficulty": 8
+    }
+  ],
+  "inputComplexity": {
+    "lexicalDensity": 0.44000000000000006,
+    "speechRateWpm": 141,
+    "accent": "international",
+    "noiseLevel": 0.15000000000000002,
+    "discourseComplexity": 0.49,
+    "syntacticComplexity": 0.48
+  },
+  "commonMistakes": [
+    {
+      "pattern": "collocations form",
+      "correction": "Use a clearer performance strategy for process dense authentic input.",
+      "explanation": "This capstone revisits collocations form as part of whole-task performance."
+    },
+    {
+      "pattern": "collocations usage",
+      "correction": "Use a clearer performance strategy for process dense authentic input.",
+      "explanation": "This capstone revisits collocations usage as part of whole-task performance."
+    }
+  ]
+}

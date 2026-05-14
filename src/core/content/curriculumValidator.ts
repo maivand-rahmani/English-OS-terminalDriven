@@ -1,5 +1,6 @@
 import type { CurriculumBlueprint } from './curriculumBlueprint.js'
 import type { ConceptRegistry } from './conceptRegistry.js'
+import type { CompetencyRegistry } from './competencyRegistry.js'
 import type { LessonConceptIndexer } from './conceptIndexer.js'
 import type { ExerciseTemplateRegistry } from './exerciseTemplates.js'
 import type { IntegrityIssue } from './registry.js'
@@ -8,10 +9,22 @@ import type { CefrLevel, SkillTrack } from '../schemas/common.js'
 // ── Types ──
 
 export interface CurriculumGap {
-  type: 'missing-concept' | 'missing-lesson' | 'level-mismatch' | 'ordering-conflict' | 'uncovered-concept' | 'uncovered-skill'
+  type:
+    | 'missing-concept'
+    | 'missing-lesson'
+    | 'level-mismatch'
+    | 'ordering-conflict'
+    | 'uncovered-concept'
+    | 'uncovered-skill'
+    | 'missing-competency'
+    | 'uncovered-competency'
+    | 'competency-link'
+    | 'spiral-gap'
+    | 'missing-error-modeling'
   level?: CefrLevel
   skill?: SkillTrack
   conceptId?: string
+  competencyId?: string
   message: string
 }
 
@@ -26,6 +39,7 @@ export interface CurriculumAlignmentReport {
   coverage: {
     perLevel: Record<string, CoverageSnapshot>
     perSkill: Record<string, CoverageSnapshot>
+    perCompetency?: Record<string, CoverageSnapshot>
   }
   levelBoundaryIssues: string[]
   recommendedActions: string[]
@@ -37,6 +51,7 @@ export function validateCurriculumAlignment(
   blueprint: CurriculumBlueprint,
   conceptReg: ConceptRegistry,
   indexer?: LessonConceptIndexer,
+  competencyReg?: CompetencyRegistry,
 ): CurriculumAlignmentReport {
   const gaps: CurriculumGap[] = []
   const levels = blueprint.getProgressionPath()
@@ -142,6 +157,7 @@ export function validateCurriculumAlignment(
 
   // Build per-skill coverage snapshots
   const perSkill: Record<string, CoverageSnapshot> = {}
+  const perCompetency: Record<string, CoverageSnapshot> = {}
   const skillTotalMap = new Map<SkillTrack, number>()
   const skillCoveredMap = new Map<SkillTrack, number>()
 
@@ -174,19 +190,112 @@ export function validateCurriculumAlignment(
     }
   }
 
+  if (competencyReg) {
+    for (const competency of competencyReg.getAll()) {
+      const lessonIds = indexer?.getLessonsForCompetency(competency.id) ?? []
+      perCompetency[competency.id] = {
+        totalConcepts: competency.supportingConcepts.length,
+        coveredConcepts: lessonIds.length,
+        ratio: lessonIds.length > 0 ? 1 : 0,
+      }
+
+      if (lessonIds.length === 0) {
+        gaps.push({
+          type: 'uncovered-competency',
+          level: competency.level,
+          skill: competency.track,
+          competencyId: competency.id,
+          message: `Competency "${competency.id}" has no lessons explicitly linked via primaryCompetencyId`,
+        })
+      }
+    }
+  }
+
+  for (const concept of conceptReg.getAll()) {
+    const primaryCompetencies = concept.primaryCompetencies ?? []
+    const commonErrors = concept.commonErrors ?? []
+    const repairStrategies = concept.repairStrategies ?? []
+    const fossilizationRisk = concept.fossilizationRisk ?? 'low'
+
+    if (competencyReg && primaryCompetencies.length === 0) {
+      gaps.push({
+        type: 'competency-link',
+        level: concept.level,
+        conceptId: concept.id,
+        message: `Concept "${concept.id}" is missing a primary competency link`,
+      })
+    }
+
+    if (competencyReg) {
+      for (const competencyId of primaryCompetencies) {
+        if (!competencyReg.has(competencyId)) {
+          gaps.push({
+            type: 'missing-competency',
+            level: concept.level,
+            conceptId: concept.id,
+            competencyId,
+            message: `Concept "${concept.id}" references missing competency "${competencyId}"`,
+          })
+        }
+      }
+    }
+
+    if (fossilizationRisk === 'high' && (commonErrors.length === 0 || repairStrategies.length === 0)) {
+      gaps.push({
+        type: 'missing-error-modeling',
+        level: concept.level,
+        conceptId: concept.id,
+        message: `High-risk concept "${concept.id}" must define commonErrors and repairStrategies`,
+      })
+    }
+  }
+
+  if (indexer) {
+    const progression = blueprint.getProgressionPath()
+    for (let i = 1; i < progression.length; i++) {
+      const currentLevel = progression[i]
+      const priorLevels = new Set(progression.slice(0, i))
+
+      const currentLevelLessons = conceptReg.getAll()
+        .filter(concept => concept.level === currentLevel)
+        .flatMap(concept => indexer.getLessonsForConcept(concept.id))
+
+      const hasSpiralReuse = currentLevelLessons.some((lessonId) => {
+        const concepts = indexer.getConceptsForLesson(lessonId)
+        return concepts.some((conceptId) => {
+          const concept = conceptReg.get(conceptId)
+          return concept ? priorLevels.has(concept.level) : false
+        })
+      })
+
+      if (currentLevelLessons.length > 0 && !hasSpiralReuse) {
+        gaps.push({
+          type: 'spiral-gap',
+          level: currentLevel,
+          message: `Level "${currentLevel}" has no lessons revisiting concepts from earlier levels`,
+        })
+      }
+    }
+  }
+
   // Level boundary issues
   const levelBoundaryIssues = checkLevelBoundaries(blueprint, conceptReg)
 
   // Recommended actions
   const partialReport: CurriculumAlignmentReport = {
     gaps,
-    coverage: { perLevel, perSkill },
+    coverage: { perLevel, perSkill, perCompetency: Object.keys(perCompetency).length > 0 ? perCompetency : undefined },
     levelBoundaryIssues,
     recommendedActions: [],
   }
   const recommendedActions = getRecommendedActions(partialReport)
 
-  return { gaps, coverage: { perLevel, perSkill }, levelBoundaryIssues, recommendedActions }
+  return {
+    gaps,
+    coverage: { perLevel, perSkill, perCompetency: Object.keys(perCompetency).length > 0 ? perCompetency : undefined },
+    levelBoundaryIssues,
+    recommendedActions,
+  }
 }
 
 // ── Concept coverage (without registry — pure indexer based) ──
@@ -320,6 +429,36 @@ export function getRecommendedActions(report: CurriculumAlignmentReport): string
   if (report.levelBoundaryIssues.length > 0) {
     actions.push(
       `Review ${report.levelBoundaryIssues.length} level boundary issue(s) affecting skill progression`,
+    )
+  }
+
+  const missingCompetencies = report.gaps.filter(g => g.type === 'missing-competency')
+  if (missingCompetencies.length > 0) {
+    const ids = [...new Set(missingCompetencies.map(g => g.competencyId!).filter(Boolean))]
+    actions.push(
+      `Define ${ids.length} missing competency link target(s): ${ids.join(', ')}`,
+    )
+  }
+
+  const uncoveredCompetencies = report.gaps.filter(g => g.type === 'uncovered-competency')
+  if (uncoveredCompetencies.length > 0) {
+    const ids = [...new Set(uncoveredCompetencies.map(g => g.competencyId!).filter(Boolean))]
+    actions.push(
+      `Author lesson coverage for ${ids.length} uncovered competence(s): ${ids.join(', ')}`,
+    )
+  }
+
+  const missingErrorModeling = report.gaps.filter(g => g.type === 'missing-error-modeling')
+  if (missingErrorModeling.length > 0) {
+    actions.push(
+      `Add learner error modeling metadata for ${missingErrorModeling.length} high-risk concept(s)`,
+    )
+  }
+
+  const spiralGaps = report.gaps.filter(g => g.type === 'spiral-gap')
+  if (spiralGaps.length > 0) {
+    actions.push(
+      `Add spiral reinforcement lessons for ${spiralGaps.length} level(s) with no cross-level revisitation`,
     )
   }
 

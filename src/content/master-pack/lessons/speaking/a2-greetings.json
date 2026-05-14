@@ -1,0 +1,106 @@
+{
+  "id": "a2-greetings",
+  "title": "Greetings",
+  "level": "A2",
+  "track": "speaking",
+  "estimatedMinutes": 24,
+  "tags": [
+    "a2",
+    "speaking",
+    "greetings"
+  ],
+  "concepts": [
+    "a2-greetings"
+  ],
+  "primaryCompetencyId": "a2-exchange-personal-information",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "clarification",
+  "resources": [
+    "bc-a2-speaking",
+    "voa-level1"
+  ],
+  "prerequisites": [],
+  "explanation": {
+    "english": "This lesson builds greetings so you can introduce yourself, talk about familiar facts, and exchange simple personal information. in daily life. Notice the pattern, compare it with common learner issues such as greetings form, greetings usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Greetings\" и используй её для цели \"Exchange Personal Information\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain greetings in a simple daily life conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-greetings-check-1",
+      "label": "I can explain the main idea behind greetings",
+      "required": true
+    },
+    {
+      "id": "a2-greetings-check-2",
+      "label": "I can use greetings to support exchange personal information",
+      "required": true
+    },
+    {
+      "id": "a2-greetings-check-3",
+      "label": "I can correct at least one common mistake related to greetings",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-greetings-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how greetings helps you with exchange personal information.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 2
+    },
+    {
+      "id": "a2-greetings-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 3
+    },
+    {
+      "id": "a2-greetings-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing greetings.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 2
+    }
+  ],
+  "productionTask": {
+    "id": "a2-greetings-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic daily life situation and show how greetings supports exchange personal information.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "greetings form",
+      "correction": "Use a clearer greetings form that matches the communicative goal.",
+      "explanation": "This lesson treats greetings form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "greetings usage",
+      "correction": "Use a clearer greetings form that matches the communicative goal.",
+      "explanation": "This lesson treats greetings usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

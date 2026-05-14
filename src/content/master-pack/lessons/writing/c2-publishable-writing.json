@@ -1,0 +1,109 @@
+{
+  "id": "c2-publishable-writing",
+  "title": "Publishable Writing",
+  "level": "C2",
+  "track": "writing",
+  "estimatedMinutes": 45,
+  "tags": [
+    "c2",
+    "writing",
+    "publishable-writing"
+  ],
+  "concepts": [
+    "c2-publishable-writing"
+  ],
+  "primaryCompetencyId": "c2-produce-publishable-polished-output",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-writing",
+    "bc-c1-opinion-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "c2-rhetorical-devices"
+  ],
+  "explanation": {
+    "english": "This lesson builds publishable writing so you can produce polished, publishable output with register control and rhetorical effect. in work. Notice the pattern, compare it with common learner issues such as publishable writing form, publishable writing usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of publishable writing in a work context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-publishable-writing-check-1",
+      "label": "I can explain the main idea behind publishable writing",
+      "required": true
+    },
+    {
+      "id": "c2-publishable-writing-check-2",
+      "label": "I can use publishable writing to support produce publishable polished output",
+      "required": true
+    },
+    {
+      "id": "c2-publishable-writing-check-3",
+      "label": "I can correct at least one common mistake related to publishable writing",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-publishable-writing-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use publishable writing in a clear produce publishable polished output task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-publishable-writing-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 9
+    },
+    {
+      "id": "c2-publishable-writing-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common publishable writing mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 9
+    }
+  ],
+  "productionTask": {
+    "id": "c2-publishable-writing-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic work situation and show how publishable writing supports produce publishable polished output.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "publishable writing form",
+      "correction": "Use a clearer publishable writing form that matches the communicative goal.",
+      "explanation": "This lesson treats publishable writing form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "publishable writing usage",
+      "correction": "Use a clearer publishable writing form that matches the communicative goal.",
+      "explanation": "This lesson treats publishable writing usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

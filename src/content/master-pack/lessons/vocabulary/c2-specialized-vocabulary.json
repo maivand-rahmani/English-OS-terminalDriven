@@ -1,0 +1,98 @@
+{
+  "id": "c2-specialized-vocabulary",
+  "title": "Specialized Vocabulary",
+  "level": "C2",
+  "track": "vocabulary",
+  "estimatedMinutes": 45,
+  "tags": [
+    "c2",
+    "vocabulary",
+    "specialized-vocabulary"
+  ],
+  "concepts": [
+    "c2-specialized-vocabulary"
+  ],
+  "primaryCompetencyId": "c2-perform-high-precision-rhetoric",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-reading",
+    "bc-b2-c1-stories",
+    "bc-c1-state-world"
+  ],
+  "prerequisites": [
+    "c2-nuanced-conditionals"
+  ],
+  "explanation": {
+    "english": "This lesson builds specialized vocabulary so you can use rhetorical control, stylistic variation, and precision across demanding contexts. in presentations. Notice the pattern, compare it with common learner issues such as specialized vocabulary form, specialized vocabulary usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "The key words in specialized vocabulary become easier to remember when they appear in a familiar presentations situation.",
+      "note": "Connect words to situation."
+    },
+    {
+      "english": "Use the new expression in a short sentence before trying a longer one.",
+      "note": "Move from controlled to freer use."
+    },
+    {
+      "english": "Choose words that sound natural together instead of translating each item separately.",
+      "note": "Focus on collocation."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-specialized-vocabulary-check-1",
+      "label": "I can explain the main idea behind specialized vocabulary",
+      "required": true
+    },
+    {
+      "id": "c2-specialized-vocabulary-check-2",
+      "label": "I can use specialized vocabulary to support perform high precision rhetoric",
+      "required": true
+    },
+    {
+      "id": "c2-specialized-vocabulary-check-3",
+      "label": "I can correct at least one common mistake related to specialized vocabulary",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-specialized-vocabulary-mc",
+      "type": "multiple-choice",
+      "prompt": "Choose the best learning goal for specialized vocabulary: isolated memorisation, contextual use, or avoiding all repetition.",
+      "answer": "contextual use",
+      "explanation": "Vocabulary grows faster when tied to meaningful context.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-specialized-vocabulary-translate",
+      "type": "translate",
+      "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
+      "answer": "Open response",
+      "explanation": "Translate meaning, not word-by-word form.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-specialized-vocabulary-free",
+      "type": "free-answer",
+      "prompt": "Write one collocation or fixed phrase that belongs with specialized vocabulary.",
+      "explanation": "Store words in chunks, not alone.",
+      "difficulty": 10
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "specialized vocabulary form",
+      "correction": "Use a clearer specialized vocabulary form that matches the communicative goal.",
+      "explanation": "This lesson treats specialized vocabulary form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "specialized vocabulary usage",
+      "correction": "Use a clearer specialized vocabulary form that matches the communicative goal.",
+      "explanation": "This lesson treats specialized vocabulary usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

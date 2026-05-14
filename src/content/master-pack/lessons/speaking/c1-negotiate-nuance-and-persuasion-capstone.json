@@ -1,0 +1,114 @@
+{
+  "id": "c1-negotiate-nuance-and-persuasion-capstone",
+  "title": "Negotiate Nuance And Persuasion Capstone",
+  "level": "C1",
+  "track": "speaking",
+  "estimatedMinutes": 35,
+  "tags": [
+    "c1",
+    "speaking",
+    "capstone",
+    "meetings",
+    "work",
+    "presentations"
+  ],
+  "concepts": [
+    "c1-persuasion-techniques",
+    "c1-nuance-certainty",
+    "c1-fronting-emphasis",
+    "b2-cohesive-devices"
+  ],
+  "primaryCompetencyId": "c1-negotiate-nuance-and-persuasion",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-advice",
+    "bc-b2-speaking",
+    "bc-b2-persuading"
+  ],
+  "prerequisites": [
+    "b2-manage-discussion-and-argument-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates negotiate nuance and persuasion across persuasion techniques, nuance certainty, fronting emphasis, cohesive devices. The goal is to perform the competency in a realistic meetings setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain persuasion techniques in a simple meetings conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-negotiate-nuance-and-persuasion-capstone-check-1",
+      "label": "I can complete a realistic negotiate nuance and persuasion task",
+      "required": true
+    },
+    {
+      "id": "c1-negotiate-nuance-and-persuasion-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "c1-negotiate-nuance-and-persuasion-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-persuasion-techniques-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how persuasion techniques helps you with negotiate nuance and persuasion.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 7
+    },
+    {
+      "id": "c1-persuasion-techniques-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 8
+    },
+    {
+      "id": "c1-persuasion-techniques-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing persuasion techniques.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 7
+    }
+  ],
+  "productionTask": {
+    "id": "c1-negotiate-nuance-and-persuasion-capstone-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic meetings situation and show how persuasion techniques supports negotiate nuance and persuasion.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "persuasion techniques form",
+      "correction": "Use a clearer performance strategy for negotiate nuance and persuasion.",
+      "explanation": "This capstone revisits persuasion techniques form as part of whole-task performance."
+    },
+    {
+      "pattern": "persuasion techniques usage",
+      "correction": "Use a clearer performance strategy for negotiate nuance and persuasion.",
+      "explanation": "This capstone revisits persuasion techniques usage as part of whole-task performance."
+    }
+  ]
+}

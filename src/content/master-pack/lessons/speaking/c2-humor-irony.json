@@ -1,0 +1,107 @@
+{
+  "id": "c2-humor-irony",
+  "title": "Humor Irony",
+  "level": "C2",
+  "track": "speaking",
+  "estimatedMinutes": 45,
+  "tags": [
+    "c2",
+    "speaking",
+    "humor-irony"
+  ],
+  "concepts": [
+    "c2-humor-irony"
+  ],
+  "primaryCompetencyId": "c2-perform-high-precision-rhetoric",
+  "supportingCompetencyIds": [],
+  "contextDomain": "presentations",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-advice",
+    "bc-b2-speaking"
+  ],
+  "prerequisites": [
+    "c2-publishable-writing"
+  ],
+  "explanation": {
+    "english": "This lesson builds humor irony so you can use rhetorical control, stylistic variation, and precision across demanding contexts. in presentations. Notice the pattern, compare it with common learner issues such as humor irony form, humor irony usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain humor irony in a simple presentations conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-humor-irony-check-1",
+      "label": "I can explain the main idea behind humor irony",
+      "required": true
+    },
+    {
+      "id": "c2-humor-irony-check-2",
+      "label": "I can use humor irony to support perform high precision rhetoric",
+      "required": true
+    },
+    {
+      "id": "c2-humor-irony-check-3",
+      "label": "I can correct at least one common mistake related to humor irony",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-humor-irony-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how humor irony helps you with perform high precision rhetoric.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-humor-irony-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-humor-irony-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing humor irony.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 10
+    }
+  ],
+  "productionTask": {
+    "id": "c2-humor-irony-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic presentations situation and show how humor irony supports perform high precision rhetoric.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "humor irony form",
+      "correction": "Use a clearer humor irony form that matches the communicative goal.",
+      "explanation": "This lesson treats humor irony form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "humor irony usage",
+      "correction": "Use a clearer humor irony form that matches the communicative goal.",
+      "explanation": "This lesson treats humor irony usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

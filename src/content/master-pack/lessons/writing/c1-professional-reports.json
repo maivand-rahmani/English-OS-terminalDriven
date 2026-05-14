@@ -1,0 +1,109 @@
+{
+  "id": "c1-professional-reports",
+  "title": "Professional Reports",
+  "level": "C1",
+  "track": "writing",
+  "estimatedMinutes": 36,
+  "tags": [
+    "c1",
+    "writing",
+    "professional-reports"
+  ],
+  "concepts": [
+    "c1-professional-reports"
+  ],
+  "primaryCompetencyId": "c1-produce-professional-and-academic-genre",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-c1-writing",
+    "bc-c1-opinion-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "c1-academic-essays"
+  ],
+  "explanation": {
+    "english": "This lesson builds professional reports so you can produce professional and academic texts with clear structure and precision. in work. Notice the pattern, compare it with common learner issues such as professional reports form, professional reports usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of professional reports in a work context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-professional-reports-check-1",
+      "label": "I can explain the main idea behind professional reports",
+      "required": true
+    },
+    {
+      "id": "c1-professional-reports-check-2",
+      "label": "I can use professional reports to support produce professional and academic genre",
+      "required": true
+    },
+    {
+      "id": "c1-professional-reports-check-3",
+      "label": "I can correct at least one common mistake related to professional reports",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-professional-reports-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use professional reports in a clear produce professional and academic genre task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 7
+    },
+    {
+      "id": "c1-professional-reports-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 6
+    },
+    {
+      "id": "c1-professional-reports-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common professional reports mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 6
+    }
+  ],
+  "productionTask": {
+    "id": "c1-professional-reports-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic work situation and show how professional reports supports produce professional and academic genre.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "professional reports form",
+      "correction": "Use a clearer professional reports form that matches the communicative goal.",
+      "explanation": "This lesson treats professional reports form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "professional reports usage",
+      "correction": "Use a clearer professional reports form that matches the communicative goal.",
+      "explanation": "This lesson treats professional reports usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

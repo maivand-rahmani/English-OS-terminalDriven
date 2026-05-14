@@ -1,0 +1,112 @@
+{
+  "id": "a2-write-simple-practical-messages-capstone",
+  "title": "Write Simple Practical Messages Capstone",
+  "level": "A2",
+  "track": "writing",
+  "estimatedMinutes": 35,
+  "tags": [
+    "a2",
+    "writing",
+    "capstone",
+    "daily-life",
+    "education"
+  ],
+  "concepts": [
+    "a2-basic-adjectives",
+    "a2-prepositions-place",
+    "a2-questions-wh"
+  ],
+  "primaryCompetencyId": "a2-write-simple-practical-messages",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-a2-writing",
+    "bc-a2-profile-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [],
+  "explanation": {
+    "english": "This capstone lesson integrates write simple practical messages across basic adjectives, prepositions place, questions wh. The goal is to perform the competency in a realistic daily life setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Basic Adjectives\" и используй её для цели \"Write Simple Practical Messages\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of basic adjectives in a daily life context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-write-simple-practical-messages-capstone-check-1",
+      "label": "I can complete a realistic write simple practical messages task",
+      "required": true
+    },
+    {
+      "id": "a2-write-simple-practical-messages-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "a2-write-simple-practical-messages-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-basic-adjectives-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use basic adjectives in a clear write simple practical messages task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 7
+    },
+    {
+      "id": "a2-basic-adjectives-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 6
+    },
+    {
+      "id": "a2-basic-adjectives-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common basic adjectives mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 6
+    }
+  ],
+  "productionTask": {
+    "id": "a2-write-simple-practical-messages-capstone-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic daily life situation and show how basic adjectives supports write simple practical messages.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "basic adjectives form",
+      "correction": "Use a clearer performance strategy for write simple practical messages.",
+      "explanation": "This capstone revisits basic adjectives form as part of whole-task performance."
+    },
+    {
+      "pattern": "basic adjectives usage",
+      "correction": "Use a clearer performance strategy for write simple practical messages.",
+      "explanation": "This capstone revisits basic adjectives usage as part of whole-task performance."
+    }
+  ]
+}

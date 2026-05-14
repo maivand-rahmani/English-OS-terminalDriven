@@ -1,0 +1,113 @@
+{
+  "id": "b1-narrate-experiences-and-plans-capstone",
+  "title": "Narrate Experiences And Plans Capstone",
+  "level": "B1",
+  "track": "speaking",
+  "estimatedMinutes": 35,
+  "tags": [
+    "b1",
+    "speaking",
+    "capstone",
+    "travel",
+    "social-life"
+  ],
+  "concepts": [
+    "b1-present-perfect",
+    "b1-past-continuous",
+    "b1-future-will",
+    "a2-questions-wh"
+  ],
+  "primaryCompetencyId": "b1-narrate-experiences-and-plans",
+  "supportingCompetencyIds": [],
+  "contextDomain": "travel",
+  "cognitiveOperation": "narration",
+  "resources": [
+    "bc-b1-speaking",
+    "bc-b1-agreeing-pdf"
+  ],
+  "prerequisites": [
+    "a2-exchange-personal-information-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates narrate experiences and plans across present perfect, past continuous, future will, questions wh. The goal is to perform the competency in a realistic travel setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Present Perfect\" и используй её для цели \"Narrate Experiences And Plans\". Сначала замечай форму, затем применяй её в контексте travel."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain present perfect in a simple travel conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-narrate-experiences-and-plans-capstone-check-1",
+      "label": "I can complete a realistic narrate experiences and plans task",
+      "required": true
+    },
+    {
+      "id": "b1-narrate-experiences-and-plans-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b1-narrate-experiences-and-plans-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-present-perfect-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how present perfect helps you with narrate experiences and plans.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 3
+    },
+    {
+      "id": "b1-present-perfect-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 4
+    },
+    {
+      "id": "b1-present-perfect-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing present perfect.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 3
+    }
+  ],
+  "productionTask": {
+    "id": "b1-narrate-experiences-and-plans-capstone-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic travel situation and show how present perfect supports narrate experiences and plans.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "present perfect form",
+      "correction": "Use a clearer performance strategy for narrate experiences and plans.",
+      "explanation": "This capstone revisits present perfect form as part of whole-task performance."
+    },
+    {
+      "pattern": "present perfect usage",
+      "correction": "Use a clearer performance strategy for narrate experiences and plans.",
+      "explanation": "This capstone revisits present perfect usage as part of whole-task performance."
+    }
+  ]
+}

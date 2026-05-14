@@ -152,6 +152,31 @@ export function validatePack(packPath: string): ValidationResult {
           message: `Lesson track "${lesson.track}" is not declared in manifest tracks`,
         })
       }
+
+      if (!lesson.primaryCompetencyId) {
+        warnings.push({
+          file,
+          message: 'Lesson is missing primaryCompetencyId for adaptive curriculum linking',
+        })
+      }
+      if (!lesson.cognitiveOperation) {
+        warnings.push({
+          file,
+          message: 'Lesson is missing cognitiveOperation for adaptive curriculum linking',
+        })
+      }
+      if (!lesson.contextDomain) {
+        warnings.push({
+          file,
+          message: 'Lesson is missing contextDomain for adaptive curriculum linking',
+        })
+      }
+      if (lesson.track === 'listening' && !lesson.inputComplexity) {
+        warnings.push({
+          file,
+          message: 'Listening lesson is missing inputComplexity metadata',
+        })
+      }
     }
   }
 

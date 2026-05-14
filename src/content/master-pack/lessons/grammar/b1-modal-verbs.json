@@ -1,0 +1,99 @@
+{
+  "id": "b1-modal-verbs",
+  "title": "Modal Verbs",
+  "level": "B1",
+  "track": "grammar",
+  "estimatedMinutes": 27,
+  "tags": [
+    "b1",
+    "grammar",
+    "modal-verbs"
+  ],
+  "concepts": [
+    "b1-modal-verbs"
+  ],
+  "primaryCompetencyId": "b1-express-opinions-and-conditions",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b1-b2-grammar",
+    "voa-modals"
+  ],
+  "prerequisites": [
+    "b1-reported-speech-intro"
+  ],
+  "explanation": {
+    "english": "This lesson builds modal verbs so you can express opinions, preferences, and likely outcomes with supporting reasons. in work. Notice the pattern, compare it with common learner issues such as modal verbs form, modal verbs usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Modal Verbs\" и используй её для цели \"Express Opinions And Conditions\". Сначала замечай форму, затем применяй её в контексте work."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of modal verbs in a practical work situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-modal-verbs-check-1",
+      "label": "I can explain the main idea behind modal verbs",
+      "required": true
+    },
+    {
+      "id": "b1-modal-verbs-check-2",
+      "label": "I can use modal verbs to support express opinions and conditions",
+      "required": true
+    },
+    {
+      "id": "b1-modal-verbs-check-3",
+      "label": "I can correct at least one common mistake related to modal verbs",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-modal-verbs-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits modal verbs: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 3
+    },
+    {
+      "id": "b1-modal-verbs-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 4
+    },
+    {
+      "id": "b1-modal-verbs-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 3
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "modal verbs form",
+      "correction": "Use a clearer modal verbs form that matches the communicative goal.",
+      "explanation": "This lesson treats modal verbs form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "modal verbs usage",
+      "correction": "Use a clearer modal verbs form that matches the communicative goal.",
+      "explanation": "This lesson treats modal verbs usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

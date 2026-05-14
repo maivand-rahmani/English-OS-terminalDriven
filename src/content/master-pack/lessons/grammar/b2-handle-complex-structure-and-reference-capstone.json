@@ -1,0 +1,102 @@
+{
+  "id": "b2-handle-complex-structure-and-reference-capstone",
+  "title": "Handle Complex Structure And Reference Capstone",
+  "level": "B2",
+  "track": "grammar",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b2",
+    "grammar",
+    "capstone",
+    "work",
+    "education"
+  ],
+  "concepts": [
+    "b2-second-conditional",
+    "b2-third-conditional",
+    "b2-relative-clauses",
+    "b1-modal-verbs"
+  ],
+  "primaryCompetencyId": "b2-handle-complex-structure-and-reference",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "comparison",
+  "resources": [
+    "bc-b1-b2-grammar"
+  ],
+  "prerequisites": [
+    "b1-narrate-experiences-and-plans-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates handle complex structure and reference across second conditional, third conditional, relative clauses, modal verbs. The goal is to perform the competency in a realistic work setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of second conditional in a practical work situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-handle-complex-structure-and-reference-capstone-check-1",
+      "label": "I can complete a realistic handle complex structure and reference task",
+      "required": true
+    },
+    {
+      "id": "b2-handle-complex-structure-and-reference-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b2-handle-complex-structure-and-reference-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-second-conditional-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits second conditional: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 4
+    },
+    {
+      "id": "b2-second-conditional-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 5
+    },
+    {
+      "id": "b2-second-conditional-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 4
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "second conditional form",
+      "correction": "Use a clearer performance strategy for handle complex structure and reference.",
+      "explanation": "This capstone revisits second conditional form as part of whole-task performance."
+    },
+    {
+      "pattern": "second conditional usage",
+      "correction": "Use a clearer performance strategy for handle complex structure and reference.",
+      "explanation": "This capstone revisits second conditional usage as part of whole-task performance."
+    }
+  ]
+}

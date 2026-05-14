@@ -1,0 +1,109 @@
+{
+  "id": "c1-academic-essays",
+  "title": "Academic Essays",
+  "level": "C1",
+  "track": "writing",
+  "estimatedMinutes": 33,
+  "tags": [
+    "c1",
+    "writing",
+    "academic-essays"
+  ],
+  "concepts": [
+    "c1-academic-essays"
+  ],
+  "primaryCompetencyId": "c1-produce-professional-and-academic-genre",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "summarization",
+  "resources": [
+    "bc-c1-writing",
+    "bc-c1-opinion-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "c1-advanced-passive"
+  ],
+  "explanation": {
+    "english": "This lesson builds academic essays so you can produce professional and academic texts with clear structure and precision. in work. Notice the pattern, compare it with common learner issues such as academic essays form, academic essays usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of academic essays in a work context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-academic-essays-check-1",
+      "label": "I can explain the main idea behind academic essays",
+      "required": true
+    },
+    {
+      "id": "c1-academic-essays-check-2",
+      "label": "I can use academic essays to support produce professional and academic genre",
+      "required": true
+    },
+    {
+      "id": "c1-academic-essays-check-3",
+      "label": "I can correct at least one common mistake related to academic essays",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-academic-essays-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use academic essays in a clear produce professional and academic genre task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 6
+    },
+    {
+      "id": "c1-academic-essays-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 5
+    },
+    {
+      "id": "c1-academic-essays-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common academic essays mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 5
+    }
+  ],
+  "productionTask": {
+    "id": "c1-academic-essays-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic work situation and show how academic essays supports produce professional and academic genre.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "academic essays form",
+      "correction": "Use a clearer academic essays form that matches the communicative goal.",
+      "explanation": "This lesson treats academic essays form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "academic essays usage",
+      "correction": "Use a clearer academic essays form that matches the communicative goal.",
+      "explanation": "This lesson treats academic essays usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

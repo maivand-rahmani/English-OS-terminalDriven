@@ -1,0 +1,109 @@
+{
+  "id": "b1-opinion-expressions",
+  "title": "Opinion Expressions",
+  "level": "B1",
+  "track": "speaking",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b1",
+    "speaking",
+    "opinion-expressions"
+  ],
+  "concepts": [
+    "b1-opinion-expressions"
+  ],
+  "primaryCompetencyId": "b1-narrate-experiences-and-plans",
+  "supportingCompetencyIds": [],
+  "contextDomain": "travel",
+  "cognitiveOperation": "narration",
+  "resources": [
+    "bc-b1-speaking",
+    "bc-b1-agreeing-pdf",
+    "bc-b2-persuading"
+  ],
+  "prerequisites": [
+    "b1-travel-vocabulary"
+  ],
+  "explanation": {
+    "english": "This lesson builds opinion expressions so you can describe experiences, plans, and events in connected language. in travel. Notice the pattern, compare it with common learner issues such as opinion expressions form, opinion expressions usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Opinion Expressions\" и используй её для цели \"Narrate Experiences And Plans\". Сначала замечай форму, затем применяй её в контексте travel."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain opinion expressions in a simple travel conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-opinion-expressions-check-1",
+      "label": "I can explain the main idea behind opinion expressions",
+      "required": true
+    },
+    {
+      "id": "b1-opinion-expressions-check-2",
+      "label": "I can use opinion expressions to support narrate experiences and plans",
+      "required": true
+    },
+    {
+      "id": "b1-opinion-expressions-check-3",
+      "label": "I can correct at least one common mistake related to opinion expressions",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-opinion-expressions-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how opinion expressions helps you with narrate experiences and plans.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 4
+    },
+    {
+      "id": "b1-opinion-expressions-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 5
+    },
+    {
+      "id": "b1-opinion-expressions-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing opinion expressions.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 4
+    }
+  ],
+  "productionTask": {
+    "id": "b1-opinion-expressions-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic travel situation and show how opinion expressions supports narrate experiences and plans.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "opinion expressions form",
+      "correction": "Use a clearer opinion expressions form that matches the communicative goal.",
+      "explanation": "This lesson treats opinion expressions form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "opinion expressions usage",
+      "correction": "Use a clearer opinion expressions form that matches the communicative goal.",
+      "explanation": "This lesson treats opinion expressions usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

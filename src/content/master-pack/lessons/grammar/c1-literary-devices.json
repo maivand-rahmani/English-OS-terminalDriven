@@ -1,0 +1,98 @@
+{
+  "id": "c1-literary-devices",
+  "title": "Literary Devices",
+  "level": "C1",
+  "track": "grammar",
+  "estimatedMinutes": 45,
+  "tags": [
+    "c1",
+    "grammar",
+    "literary-devices"
+  ],
+  "concepts": [
+    "c1-literary-devices"
+  ],
+  "primaryCompetencyId": "c1-control-advanced-grammar-and-style",
+  "supportingCompetencyIds": [],
+  "contextDomain": "education",
+  "cognitiveOperation": "abstraction",
+  "resources": [
+    "bc-c1-grammar",
+    "bc-b2-c1-stories"
+  ],
+  "prerequisites": [
+    "c1-nuance-certainty"
+  ],
+  "explanation": {
+    "english": "This lesson builds literary devices so you can use advanced grammatical and stylistic patterns for precision and emphasis. in education. Notice the pattern, compare it with common learner issues such as literary devices form, literary devices usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of literary devices in a practical education situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1-literary-devices-check-1",
+      "label": "I can explain the main idea behind literary devices",
+      "required": true
+    },
+    {
+      "id": "c1-literary-devices-check-2",
+      "label": "I can use literary devices to support control advanced grammar and style",
+      "required": true
+    },
+    {
+      "id": "c1-literary-devices-check-3",
+      "label": "I can correct at least one common mistake related to literary devices",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c1-literary-devices-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits literary devices: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 9
+    },
+    {
+      "id": "c1-literary-devices-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 10
+    },
+    {
+      "id": "c1-literary-devices-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 9
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "literary devices form",
+      "correction": "Use a clearer literary devices form that matches the communicative goal.",
+      "explanation": "This lesson treats literary devices form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "literary devices usage",
+      "correction": "Use a clearer literary devices form that matches the communicative goal.",
+      "explanation": "This lesson treats literary devices usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

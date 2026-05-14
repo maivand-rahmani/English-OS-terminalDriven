@@ -56,5 +56,29 @@ export function defaultProgress(): Progress {
     completedTopics: [],
     lessonChecklistState: {},
     scoreEvents: [],
+    adaptiveState: {
+      conceptMastery: {},
+      competencyMastery: {},
+      errorBurden: {},
+      inputComplexityTolerance: {
+        grammar: { lexicalDensity: 0.15, speechRateWpm: 0, discourseComplexity: 0.1, syntacticComplexity: 0.1 },
+        vocabulary: { lexicalDensity: 0.15, speechRateWpm: 0, discourseComplexity: 0.1, syntacticComplexity: 0.1 },
+        listening: { lexicalDensity: 0.15, speechRateWpm: 90, discourseComplexity: 0.1, syntacticComplexity: 0.1 },
+        speaking: { lexicalDensity: 0.15, speechRateWpm: 90, discourseComplexity: 0.1, syntacticComplexity: 0.1 },
+        writing: { lexicalDensity: 0.15, speechRateWpm: 0, discourseComplexity: 0.1, syntacticComplexity: 0.1 },
+      },
+      contextExposure: {
+        travel: { exposures: 0, lastSeenAt: null },
+        work: { exposures: 0, lastSeenAt: null },
+        meetings: { exposures: 0, lastSeenAt: null },
+        programming: { exposures: 0, lastSeenAt: null },
+        presentations: { exposures: 0, lastSeenAt: null },
+        'social-life': { exposures: 0, lastSeenAt: null },
+        education: { exposures: 0, lastSeenAt: null },
+        media: { exposures: 0, lastSeenAt: null },
+        'problem-solving': { exposures: 0, lastSeenAt: null },
+        'daily-life': { exposures: 0, lastSeenAt: null },
+      },
+    },
   }
 }

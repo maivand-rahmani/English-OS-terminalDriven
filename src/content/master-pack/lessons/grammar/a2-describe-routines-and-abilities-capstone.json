@@ -1,0 +1,99 @@
+{
+  "id": "a2-describe-routines-and-abilities-capstone",
+  "title": "Describe Routines And Abilities Capstone",
+  "level": "A2",
+  "track": "grammar",
+  "estimatedMinutes": 30,
+  "tags": [
+    "a2",
+    "grammar",
+    "capstone",
+    "daily-life"
+  ],
+  "concepts": [
+    "a2-present-simple",
+    "a2-daily-routines",
+    "a2-modal-can"
+  ],
+  "primaryCompetencyId": "a2-describe-routines-and-abilities",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "explanation",
+  "resources": [
+    "bc-a2-grammar"
+  ],
+  "prerequisites": [],
+  "explanation": {
+    "english": "This capstone lesson integrates describe routines and abilities across present simple, daily routines, modal can. The goal is to perform the competency in a realistic daily life setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"Present Simple\" и используй её для цели \"Describe Routines And Abilities\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of present simple in a practical daily life situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-describe-routines-and-abilities-capstone-check-1",
+      "label": "I can complete a realistic describe routines and abilities task",
+      "required": true
+    },
+    {
+      "id": "a2-describe-routines-and-abilities-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "a2-describe-routines-and-abilities-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-present-simple-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits present simple: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 3
+    },
+    {
+      "id": "a2-present-simple-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 4
+    },
+    {
+      "id": "a2-present-simple-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 3
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "present simple form",
+      "correction": "Use a clearer performance strategy for describe routines and abilities.",
+      "explanation": "This capstone revisits present simple form as part of whole-task performance."
+    },
+    {
+      "pattern": "present simple usage",
+      "correction": "Use a clearer performance strategy for describe routines and abilities.",
+      "explanation": "This capstone revisits present simple usage as part of whole-task performance."
+    }
+  ]
+}

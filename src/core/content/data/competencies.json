@@ -1,0 +1,476 @@
+[
+  {
+    "id": "a2-exchange-personal-information",
+    "name": "Exchange Personal Information",
+    "description": "Introduce yourself, talk about familiar facts, and exchange simple personal information.",
+    "level": "A2",
+    "track": "speaking",
+    "prerequisites": [],
+    "cognitiveOperations": [
+      "clarification",
+      "narration"
+    ],
+    "contextDomains": [
+      "daily-life",
+      "social-life"
+    ],
+    "supportingConcepts": [
+      "a2-greetings",
+      "a2-questions-wh"
+    ]
+  },
+  {
+    "id": "a2-describe-routines-and-abilities",
+    "name": "Describe Routines And Abilities",
+    "description": "Describe everyday routines, habits, and simple abilities with familiar language.",
+    "level": "A2",
+    "track": "grammar",
+    "prerequisites": [],
+    "cognitiveOperations": [
+      "explanation",
+      "narration"
+    ],
+    "contextDomains": [
+      "daily-life"
+    ],
+    "supportingConcepts": [
+      "a2-present-simple",
+      "a2-daily-routines",
+      "a2-modal-can"
+    ]
+  },
+  {
+    "id": "a2-understand-clear-everyday-input",
+    "name": "Understand Clear Everyday Input",
+    "description": "Follow slow, clear everyday input and extract key practical information.",
+    "level": "A2",
+    "track": "listening",
+    "prerequisites": [],
+    "cognitiveOperations": [
+      "inference",
+      "clarification"
+    ],
+    "contextDomains": [
+      "daily-life",
+      "travel"
+    ],
+    "supportingConcepts": [
+      "a2-greetings",
+      "a2-daily-routines",
+      "a2-food-drink"
+    ]
+  },
+  {
+    "id": "a2-write-simple-practical-messages",
+    "name": "Write Simple Practical Messages",
+    "description": "Write short practical messages and simple descriptions on familiar topics.",
+    "level": "A2",
+    "track": "writing",
+    "prerequisites": [],
+    "cognitiveOperations": [
+      "summarization",
+      "explanation"
+    ],
+    "contextDomains": [
+      "daily-life",
+      "education"
+    ],
+    "supportingConcepts": [
+      "a2-basic-adjectives",
+      "a2-prepositions-place",
+      "a2-questions-wh"
+    ]
+  },
+  {
+    "id": "b1-narrate-experiences-and-plans",
+    "name": "Narrate Experiences And Plans",
+    "description": "Describe experiences, plans, and events in connected language.",
+    "level": "B1",
+    "track": "speaking",
+    "prerequisites": [
+      "a2-exchange-personal-information"
+    ],
+    "cognitiveOperations": [
+      "narration",
+      "comparison"
+    ],
+    "contextDomains": [
+      "travel",
+      "social-life"
+    ],
+    "supportingConcepts": [
+      "b1-present-perfect",
+      "b1-past-continuous",
+      "b1-future-will"
+    ]
+  },
+  {
+    "id": "b1-express-opinions-and-conditions",
+    "name": "Express Opinions And Conditions",
+    "description": "Express opinions, preferences, and likely outcomes with supporting reasons.",
+    "level": "B1",
+    "track": "grammar",
+    "prerequisites": [
+      "a2-describe-routines-and-abilities"
+    ],
+    "cognitiveOperations": [
+      "evaluation",
+      "explanation"
+    ],
+    "contextDomains": [
+      "work",
+      "daily-life"
+    ],
+    "supportingConcepts": [
+      "b1-first-conditional",
+      "b1-opinion-expressions",
+      "b1-modal-verbs"
+    ]
+  },
+  {
+    "id": "b1-follow-standard-familiar-input",
+    "name": "Follow Standard Familiar Input",
+    "description": "Follow clear standard input on familiar topics and extract relevant details.",
+    "level": "B1",
+    "track": "listening",
+    "prerequisites": [
+      "a2-understand-clear-everyday-input"
+    ],
+    "cognitiveOperations": [
+      "inference",
+      "summarization"
+    ],
+    "contextDomains": [
+      "travel",
+      "media",
+      "work"
+    ],
+    "supportingConcepts": [
+      "b1-travel-vocabulary",
+      "b1-phrasal-verbs-common",
+      "b1-time-clauses"
+    ]
+  },
+  {
+    "id": "b1-write-connected-personal-texts",
+    "name": "Write Connected Personal Texts",
+    "description": "Write connected paragraphs and practical messages with basic cohesion.",
+    "level": "B1",
+    "track": "writing",
+    "prerequisites": [
+      "a2-write-simple-practical-messages"
+    ],
+    "cognitiveOperations": [
+      "summarization",
+      "explanation"
+    ],
+    "contextDomains": [
+      "work",
+      "travel",
+      "education"
+    ],
+    "supportingConcepts": [
+      "b1-comparatives",
+      "b1-reported-speech-intro"
+    ]
+  },
+  {
+    "id": "b2-manage-discussion-and-argument",
+    "name": "Manage Discussion And Argument",
+    "description": "Sustain discussion, compare options, and argue a position with support.",
+    "level": "B2",
+    "track": "speaking",
+    "prerequisites": [
+      "b1-express-opinions-and-conditions"
+    ],
+    "cognitiveOperations": [
+      "evaluation",
+      "persuasion",
+      "comparison"
+    ],
+    "contextDomains": [
+      "meetings",
+      "work",
+      "presentations"
+    ],
+    "supportingConcepts": [
+      "b2-discussion-strategies",
+      "b2-argument-essays",
+      "b2-formal-register"
+    ]
+  },
+  {
+    "id": "b2-handle-complex-structure-and-reference",
+    "name": "Handle Complex Structure And Reference",
+    "description": "Control complex structures and reference across longer spoken and written texts.",
+    "level": "B2",
+    "track": "grammar",
+    "prerequisites": [
+      "b1-narrate-experiences-and-plans"
+    ],
+    "cognitiveOperations": [
+      "comparison",
+      "explanation"
+    ],
+    "contextDomains": [
+      "work",
+      "education"
+    ],
+    "supportingConcepts": [
+      "b2-second-conditional",
+      "b2-third-conditional",
+      "b2-relative-clauses",
+      "b2-reported-speech"
+    ]
+  },
+  {
+    "id": "b2-process-dense-authentic-input",
+    "name": "Process Dense Authentic Input",
+    "description": "Understand denser authentic input and track discourse development.",
+    "level": "B2",
+    "track": "listening",
+    "prerequisites": [
+      "b1-follow-standard-familiar-input"
+    ],
+    "cognitiveOperations": [
+      "inference",
+      "summarization",
+      "evaluation"
+    ],
+    "contextDomains": [
+      "media",
+      "presentations",
+      "meetings"
+    ],
+    "supportingConcepts": [
+      "b2-collocations",
+      "b2-idioms",
+      "b2-cohesive-devices"
+    ]
+  },
+  {
+    "id": "b2-deliver-structured-formal-output",
+    "name": "Deliver Structured Formal Output",
+    "description": "Produce structured formal presentations, essays, and explanations.",
+    "level": "B2",
+    "track": "writing",
+    "prerequisites": [
+      "b1-write-connected-personal-texts"
+    ],
+    "cognitiveOperations": [
+      "summarization",
+      "persuasion",
+      "explanation"
+    ],
+    "contextDomains": [
+      "presentations",
+      "education",
+      "work"
+    ],
+    "supportingConcepts": [
+      "b2-presentation-skills",
+      "b2-passive-voice",
+      "b2-formal-register"
+    ]
+  },
+  {
+    "id": "c1-negotiate-nuance-and-persuasion",
+    "name": "Negotiate Nuance And Persuasion",
+    "description": "Express nuanced stances, persuade diplomatically, and manage subtle disagreement.",
+    "level": "C1",
+    "track": "speaking",
+    "prerequisites": [
+      "b2-manage-discussion-and-argument"
+    ],
+    "cognitiveOperations": [
+      "persuasion",
+      "negotiation",
+      "evaluation"
+    ],
+    "contextDomains": [
+      "meetings",
+      "work",
+      "presentations"
+    ],
+    "supportingConcepts": [
+      "c1-persuasion-techniques",
+      "c1-nuance-certainty",
+      "c1-fronting-emphasis"
+    ]
+  },
+  {
+    "id": "c1-control-advanced-grammar-and-style",
+    "name": "Control Advanced Grammar And Style",
+    "description": "Use advanced grammatical and stylistic patterns for precision and emphasis.",
+    "level": "C1",
+    "track": "grammar",
+    "prerequisites": [
+      "b2-handle-complex-structure-and-reference"
+    ],
+    "cognitiveOperations": [
+      "abstraction",
+      "explanation",
+      "evaluation"
+    ],
+    "contextDomains": [
+      "education",
+      "work"
+    ],
+    "supportingConcepts": [
+      "c1-mixed-conditionals",
+      "c1-inversion",
+      "c1-modal-perfects",
+      "c1-cleft-sentences",
+      "c1-advanced-passive"
+    ]
+  },
+  {
+    "id": "c1-summarize-and-reframe-complex-content",
+    "name": "Summarize And Reframe Complex Content",
+    "description": "Summarize and reframe complex spoken or written content while preserving nuance.",
+    "level": "C1",
+    "track": "listening",
+    "prerequisites": [
+      "b2-process-dense-authentic-input"
+    ],
+    "cognitiveOperations": [
+      "summarization",
+      "inference",
+      "evaluation"
+    ],
+    "contextDomains": [
+      "media",
+      "education",
+      "programming"
+    ],
+    "supportingConcepts": [
+      "c1-academic-essays",
+      "c1-professional-reports",
+      "c1-literary-devices"
+    ]
+  },
+  {
+    "id": "c1-produce-professional-and-academic-genre",
+    "name": "Produce Professional And Academic Genre",
+    "description": "Produce professional and academic texts with clear structure and precision.",
+    "level": "C1",
+    "track": "writing",
+    "prerequisites": [
+      "b2-deliver-structured-formal-output"
+    ],
+    "cognitiveOperations": [
+      "summarization",
+      "persuasion",
+      "abstraction"
+    ],
+    "contextDomains": [
+      "work",
+      "education",
+      "programming"
+    ],
+    "supportingConcepts": [
+      "c1-academic-essays",
+      "c1-professional-reports"
+    ]
+  },
+  {
+    "id": "c2-perform-high-precision-rhetoric",
+    "name": "Perform High Precision Rhetoric",
+    "description": "Use rhetorical control, stylistic variation, and precision across demanding contexts.",
+    "level": "C2",
+    "track": "speaking",
+    "prerequisites": [
+      "c1-negotiate-nuance-and-persuasion"
+    ],
+    "cognitiveOperations": [
+      "persuasion",
+      "evaluation",
+      "negotiation"
+    ],
+    "contextDomains": [
+      "presentations",
+      "meetings",
+      "media"
+    ],
+    "supportingConcepts": [
+      "c2-rhetorical-devices",
+      "c2-stylistic-variation",
+      "c2-humor-irony"
+    ]
+  },
+  {
+    "id": "c2-manage-native-like-cohesion-and-variation",
+    "name": "Manage Native Like Cohesion And Variation",
+    "description": "Control advanced cohesion, ellipsis, idiomaticity, and stylistic shifts.",
+    "level": "C2",
+    "track": "grammar",
+    "prerequisites": [
+      "c1-control-advanced-grammar-and-style"
+    ],
+    "cognitiveOperations": [
+      "abstraction",
+      "evaluation",
+      "comparison"
+    ],
+    "contextDomains": [
+      "media",
+      "education",
+      "work"
+    ],
+    "supportingConcepts": [
+      "c2-ellipsis-substitution",
+      "c2-advanced-cohesion",
+      "c2-nuanced-conditionals"
+    ]
+  },
+  {
+    "id": "c2-interpret-cultural-and-specialized-content",
+    "name": "Interpret Cultural And Specialized Content",
+    "description": "Interpret specialized, idiomatic, and culturally embedded content with confidence.",
+    "level": "C2",
+    "track": "listening",
+    "prerequisites": [
+      "c1-summarize-and-reframe-complex-content"
+    ],
+    "cognitiveOperations": [
+      "inference",
+      "evaluation",
+      "summarization"
+    ],
+    "contextDomains": [
+      "media",
+      "programming",
+      "social-life"
+    ],
+    "supportingConcepts": [
+      "c2-specialized-vocabulary",
+      "c2-idiomatic-expressions",
+      "c2-proverbs-culture"
+    ]
+  },
+  {
+    "id": "c2-produce-publishable-polished-output",
+    "name": "Produce Publishable Polished Output",
+    "description": "Produce polished, publishable output with register control and rhetorical effect.",
+    "level": "C2",
+    "track": "writing",
+    "prerequisites": [
+      "c1-produce-professional-and-academic-genre"
+    ],
+    "cognitiveOperations": [
+      "persuasion",
+      "summarization",
+      "abstraction"
+    ],
+    "contextDomains": [
+      "work",
+      "education",
+      "media"
+    ],
+    "supportingConcepts": [
+      "c2-publishable-writing",
+      "c2-stylistic-variation",
+      "c2-advanced-cohesion"
+    ]
+  }
+]

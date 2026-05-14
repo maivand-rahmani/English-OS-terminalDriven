@@ -8,6 +8,35 @@ export type CefrLevel = z.infer<typeof CefrLevelSchema>
 export const SkillTrackSchema = z.enum(['grammar', 'vocabulary', 'listening', 'speaking', 'writing'])
 export type SkillTrack = z.infer<typeof SkillTrackSchema>
 
+// Cross-cutting adaptive curriculum layers
+export const CognitiveOperationSchema = z.enum([
+  'inference',
+  'comparison',
+  'explanation',
+  'abstraction',
+  'evaluation',
+  'summarization',
+  'persuasion',
+  'negotiation',
+  'clarification',
+  'narration',
+])
+export type CognitiveOperation = z.infer<typeof CognitiveOperationSchema>
+
+export const ContextDomainSchema = z.enum([
+  'travel',
+  'work',
+  'meetings',
+  'programming',
+  'presentations',
+  'social-life',
+  'education',
+  'media',
+  'problem-solving',
+  'daily-life',
+])
+export type ContextDomain = z.infer<typeof ContextDomainSchema>
+
 // ISO datetime string validator
 export const IsoDatetimeSchema = z.string().datetime()
 

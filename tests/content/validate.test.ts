@@ -28,6 +28,21 @@ describe('validatePack', () => {
       expect(result.errors.length).toBe(0)
       expect(result.stats?.lessonCount).toBe(2)
     })
+
+    it('validates the master-pack foundation skeleton', () => {
+      const result = validatePack('src/content/master-pack-foundation')
+      expect(result.valid).toBe(true)
+      expect(result.errors.length).toBe(0)
+      expect(result.stats?.lessonCount).toBe(0)
+    })
+
+    it('validates the generated adaptive master pack', () => {
+      const result = validatePack('src/content/master-pack')
+      expect(result.valid).toBe(true)
+      expect(result.errors.length).toBe(0)
+      expect(result.stats?.lessonCount).toBe(74)
+      expect(result.stats?.levels).toEqual(['A2', 'B1', 'B2', 'C1', 'C2'])
+    })
   })
 
   describe('test 2: Missing manifest fails', () => {

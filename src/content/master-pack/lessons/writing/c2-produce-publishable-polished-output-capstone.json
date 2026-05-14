@@ -1,0 +1,115 @@
+{
+  "id": "c2-produce-publishable-polished-output-capstone",
+  "title": "Produce Publishable Polished Output Capstone",
+  "level": "C2",
+  "track": "writing",
+  "estimatedMinutes": 35,
+  "tags": [
+    "c2",
+    "writing",
+    "capstone",
+    "work",
+    "education",
+    "media"
+  ],
+  "concepts": [
+    "c2-publishable-writing",
+    "c2-stylistic-variation",
+    "c2-advanced-cohesion",
+    "c1-fronting-emphasis"
+  ],
+  "primaryCompetencyId": "c2-produce-publishable-polished-output",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "persuasion",
+  "resources": [
+    "bc-c1-writing",
+    "bc-c1-opinion-pdf",
+    "voa-writing-tips"
+  ],
+  "prerequisites": [
+    "c1-produce-professional-and-academic-genre-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates produce publishable polished output across publishable writing, stylistic variation, advanced cohesion, fronting emphasis. The goal is to perform the competency in a realistic work setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "I'm writing to share a clear example of publishable writing in a work context.",
+      "note": "Model purposeful opening sentence."
+    },
+    {
+      "english": "The main point is easy to follow because each sentence adds one useful detail.",
+      "note": "Model cohesion and control."
+    },
+    {
+      "english": "As a result, the message sounds more precise, natural, and appropriate for the reader.",
+      "note": "Model effect and conclusion."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c2-produce-publishable-polished-output-capstone-check-1",
+      "label": "I can complete a realistic produce publishable polished output task",
+      "required": true
+    },
+    {
+      "id": "c2-produce-publishable-polished-output-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "c2-produce-publishable-polished-output-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "c2-publishable-writing-writing",
+      "type": "writing",
+      "prompt": "Write 80-120 words that use publishable writing in a clear produce publishable polished output task.",
+      "explanation": "Draft first, then revise for accuracy and flow.",
+      "difficulty": 10
+    },
+    {
+      "id": "c2-publishable-writing-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
+      "answer": "Open response",
+      "explanation": "Improve clarity, cohesion, and accuracy.",
+      "difficulty": 9
+    },
+    {
+      "id": "c2-publishable-writing-free",
+      "type": "free-answer",
+      "prompt": "List two editing checks that help you avoid a common publishable writing mistake.",
+      "explanation": "Turn error patterns into revision habits.",
+      "difficulty": 9
+    }
+  ],
+  "productionTask": {
+    "id": "c2-produce-publishable-polished-output-capstone-production",
+    "mode": "writing",
+    "prompt": "Write about a realistic work situation and show how publishable writing supports produce publishable polished output.",
+    "minWords": 120,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "cohesion and register"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "publishable writing form",
+      "correction": "Use a clearer performance strategy for produce publishable polished output.",
+      "explanation": "This capstone revisits publishable writing form as part of whole-task performance."
+    },
+    {
+      "pattern": "publishable writing usage",
+      "correction": "Use a clearer performance strategy for produce publishable polished output.",
+      "explanation": "This capstone revisits publishable writing usage as part of whole-task performance."
+    }
+  ]
+}

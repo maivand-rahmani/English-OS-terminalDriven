@@ -1,0 +1,105 @@
+{
+  "id": "b1-express-opinions-and-conditions-capstone",
+  "title": "Express Opinions And Conditions Capstone",
+  "level": "B1",
+  "track": "grammar",
+  "estimatedMinutes": 30,
+  "tags": [
+    "b1",
+    "grammar",
+    "capstone",
+    "work",
+    "daily-life"
+  ],
+  "concepts": [
+    "b1-first-conditional",
+    "b1-opinion-expressions",
+    "b1-modal-verbs",
+    "a2-questions-wh"
+  ],
+  "primaryCompetencyId": "b1-express-opinions-and-conditions",
+  "supportingCompetencyIds": [],
+  "contextDomain": "work",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b1-b2-grammar",
+    "bc-b2-persuading",
+    "bc-b1-agreeing-pdf"
+  ],
+  "prerequisites": [
+    "a2-describe-routines-and-abilities-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates express opinions and conditions across first conditional, opinion expressions, modal verbs, questions wh. The goal is to perform the competency in a realistic work setting with better control, clearer choices, and fewer recurring errors.",
+    "russianHint": "Сфокусируйся на теме \"First Conditional\" и используй её для цели \"Express Opinions And Conditions\". Сначала замечай форму, затем применяй её в контексте work."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of first conditional in a practical work situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b1-express-opinions-and-conditions-capstone-check-1",
+      "label": "I can complete a realistic express opinions and conditions task",
+      "required": true
+    },
+    {
+      "id": "b1-express-opinions-and-conditions-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b1-express-opinions-and-conditions-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-first-conditional-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits first conditional: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 6
+    },
+    {
+      "id": "b1-first-conditional-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 7
+    },
+    {
+      "id": "b1-first-conditional-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 6
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "first conditional form",
+      "correction": "Use a clearer performance strategy for express opinions and conditions.",
+      "explanation": "This capstone revisits first conditional form as part of whole-task performance."
+    },
+    {
+      "pattern": "first conditional usage",
+      "correction": "Use a clearer performance strategy for express opinions and conditions.",
+      "explanation": "This capstone revisits first conditional usage as part of whole-task performance."
+    }
+  ]
+}

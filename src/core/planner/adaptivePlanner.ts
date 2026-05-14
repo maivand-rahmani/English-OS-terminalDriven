@@ -1,6 +1,7 @@
 import type { Progress, Mistake } from '../schemas/progress.js'
 import type { Lesson, Resource } from '../content/schemas.js'
 import type { ContentRegistry } from '../content/registry.js'
+import type { CompetencyRegistry } from '../content/competencyRegistry.js'
 import type { SkillTrack } from '../schemas/common.js'
 import type { PlanInput } from './generate.js'
 import type { DailyPlan, PlanTask, PlannerConfig } from './schema.js'
@@ -49,6 +50,7 @@ export class AdaptivePlanner {
   private _blueprint: CurriculumBlueprint | undefined
   private _difficultyTracker: DifficultyTracker | undefined
   private _contentReg: ContentRegistry | undefined
+  private _competencyReg: CompetencyRegistry | undefined
 
   constructor(config?: Partial<PlannerConfig>) {
     this._config = { ...DEFAULT_CONFIG, ...config }
@@ -76,6 +78,10 @@ export class AdaptivePlanner {
 
   setContentRegistry(reg?: ContentRegistry): void {
     this._contentReg = reg
+  }
+
+  setCompetencyRegistry(reg?: CompetencyRegistry): void {
+    this._competencyReg = reg
   }
 
   // ── 8-step adaptive planning pipeline ──
@@ -108,7 +114,7 @@ export class AdaptivePlanner {
     }
 
     // 6. Output task
-    this._addOutputTask(tasks, today, todayStr)
+    this._addOutputTask(tasks, today, todayStr, progress)
 
     // 6b. Resource watch/read tasks
     this._addResourceTasks(tasks, lessons, todayStr, dailyGoal)
@@ -193,6 +199,7 @@ export class AdaptivePlanner {
   }> {
     const conceptReg = this._conceptReg!
     const masteryReg = this._masteryReg
+    const adaptiveMastery = _progress.adaptiveState.conceptMastery
     const allConcepts = conceptReg.getAll()
 
     const gaps: Array<{ conceptId: string; track: SkillTrack; mastery: number; reason: string }> = []
@@ -203,7 +210,7 @@ export class AdaptivePlanner {
 
       const scored = trackConcepts.map(c => ({
         concept: c,
-        mastery: masteryReg?.get(c.id)?.mastery ?? 0,
+        mastery: adaptiveMastery[c.id]?.mastery ?? masteryReg?.get(c.id)?.mastery ?? 0,
       }))
 
       const unmastered = masteryReg
@@ -313,6 +320,9 @@ export class AdaptivePlanner {
         estimatedMinutes: lesson.estimatedMinutes,
         priority: 'medium',
         conceptIds,
+        competencyId: lesson.primaryCompetencyId,
+        contextDomain: lesson.contextDomain,
+        cognitiveOperation: lesson.cognitiveOperation,
         reason: this._masteryReg ? gap.reason : undefined,
         difficulty: this._difficultyTracker
           ? this._difficultyTracker.recommendedDifficulty(gap.conceptId)
@@ -356,6 +366,9 @@ export class AdaptivePlanner {
         lessonId: mainLesson.id,
         estimatedMinutes: mainLesson.estimatedMinutes,
         priority: 'medium',
+        competencyId: mainLesson.primaryCompetencyId,
+        contextDomain: mainLesson.contextDomain,
+        cognitiveOperation: mainLesson.cognitiveOperation,
       })
       lessonTracks.add(mainLesson.track)
     }
@@ -378,6 +391,9 @@ export class AdaptivePlanner {
           lessonId: practice.id,
           estimatedMinutes: practiceMinutes,
           priority: 'medium',
+          competencyId: practice.primaryCompetencyId,
+          contextDomain: practice.contextDomain,
+          cognitiveOperation: practice.cognitiveOperation,
         })
       } else {
         tasks.push({
@@ -412,16 +428,34 @@ export class AdaptivePlanner {
   // Step 6 — Output task
   // ─────────────────────────────────────────────────────────────
 
-  private _addOutputTask(tasks: PlanTask[], today: Date, todayStr: string): void {
+  private _addOutputTask(tasks: PlanTask[], today: Date, todayStr: string, progress: Progress): void {
     const outputDay = today.getDay()
-    const outputType = outputDay % 2 === 0 ? 'speaking' : 'writing'
+    const adaptiveCompetencies = progress.adaptiveState.competencyMastery
+    const weakestCompetencyId = this._competencyReg
+      ? this._competencyReg.getAll()
+        .sort((a, b) => (adaptiveCompetencies[a.id]?.mastery ?? 0) - (adaptiveCompetencies[b.id]?.mastery ?? 0))[0]?.id
+      : undefined
+    const weakestCompetency = weakestCompetencyId ? this._competencyReg?.get(weakestCompetencyId) : undefined
+    const outputType = weakestCompetency?.track === 'writing'
+      ? 'writing'
+      : weakestCompetency?.track === 'speaking'
+        ? 'speaking'
+        : outputDay % 2 === 0 ? 'speaking' : 'writing'
+    const contextDomain = this._pickUnderexposedContext(progress)
+    const operation = weakestCompetency?.cognitiveOperations[0]
 
     tasks.push({
       id: `output-${todayStr}`,
       type: 'output',
-      description: `${outputType.charAt(0).toUpperCase() + outputType.slice(1)} output: produce at least 2 minutes of spoken English or a short written answer`,
+      description: weakestCompetency
+        ? `${outputType.charAt(0).toUpperCase() + outputType.slice(1)} output: practice ${weakestCompetency.name.toLowerCase()}`
+        : `${outputType.charAt(0).toUpperCase() + outputType.slice(1)} output: produce at least 2 minutes of spoken English or a short written answer`,
       estimatedMinutes: 15,
       priority: 'high',
+      competencyId: weakestCompetency?.id,
+      contextDomain,
+      cognitiveOperation: operation,
+      reason: weakestCompetency ? 'lowest competency mastery' : 'alternating output practice',
     })
   }
 
@@ -476,6 +510,9 @@ export class AdaptivePlanner {
         estimatedMinutes: 10,
         priority: 'low',
         conceptIds,
+        competencyId: lesson?.primaryCompetencyId,
+        contextDomain: lesson?.contextDomain,
+        cognitiveOperation: lesson?.cognitiveOperation,
         reason: `supplementary resource for ${lessonId}`,
       })
       budget += 10
@@ -494,6 +531,13 @@ export class AdaptivePlanner {
     // Limits are enforced during insertion in Steps 2-5.
     // This hook exists for post-hoc enforcement in future iterations.
   }
+
+  private _pickUnderexposedContext(progress: Progress): PlanTask['contextDomain'] {
+    const entries = Object.entries(progress.adaptiveState.contextExposure)
+    if (entries.length === 0) return undefined
+    const sorted = entries.sort((a, b) => a[1].exposures - b[1].exposures)
+    return sorted[0]?.[0] as PlanTask['contextDomain'] | undefined
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -506,6 +550,7 @@ export function generateAdaptivePlan(
     conceptReg?: ConceptRegistry
     masteryReg?: MasteryRegistry
     indexer?: LessonConceptIndexer
+    competencyReg?: CompetencyRegistry
     blueprint?: CurriculumBlueprint
     contentReg?: ContentRegistry
     difficultyTracker?: DifficultyTracker
@@ -516,6 +561,7 @@ export function generateAdaptivePlan(
   if (deps?.conceptReg) planner.setConceptRegistry(deps.conceptReg)
   if (deps?.masteryReg) planner.setMasteryRegistry(deps.masteryReg)
   if (deps?.indexer) planner.setIndexer(deps.indexer)
+  if (deps?.competencyReg) planner.setCompetencyRegistry(deps.competencyReg)
   if (deps?.blueprint) planner.setBlueprint(deps.blueprint)
   if (deps?.contentReg) planner.setContentRegistry(deps.contentReg)
   if (deps?.difficultyTracker) planner.setDifficultyTracker(deps.difficultyTracker)

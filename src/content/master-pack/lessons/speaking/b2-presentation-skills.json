@@ -1,0 +1,107 @@
+{
+  "id": "b2-presentation-skills",
+  "title": "Presentation Skills",
+  "level": "B2",
+  "track": "speaking",
+  "estimatedMinutes": 42,
+  "tags": [
+    "b2",
+    "speaking",
+    "presentation-skills"
+  ],
+  "concepts": [
+    "b2-presentation-skills"
+  ],
+  "primaryCompetencyId": "b2-manage-discussion-and-argument",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b2-speaking",
+    "bc-b2-persuading"
+  ],
+  "prerequisites": [
+    "b2-collocations"
+  ],
+  "explanation": {
+    "english": "This lesson builds presentation skills so you can sustain discussion, compare options, and argue a position with support. in meetings. Notice the pattern, compare it with common learner issues such as presentation skills form, presentation skills usage, and practise a repair loop with contrastive drill and minimal pair rewrite."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain presentation skills in a simple meetings conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-presentation-skills-check-1",
+      "label": "I can explain the main idea behind presentation skills",
+      "required": true
+    },
+    {
+      "id": "b2-presentation-skills-check-2",
+      "label": "I can use presentation skills to support manage discussion and argument",
+      "required": true
+    },
+    {
+      "id": "b2-presentation-skills-check-3",
+      "label": "I can correct at least one common mistake related to presentation skills",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-presentation-skills-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how presentation skills helps you with manage discussion and argument.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 8
+    },
+    {
+      "id": "b2-presentation-skills-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 9
+    },
+    {
+      "id": "b2-presentation-skills-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing presentation skills.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 8
+    }
+  ],
+  "productionTask": {
+    "id": "b2-presentation-skills-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic meetings situation and show how presentation skills supports manage discussion and argument.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "presentation skills form",
+      "correction": "Use a clearer presentation skills form that matches the communicative goal.",
+      "explanation": "This lesson treats presentation skills form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "presentation skills usage",
+      "correction": "Use a clearer presentation skills form that matches the communicative goal.",
+      "explanation": "This lesson treats presentation skills usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

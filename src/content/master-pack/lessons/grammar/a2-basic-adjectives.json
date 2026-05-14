@@ -1,0 +1,98 @@
+{
+  "id": "a2-basic-adjectives",
+  "title": "Basic Adjectives",
+  "level": "A2",
+  "track": "grammar",
+  "estimatedMinutes": 36,
+  "tags": [
+    "a2",
+    "grammar",
+    "basic-adjectives"
+  ],
+  "concepts": [
+    "a2-basic-adjectives"
+  ],
+  "primaryCompetencyId": "a2-describe-routines-and-abilities",
+  "supportingCompetencyIds": [],
+  "contextDomain": "daily-life",
+  "cognitiveOperation": "explanation",
+  "resources": [
+    "bc-a2-grammar"
+  ],
+  "prerequisites": [
+    "a2-past-simple"
+  ],
+  "explanation": {
+    "english": "This lesson builds basic adjectives so you can describe everyday routines, habits, and simple abilities with familiar language. in daily life. Notice the pattern, compare it with common learner issues such as basic adjectives form, basic adjectives usage, and practise a repair loop with contrastive drill and minimal pair rewrite.",
+    "russianHint": "Сфокусируйся на теме \"Basic Adjectives\" и используй её для цели \"Describe Routines And Abilities\". Сначала замечай форму, затем применяй её в контексте daily life."
+  },
+  "examples": [
+    {
+      "english": "This sentence gives a controlled example of basic adjectives in a practical daily life situation.",
+      "note": "Notice how the form supports the meaning."
+    },
+    {
+      "english": "A stronger version sounds more natural because the structure matches the speaker's purpose.",
+      "note": "Compare natural and unnatural choices."
+    },
+    {
+      "english": "When you reuse the pattern in a new context, accuracy and flexibility both improve.",
+      "note": "Reuse the pattern with a new idea."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "a2-basic-adjectives-check-1",
+      "label": "I can explain the main idea behind basic adjectives",
+      "required": true
+    },
+    {
+      "id": "a2-basic-adjectives-check-2",
+      "label": "I can use basic adjectives to support describe routines and abilities",
+      "required": true
+    },
+    {
+      "id": "a2-basic-adjectives-check-3",
+      "label": "I can correct at least one common mistake related to basic adjectives",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a2-basic-adjectives-mc",
+      "type": "multiple-choice",
+      "prompt": "Which learning move best fits basic adjectives: notice the pattern, ignore meaning, or avoid comparison?",
+      "answer": "notice the pattern",
+      "explanation": "Noticing patterns is the first controlled step.",
+      "difficulty": 6
+    },
+    {
+      "id": "a2-basic-adjectives-fill",
+      "type": "fill-blank",
+      "prompt": "Complete the sentence with a more natural structure for this context.",
+      "answer": "Open response",
+      "explanation": "Focus on choosing the structure that matches the communicative goal.",
+      "difficulty": 7
+    },
+    {
+      "id": "a2-basic-adjectives-rewrite",
+      "type": "rewrite",
+      "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
+      "answer": "Open response",
+      "explanation": "Use contrastive correction to stabilise the pattern.",
+      "difficulty": 6
+    }
+  ],
+  "commonMistakes": [
+    {
+      "pattern": "basic adjectives form",
+      "correction": "Use a clearer basic adjectives form that matches the communicative goal.",
+      "explanation": "This lesson treats basic adjectives form as a predictable error and repairs it through comparison and reuse."
+    },
+    {
+      "pattern": "basic adjectives usage",
+      "correction": "Use a clearer basic adjectives form that matches the communicative goal.",
+      "explanation": "This lesson treats basic adjectives usage as a predictable error and repairs it through comparison and reuse."
+    }
+  ]
+}

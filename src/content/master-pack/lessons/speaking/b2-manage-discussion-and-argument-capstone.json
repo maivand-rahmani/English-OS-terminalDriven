@@ -1,0 +1,114 @@
+{
+  "id": "b2-manage-discussion-and-argument-capstone",
+  "title": "Manage Discussion And Argument Capstone",
+  "level": "B2",
+  "track": "speaking",
+  "estimatedMinutes": 35,
+  "tags": [
+    "b2",
+    "speaking",
+    "capstone",
+    "meetings",
+    "work",
+    "presentations"
+  ],
+  "concepts": [
+    "b2-discussion-strategies",
+    "b2-argument-essays",
+    "b2-formal-register",
+    "b1-modal-verbs"
+  ],
+  "primaryCompetencyId": "b2-manage-discussion-and-argument",
+  "supportingCompetencyIds": [],
+  "contextDomain": "meetings",
+  "cognitiveOperation": "evaluation",
+  "resources": [
+    "bc-b2-speaking",
+    "bc-b2-persuading",
+    "bc-b1-agreeing-pdf"
+  ],
+  "prerequisites": [
+    "b1-express-opinions-and-conditions-capstone"
+  ],
+  "explanation": {
+    "english": "This capstone lesson integrates manage discussion and argument across discussion strategies, argument essays, formal register, modal verbs. The goal is to perform the competency in a realistic meetings setting with better control, clearer choices, and fewer recurring errors."
+  },
+  "examples": [
+    {
+      "english": "Hi, I'm Alex, and today I want to explain discussion strategies in a simple meetings conversation.",
+      "note": "Open with a clear speaking purpose."
+    },
+    {
+      "english": "From my point of view, this choice works better because it sounds clearer and more natural.",
+      "note": "Model opinion and support language."
+    },
+    {
+      "english": "Could you explain that again? I want to make sure I understood the idea correctly.",
+      "note": "Model clarification in interaction."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b2-manage-discussion-and-argument-capstone-check-1",
+      "label": "I can complete a realistic manage discussion and argument task",
+      "required": true
+    },
+    {
+      "id": "b2-manage-discussion-and-argument-capstone-check-2",
+      "label": "I can combine the supporting concepts more naturally",
+      "required": true
+    },
+    {
+      "id": "b2-manage-discussion-and-argument-capstone-check-3",
+      "label": "I can self-correct at least one weak point after practice",
+      "required": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b2-discussion-strategies-monologue",
+      "type": "monologue",
+      "prompt": "Speak for one minute and explain how discussion strategies helps you with manage discussion and argument.",
+      "explanation": "Focus on clear structure and useful phrases.",
+      "difficulty": 4
+    },
+    {
+      "id": "b2-discussion-strategies-shadowing",
+      "type": "shadowing",
+      "prompt": "Repeat one strong model sentence from the lesson and keep the stress pattern clear.",
+      "explanation": "Use shadowing to stabilise rhythm and chunking.",
+      "difficulty": 5
+    },
+    {
+      "id": "b2-discussion-strategies-free",
+      "type": "free-answer",
+      "prompt": "Write two phrases you want to sound more natural with when discussing discussion strategies.",
+      "explanation": "Name the phrases before freer speaking.",
+      "difficulty": 4
+    }
+  ],
+  "productionTask": {
+    "id": "b2-manage-discussion-and-argument-capstone-production",
+    "mode": "speaking",
+    "prompt": "Speak about a realistic meetings situation and show how discussion strategies supports manage discussion and argument.",
+    "minSeconds": 90,
+    "feedbackRubric": [
+      "clear communicative goal",
+      "accurate use of the target concept",
+      "natural language for the context",
+      "fluency and intelligibility"
+    ]
+  },
+  "commonMistakes": [
+    {
+      "pattern": "discussion strategies form",
+      "correction": "Use a clearer performance strategy for manage discussion and argument.",
+      "explanation": "This capstone revisits discussion strategies form as part of whole-task performance."
+    },
+    {
+      "pattern": "discussion strategies usage",
+      "correction": "Use a clearer performance strategy for manage discussion and argument.",
+      "explanation": "This capstone revisits discussion strategies usage as part of whole-task performance."
+    }
+  ]
+}

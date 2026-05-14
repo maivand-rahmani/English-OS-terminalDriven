@@ -9,7 +9,6 @@ import {
   FrameworkProvider,
   ScreenProvider,
   ScreenRenderer,
-  Sidebar,
   StatusBar,
   TopBar,
   useCommandSession,
@@ -19,7 +18,6 @@ import {
   type CommandSessionAPI,
   type ProcessRunner,
   type ScreenRegistry,
-  type SidebarItem,
 } from '@maivandrahmani/englishos-tui-framework'
 import { createCliProcessRunner } from './commandRunner.js'
 import { AppDataProvider } from './context/index.js'
@@ -272,6 +270,59 @@ function sidebarItemsFromRegistry(registry: ScreenRegistry): SidebarItem[] {
     }))
 }
 
+interface SidebarItem {
+  id: string
+  label: string
+  description?: string
+  category?: string
+}
+
+function AppSidebar({
+  items,
+  currentScreenId,
+}: {
+  items: SidebarItem[]
+  currentScreenId: string
+}) {
+  return (
+    <Box flexDirection="column">
+      {CATEGORY_ORDER.map((category) => {
+        const order = SCREEN_ORDER_BY_CATEGORY[category as keyof typeof SCREEN_ORDER_BY_CATEGORY] ?? []
+        const categoryItems = items
+          .filter((item) => item.category === category)
+          .sort((left, right) => order.indexOf(left.id) - order.indexOf(right.id))
+
+        if (categoryItems.length === 0) {
+          return null
+        }
+
+        return (
+          <Box key={category} flexDirection="column" marginBottom={1}>
+            <Text dimColor>{SECTION_TITLES[category as keyof typeof SECTION_TITLES]}</Text>
+            {categoryItems.map((item) => {
+              const active = item.id === currentScreenId
+              return (
+                <Box key={item.id} flexDirection="column" marginTop={1}>
+                  <Text color={active ? 'cyan' : undefined} bold={active}>
+                    {active ? '•' : ' '} {item.label}
+                  </Text>
+                  {item.description ? (
+                    <Text color="gray">  {item.description}</Text>
+                  ) : null}
+                </Box>
+              )
+            })}
+          </Box>
+        )
+      })}
+
+      <Text dimColor>
+        Hotkeys: D P L T R S W C G M X
+      </Text>
+    </Box>
+  )
+}
+
 async function loadAppSnapshot(
   dataDir: string,
   contentDir: string,
@@ -522,17 +573,7 @@ function AppShellWithNav({
     <AppShell
       topBar={<TopBar appName="English OS" screenTitle={currentScreen.title} />}
       sidebar={(
-        <Sidebar
-          items={sidebarItems}
-          sectionTitles={SECTION_TITLES}
-          categoryOrder={CATEGORY_ORDER}
-          screenOrderByCategory={SCREEN_ORDER_BY_CATEGORY}
-          footer={(
-            <Text dimColor>
-              Hotkeys: D P L T R S W C G M X
-            </Text>
-          )}
-        />
+        <AppSidebar items={sidebarItems} currentScreenId={currentScreenId} />
       )}
       statusBar={<StatusBar mode={commandSession.mode} shortcuts={shortcuts} />}
     >

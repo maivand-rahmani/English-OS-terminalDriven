@@ -1,2 +1,7 @@
 export { TuiApp } from './TuiApp.js'
 export type { TuiAppProps } from './TuiApp.js'
+export { useAppData, AppDataProvider } from './context/index.js'
+export type { AppData } from './context/index.js'
+export type { Profile, Progress, StudySession, SkillTrack, CefrLevel } from './types.js'
+export { buildRegistry } from './registry.js'
+export { DashboardScreen } from './screens/DashboardScreen.js'

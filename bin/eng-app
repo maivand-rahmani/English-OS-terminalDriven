@@ -1,0 +1,36 @@
+#!/bin/bash
+# English OS — macOS app launcher
+# Opens the TUI in a dedicated terminal window, just like a native app.
+# Usage: bash bin/eng-app  or  npm run app
+
+set -e
+
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+TITLE="English OS"
+
+# If not on macOS, run directly
+if [[ "$(uname)" != "Darwin" ]]; then
+  exec "$PROJECT_DIR/node_modules/.bin/tsx" "$PROJECT_DIR/src/cli.tsx"
+fi
+
+# Try iTerm2 first, fall back to Terminal.app
+if [ -d "/Applications/iTerm.app" ] || [ -d "$HOME/Applications/iTerm.app" ]; then
+  osascript <<EOF
+tell application "iTerm"
+  create window with default profile
+  tell current session of current window
+    set name to "$TITLE"
+    write text "cd '$PROJECT_DIR' && npx tsx src/cli.tsx; exit"
+  end tell
+  activate
+end tell
+EOF
+else
+  osascript <<EOF
+tell application "Terminal"
+  do script "cd '$PROJECT_DIR' && npx tsx src/cli.tsx; exit"
+  set custom title of front window to "$TITLE"
+  activate
+end tell
+EOF
+fi

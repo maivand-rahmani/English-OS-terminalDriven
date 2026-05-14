@@ -1,52 +1,660 @@
-import type { ReactNode } from 'react'
-import { ThemeProvider } from '@tui/framework'
-import { NavigationProvider, useNavigation } from '@tui/framework'
-import { AppShell, TopBar, StatusBar, ScreenRenderer } from '@tui/framework'
-import type { ScreenRegistry } from '@tui/framework'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { existsSync } from 'node:fs'
+import { readdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { Box, Text, useApp } from 'ink'
+import {
+  AppShell,
+  CommandBar,
+  FrameworkProvider,
+  ScreenProvider,
+  ScreenRenderer,
+  Sidebar,
+  StatusBar,
+  TopBar,
+  useCommandSession,
+  useInputInScope,
+  useNavigationActions,
+  useNavigationState,
+  type CommandSessionAPI,
+  type ProcessRunner,
+  type ScreenRegistry,
+  type SidebarItem,
+} from '@maivandrahmani/englishos-tui-framework'
+import { createCliProcessRunner } from './commandRunner.js'
+import { AppDataProvider } from './context/index.js'
+import type { AppDataFields } from './context/AppDataProvider.js'
+import type {
+  AppConfig,
+  DailyPlan,
+  Lesson,
+  Mistake,
+  MistakePattern,
+  StudySession,
+  WeeklyStats,
+} from './types.js'
 
-export interface TuiAppProps {
-  registry: ScreenRegistry
-  defaultScreen?: string
+const TRACK_ORDER = ['grammar', 'vocabulary', 'listening', 'speaking', 'writing'] as const
+const LEVEL_ORDER = ['A2', 'B1', 'B2', 'C1', 'C2'] as const
+
+const DEFAULT_CONFIG: AppConfig = {
+  dailyGoalMinutes: 120,
+  uiLanguage: 'en-ru-hints',
+  ai: {
+    enabled: true,
+    baseUrl: 'https://opencode.ai/zen/go/v1',
+    model: 'deepseek-v4-flash',
+  },
+  dataDir: '~/.english-os',
 }
 
-function AppShellWithNav() {
-  const { currentScreen } = useNavigation()
+const CATEGORY_ORDER = ['main', 'learning', 'system']
+const SECTION_TITLES = {
+  main: 'Main',
+  learning: 'Learning',
+  system: 'System',
+}
+
+const SCREEN_ORDER_BY_CATEGORY = {
+  main: ['dashboard', 'plan', 'stats', 'log'],
+  learning: ['lessons', 'review', 'speak', 'write'],
+  system: ['config', 'mode', 'terminal'],
+}
+
+type NavigableScreenId =
+  | 'dashboard'
+  | 'plan'
+  | 'lessons'
+  | 'stats'
+  | 'review'
+  | 'speak'
+  | 'write'
+  | 'config'
+  | 'log'
+  | 'mode'
+  | 'terminal'
+
+export interface TuiAppProps extends AppDataFields {
+  registry: ScreenRegistry
+  defaultScreen?: string
+  commandRunner?: ProcessRunner
+}
+
+function lessonSort(left: Lesson, right: Lesson): number {
+  const trackDelta = TRACK_ORDER.indexOf(left.track) - TRACK_ORDER.indexOf(right.track)
+  if (trackDelta !== 0) {
+    return trackDelta
+  }
+
+  const levelDelta = LEVEL_ORDER.indexOf(left.level) - LEVEL_ORDER.indexOf(right.level)
+  if (levelDelta !== 0) {
+    return levelDelta
+  }
+
+  return left.title.localeCompare(right.title)
+}
+
+async function readJsonFile<T>(filePath: string, fallback: T): Promise<T> {
+  try {
+    const raw = await readFile(filePath, 'utf8')
+    return JSON.parse(raw) as T
+  } catch {
+    return fallback
+  }
+}
+
+async function loadTodayPlan(dataDir: string): Promise<DailyPlan | null> {
+  const plan = await readJsonFile<DailyPlan | null>(join(dataDir, 'plan.json'), null)
+  if (!plan || !Array.isArray(plan.tasks)) {
+    return null
+  }
+
+  const today = new Date().toISOString().slice(0, 10)
+  return plan.date === today ? plan : null
+}
+
+async function loadLessons(contentDir: string): Promise<Lesson[]> {
+  if (!existsSync(contentDir)) {
+    return []
+  }
+
+  const lessons = new Map<string, Lesson>()
+  const packEntries = await readdir(contentDir, { withFileTypes: true }).catch(() => [])
+
+  for (const packEntry of packEntries) {
+    if (!packEntry.isDirectory()) {
+      continue
+    }
+
+    const lessonsDir = join(contentDir, packEntry.name, 'lessons')
+    if (!existsSync(lessonsDir)) {
+      continue
+    }
+
+    const trackDirs = await readdir(lessonsDir, { withFileTypes: true }).catch(() => [])
+    for (const trackDir of trackDirs) {
+      if (!trackDir.isDirectory()) {
+        continue
+      }
+
+      const trackPath = join(lessonsDir, trackDir.name)
+      const lessonFiles = await readdir(trackPath, { withFileTypes: true }).catch(() => [])
+      for (const lessonFile of lessonFiles) {
+        if (!lessonFile.isFile() || !lessonFile.name.endsWith('.json')) {
+          continue
+        }
+
+        const parsed = await readJsonFile<Lesson | null>(
+          join(trackPath, lessonFile.name),
+          null,
+        )
+
+        if (!parsed || typeof parsed.id !== 'string' || typeof parsed.title !== 'string') {
+          continue
+        }
+
+        lessons.set(parsed.id, {
+          ...parsed,
+          packId: parsed.packId ?? packEntry.name,
+        })
+      }
+    }
+  }
+
+  return [...lessons.values()].sort(lessonSort)
+}
+
+function computeStreak(sessions: StudySession[]): number {
+  if (sessions.length === 0) {
+    return 0
+  }
+
+  const studiedDays = new Set(
+    sessions.map((session) => new Date(session.date).toISOString().slice(0, 10)),
+  )
+  const today = new Date()
+  const todayKey = today.toISOString().slice(0, 10)
+
+  if (!studiedDays.has(todayKey)) {
+    return 0
+  }
+
+  let streak = 0
+  const cursor = new Date(today)
+  while (studiedDays.has(cursor.toISOString().slice(0, 10))) {
+    streak += 1
+    cursor.setDate(cursor.getDate() - 1)
+  }
+
+  return streak
+}
+
+function startOfWeekMonday(baseDate: Date): Date {
+  const date = new Date(baseDate)
+  const day = date.getDay()
+  const mondayOffset = day === 0 ? -6 : 1 - day
+  date.setDate(date.getDate() + mondayOffset)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+function computeWeeklyStats(sessions: StudySession[]): WeeklyStats {
+  const weekStart = startOfWeekMonday(new Date())
+  const weekEnd = new Date(weekStart)
+  weekEnd.setDate(weekEnd.getDate() + 7)
+
+  const weekSessions = sessions.filter((session) => {
+    const date = new Date(session.date)
+    return date >= weekStart && date < weekEnd
+  })
+
+  const outputDays = new Set(
+    weekSessions
+      .filter((session) => session.outputDone)
+      .map((session) => new Date(session.date).toISOString().slice(0, 10)),
+  )
+
+  return {
+    streak: computeStreak(sessions),
+    weeklyMinutes: weekSessions.reduce((sum, session) => sum + session.durationMinutes, 0),
+    outputDaysThisWeek: outputDays.size,
+    weeklySpeakingMinutes: weekSessions.reduce(
+      (sum, session) => sum + session.speakingMinutes,
+      0,
+    ),
+    weeklyWritingWords: weekSessions.reduce(
+      (sum, session) => sum + session.writingWords,
+      0,
+    ),
+  }
+}
+
+function computeMistakePatterns(mistakes: Mistake[]): MistakePattern[] {
+  const grouped = new Map<string, string[]>()
+
+  for (const mistake of mistakes) {
+    if (mistake.resolved) {
+      continue
+    }
+
+    for (const tag of mistake.patternTags) {
+      const examples = grouped.get(tag) ?? []
+      examples.push(mistake.original)
+      grouped.set(tag, examples)
+    }
+  }
+
+  return [...grouped.entries()]
+    .map(([pattern, examples]) => ({
+      pattern,
+      count: examples.length,
+      examples: examples.slice(0, 3),
+    }))
+    .sort((left, right) => right.count - left.count || left.pattern.localeCompare(right.pattern))
+}
+
+function sidebarItemsFromRegistry(registry: ScreenRegistry): SidebarItem[] {
+  return registry
+    .getAll()
+    .filter((screen) => screen.sidebar)
+    .map((screen) => ({
+      id: screen.id,
+      label: screen.title,
+      category: screen.category,
+      description:
+        screen.id === 'terminal'
+          ? 'Run CLI commands'
+          : screen.id === 'review'
+            ? 'Practice mistakes'
+            : screen.id === 'plan'
+              ? "Today's tasks"
+              : undefined,
+    }))
+}
+
+async function loadAppSnapshot(
+  dataDir: string,
+  contentDir: string,
+): Promise<Pick<
+  AppDataFields,
+  | 'profile'
+  | 'progress'
+  | 'sessions'
+  | 'mistakes'
+  | 'plan'
+  | 'config'
+  | 'aiFeedback'
+  | 'lessons'
+  | 'weeklyStats'
+  | 'mistakePatterns'
+>> {
+  const profile = existsSync(join(dataDir, 'profile.json'))
+    ? await readJsonFile<AppDataFields['profile']>(join(dataDir, 'profile.json'), null)
+    : null
+
+  const progress = existsSync(join(dataDir, 'progress.json'))
+    ? await readJsonFile<AppDataFields['progress']>(join(dataDir, 'progress.json'), null)
+    : null
+
+  const sessions = await readJsonFile<StudySession[]>(join(dataDir, 'sessions.json'), [])
+  const mistakes = await readJsonFile<Mistake[]>(join(dataDir, 'mistakes.json'), [])
+  const plan = await loadTodayPlan(dataDir)
+  const config = await readJsonFile<Record<string, unknown>>(
+    join(dataDir, 'config.json'),
+    DEFAULT_CONFIG as unknown as Record<string, unknown>,
+  )
+  const aiFeedback = await readJsonFile<unknown[]>(join(dataDir, 'ai-feedback.json'), [])
+  const lessons = await loadLessons(contentDir)
+
+  return {
+    profile,
+    progress,
+    sessions,
+    mistakes,
+    plan,
+    config,
+    aiFeedback,
+    lessons,
+    weeklyStats: computeWeeklyStats(sessions),
+    mistakePatterns: computeMistakePatterns(mistakes),
+  }
+}
+
+function AppShellWithNav({
+  commandSession,
+  isOnboarded,
+}: {
+  commandSession: CommandSessionAPI
+  isOnboarded: boolean
+}) {
+  const { exit } = useApp()
+  const { currentScreen, currentScreenId, registry, canGoBack } = useNavigationState()
+  const { push, pop, replace } = useNavigationActions()
+  const enterShouldFollowFocusRef = useRef(false)
+
+  const sidebarItems = useMemo(() => sidebarItemsFromRegistry(registry), [registry])
+
+  useEffect(() => {
+    enterShouldFollowFocusRef.current = false
+  }, [currentScreenId])
+
+  const ensureTerminalVisible = useCallback(() => {
+    if (currentScreenId !== 'terminal') {
+      push('terminal')
+    }
+  }, [currentScreenId, push])
+
+  const openCommandLine = useCallback((prefill = '') => {
+    ensureTerminalVisible()
+    commandSession.activate()
+    if (prefill) {
+      commandSession.setInput(prefill)
+    }
+  }, [commandSession, ensureTerminalVisible])
+
+  const runCommand = useCallback((command: string) => {
+    ensureTerminalVisible()
+    commandSession.activate()
+    commandSession.setInput(command)
+    commandSession.submit()
+  }, [commandSession, ensureTerminalVisible])
+
+  const navigateTo = useCallback((screenId: NavigableScreenId) => {
+    if (screenId !== currentScreenId) {
+      replace(screenId)
+    }
+  }, [currentScreenId, replace])
+
+  useInputInScope((input, key) => {
+    const lowerInput = input.toLowerCase()
+
+    if (key.upArrow || key.downArrow) {
+      enterShouldFollowFocusRef.current = true
+      return false
+    }
+
+    if (input === ':') {
+      enterShouldFollowFocusRef.current = false
+      openCommandLine()
+      return true
+    }
+
+    if (lowerInput === 'q') {
+      enterShouldFollowFocusRef.current = false
+      exit()
+      return true
+    }
+
+    if (key.escape || lowerInput === 'b') {
+      enterShouldFollowFocusRef.current = false
+      if (canGoBack) {
+        pop()
+        return true
+      }
+
+      if (currentScreenId !== 'dashboard') {
+        replace('dashboard')
+        return true
+      }
+
+      return false
+    }
+
+    if (key.return) {
+      if (enterShouldFollowFocusRef.current) {
+        enterShouldFollowFocusRef.current = false
+        return false
+      }
+
+      if (!isOnboarded) {
+        runCommand('start')
+        return true
+      }
+
+      switch (currentScreenId) {
+        case 'dashboard':
+        case 'plan':
+          runCommand('start')
+          return true
+        case 'speak':
+          runCommand('speak')
+          return true
+        case 'write':
+          runCommand('write')
+          return true
+        case 'stats':
+          runCommand('stats')
+          return true
+        case 'review':
+          runCommand('review --interactive')
+          return true
+        case 'config':
+          runCommand('config')
+          return true
+        case 'log':
+          openCommandLine('log --minutes ')
+          return true
+        case 'terminal':
+          openCommandLine()
+          return true
+        default:
+          return false
+      }
+    }
+
+    enterShouldFollowFocusRef.current = false
+
+    switch (lowerInput) {
+      case 'd':
+        navigateTo('dashboard')
+        return true
+      case 'p':
+        navigateTo('plan')
+        return true
+      case 'l':
+        navigateTo('lessons')
+        return true
+      case 't':
+        navigateTo('stats')
+        return true
+      case 'r':
+        navigateTo('review')
+        return true
+      case 's':
+        navigateTo('speak')
+        return true
+      case 'w':
+        navigateTo('write')
+        return true
+      case 'c':
+        navigateTo('config')
+        return true
+      case 'g':
+        navigateTo('log')
+        return true
+      case 'm':
+        navigateTo('mode')
+        return true
+      case 'x':
+        navigateTo('terminal')
+        return true
+      default:
+        return false
+    }
+  }, 'navigation', {
+    priority: 20,
+    deps: [
+      canGoBack,
+      currentScreenId,
+      exit,
+      isOnboarded,
+      navigateTo,
+      openCommandLine,
+      pop,
+      replace,
+      runCommand,
+    ],
+  })
+
+  const shortcuts = commandSession.mode === 'process'
+    ? [
+      { keys: 'Enter', description: 'Send newline', scope: 'process' },
+      { keys: 'Esc', description: 'Stop process', scope: 'process' },
+    ]
+    : commandSession.mode === 'command'
+      ? [
+        { keys: 'Enter', description: 'Run command', scope: 'command' },
+        { keys: 'Esc', description: 'Close command line', scope: 'command' },
+      ]
+      : [
+        { keys: ':', description: 'Command', scope: 'navigation' },
+        { keys: 'Enter', description: 'Primary action', scope: 'navigation' },
+        { keys: 'Esc', description: 'Back', scope: 'navigation' },
+        { keys: 'Q', description: 'Quit', scope: 'navigation' },
+      ]
 
   return (
     <AppShell
-      topBar={
-        <TopBar appName="English OS" screenTitle={currentScreen.title} />
-      }
-      statusBar={
-        <StatusBar
-          mode="normal"
-          shortcuts={[
-            { keys: 'q', description: 'Quit', scope: 'navigation' },
-          ]}
+      topBar={<TopBar appName="English OS" screenTitle={currentScreen.title} />}
+      sidebar={(
+        <Sidebar
+          items={sidebarItems}
+          sectionTitles={SECTION_TITLES}
+          categoryOrder={CATEGORY_ORDER}
+          screenOrderByCategory={SCREEN_ORDER_BY_CATEGORY}
+          footer={(
+            <Text dimColor>
+              Hotkeys: D P L T R S W C G M X
+            </Text>
+          )}
         />
-      }
+      )}
+      statusBar={<StatusBar mode={commandSession.mode} shortcuts={shortcuts} />}
     >
       <ScreenRenderer />
     </AppShell>
   )
 }
 
-function ModalOverlay() {
-  const { isModalOpen, currentModal } = useNavigation()
-  if (!isModalOpen || !currentModal) return null
-  return <>{currentModal.component()}</>
+function TuiAppSessionLayer({
+  appFields,
+  refreshAppData,
+  runner,
+}: {
+  appFields: AppDataFields
+  refreshAppData: () => Promise<void>
+  runner: ProcessRunner
+}) {
+  const commandSession = useCommandSession({
+    runner,
+    onExit: () => {
+      void refreshAppData()
+    },
+  })
+
+  const providerValue = useMemo<AppDataFields>(() => ({
+    ...appFields,
+    terminalOutput: commandSession.output,
+    terminalStatus: commandSession.status,
+    activeCommand: commandSession.activeCommand,
+    terminalExitCode: commandSession.exitCode,
+  }), [appFields, commandSession.activeCommand, commandSession.exitCode, commandSession.output, commandSession.status])
+
+  const prompt = commandSession.mode === 'process' ? 'stdin>' : 'eng>'
+  const placeholder = commandSession.mode === 'process'
+    ? 'Send input to the running command...'
+    : 'Type a command...'
+
+  useEffect(() => {
+    if (commandSession.mode === 'process' && commandSession.status === 'exited') {
+      commandSession.deactivate()
+    }
+  }, [commandSession.deactivate, commandSession.mode, commandSession.status])
+
+  return (
+    <AppDataProvider {...providerValue}>
+      <Box flexDirection="column">
+        <AppShellWithNav
+          commandSession={commandSession}
+          isOnboarded={Boolean(appFields.profile && appFields.progress)}
+        />
+        {commandSession.mode !== 'navigation' ? (
+          <Box flexDirection="column" paddingX={1} marginTop={1}>
+            <Text bold>Command Line</Text>
+            <CommandBar
+              mode={commandSession.mode}
+              value={commandSession.input}
+              onChange={commandSession.setInput}
+              onSubmit={commandSession.submit}
+              prompt={prompt}
+              placeholder={placeholder}
+            />
+          </Box>
+        ) : null}
+      </Box>
+    </AppDataProvider>
+  )
 }
 
-export function TuiApp({
+function TuiAppRuntime({
+  appFields,
+  refreshAppData,
+  runner,
+  registry,
+  defaultScreen,
+}: {
+  appFields: AppDataFields
+  refreshAppData: () => Promise<void>
+  runner: ProcessRunner
+  registry: ScreenRegistry
+  defaultScreen: string
+}) {
+  return (
+    <ScreenProvider registry={registry} defaultScreen={defaultScreen}>
+      <FrameworkProvider registry={registry} defaultScreen={defaultScreen}>
+        <TuiAppSessionLayer
+          appFields={appFields}
+          refreshAppData={refreshAppData}
+          runner={runner}
+        />
+      </FrameworkProvider>
+    </ScreenProvider>
+  )
+}
+
+function TuiAppBody({
   registry,
   defaultScreen = 'dashboard',
-}: TuiAppProps): ReactNode {
-  return (
-    <ThemeProvider>
-      <NavigationProvider registry={registry} defaultScreen={defaultScreen}>
-        <AppShellWithNav />
-        <ModalOverlay />
-      </NavigationProvider>
-    </ThemeProvider>
+  commandRunner,
+  ...initialFields
+}: TuiAppProps) {
+  const [appFields, setAppFields] = useState<AppDataFields>(initialFields)
+  const { dataDir, contentDir } = appFields
+
+  const runner = useMemo(
+    () => commandRunner ?? createCliProcessRunner(dataDir),
+    [commandRunner, dataDir],
   )
+
+  const refreshAppData = useCallback(async () => {
+    const nextSnapshot = await loadAppSnapshot(dataDir, contentDir)
+    setAppFields((current) => ({
+      ...current,
+      ...nextSnapshot,
+    }))
+  }, [contentDir, dataDir])
+
+  return (
+    <TuiAppRuntime
+      appFields={appFields}
+      refreshAppData={refreshAppData}
+      runner={runner}
+      registry={registry}
+      defaultScreen={defaultScreen}
+    />
+  )
+}
+
+export function TuiApp(props: TuiAppProps) {
+  return <TuiAppBody {...props} />
 }

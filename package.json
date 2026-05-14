@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "English OS 2.0 — terminal-driven English learning",
   "private": true,
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": ["apps/*"],
   "type": "module",
   "main": "dist/cli.js",
   "bin": {
@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
+    "app": "bash bin/eng-app",
     "postinstall": "node scripts/patch-es-toolkit.cjs"
   },
   "dependencies": {

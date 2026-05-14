@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@tui/framework": "*",
+    "@maivandrahmani/englishos-tui-framework": "^0.2.0",
     "ink": "^7.0.2",
     "react": "^19.2.5"
   }

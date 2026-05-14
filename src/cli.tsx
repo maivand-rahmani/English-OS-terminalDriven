@@ -10,13 +10,24 @@ import { getContentDir, getDataDir } from './core/storage/paths.js'
 import { readJSON } from './core/storage/jsonStore.js'
 import { defaultProfile, defaultProgress } from './core/storage/defaults.js'
 import { ProfileSchema } from './core/schemas/profile.js'
-import { ProgressSchema, StudySessionSchema } from './core/schemas/progress.js'
+import { ProgressSchema, StudySessionSchema, MistakeSchema } from './core/schemas/progress.js'
 import { ConfigSchema } from './core/schemas/config.js'
+import { initRegistry } from './core/content/registry.js'
+import { loadPlan } from './core/planner/generate.js'
+import { computeStreak } from './core/stats/metrics.js'
+import { getWeeklyMinutes } from './core/stats/metrics.js'
+import { getOutputDaysThisWeek } from './core/stats/metrics.js'
+import { getWeeklySpeakingMinutes } from './core/stats/metrics.js'
+import { getWeeklyWritingWords } from './core/stats/metrics.js'
+import { getMistakePatterns } from './core/progress/mistakes.js'
 import type { Profile } from './core/schemas/profile.js'
-import type { Progress, StudySession } from './core/schemas/progress.js'
+import type { Progress, StudySession, Mistake } from './core/schemas/progress.js'
+import type { Config } from './core/schemas/config.js'
+import type { DailyPlan } from './core/planner/schema.js'
+import type { Lesson } from './core/content/schemas.js'
 
 const DEFAULT_SESSIONS: StudySession[] = []
-const DEFAULT_CONFIG = {
+const DEFAULT_CONFIG: Config = {
   dailyGoalMinutes: 120,
   uiLanguage: 'en-ru-hints',
   ai: {
@@ -65,18 +76,51 @@ program
         ConfigSchema,
         DEFAULT_CONFIG,
       )
+      const mistakes = await readJSON(
+        join(dataDir, 'mistakes.json'),
+        z.array(MistakeSchema),
+        [],
+      )
+      const todayPlan: DailyPlan | null = await loadPlan(dataDir)
+      const aiFeedback = await readJSON(
+        join(dataDir, 'ai-feedback.json'),
+        z.array(z.any()),
+        [],
+      )
+      const registryData = initRegistry(contentDir)
+      const lessons: Lesson[] = registryData.getAllLessons()
 
       // Dynamic import so Ink is only loaded when dashboard launches
       const { render } = await import('ink')
-      const { TuiApp } = await import('./tui/App.js')
+      const { TuiApp, buildRegistry } = await import('@app/tui')
+
+      const registry = buildRegistry()
+
+      const mistakesTyped = mistakes as unknown as Mistake[]
+      const weeklyStats = {
+        streak: computeStreak(sessions as any[]),
+        weeklyMinutes: getWeeklyMinutes(sessions as any[]),
+        outputDaysThisWeek: getOutputDaysThisWeek(sessions as any[]),
+        weeklySpeakingMinutes: getWeeklySpeakingMinutes(sessions as any[]),
+        weeklyWritingWords: getWeeklyWritingWords(sessions as any[]),
+      }
+      const mistakePatterns: Array<{ pattern: string; count: number; examples: string[] }> = getMistakePatterns(mistakesTyped).map(p => ({ pattern: p.pattern, count: p.count, examples: p.examples.map(m => m.original) }))
 
       const { waitUntilExit } = render(
         <TuiApp
+          registry={registry}
           profile={profile}
           progress={progress}
           sessions={sessions}
           dataDir={dataDir}
           contentDir={contentDir}
+          mistakes={mistakesTyped}
+          config={_config as unknown as Record<string, unknown>}
+          lessons={lessons}
+          plan={todayPlan}
+          aiFeedback={aiFeedback}
+          weeklyStats={weeklyStats}
+          mistakePatterns={mistakePatterns}
         />,
         { exitOnCtrlC: true, patchConsole: false },
       )

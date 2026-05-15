@@ -2,7 +2,7 @@
 
 > Last updated: 2026-05-14
 > Active frontend package: `apps/tui-app`
-> External framework package: `@maivandrahmani/englishos-tui-framework@^0.3.1`
+> External framework package: `runeframe@^0.3.1`
 
 This document describes the design and UX rules for the shipped English OS TUI.
 
@@ -55,7 +55,7 @@ Rules:
 
 - do not move command-session hooks above framework providers
 - preserve explicit `ScreenProvider -> FrameworkProvider` layering until the framework contract changes upstream
-- import framework APIs only from `@maivandrahmani/englishos-tui-framework`
+- import framework APIs only from `runeframe`
 - do not reintroduce local framework sources into this repo
 - region focus is enabled in the shipped app through `FrameworkProvider`
 

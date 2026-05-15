@@ -92,7 +92,7 @@ Typical pattern:
 
 ```tsx
 import { render } from 'ink-testing-library'
-import { FrameworkProvider, ScreenRegistry } from '@maivandrahmani/englishos-tui-framework'
+import { FrameworkProvider, ScreenRegistry } from 'runeframe'
 import { AppDataProvider } from '../context/index.js'
 
 const registry = new ScreenRegistry()

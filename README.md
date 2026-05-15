@@ -44,7 +44,7 @@ The repo is in an active but usable state:
 
 - the CLI is functional
 - the TUI in `apps/tui-app` is the shipped frontend
-- the TUI framework is consumed from npm via `@maivandrahmani/englishos-tui-framework`
+- the TUI framework is consumed from npm via `runeframe`
 - adaptive curriculum and master-pack foundations exist
 - the repo includes a full `master-pack` content baseline
 
@@ -196,7 +196,7 @@ Important current behavior:
 - when the sidebar is focused, arrows and `Enter` belong to the sidebar
 - hotkeys `d p l t r s w c g m x` jump to major screens
 
-The sidebar behavior is powered by the framework region model in `@maivandrahmani/englishos-tui-framework@^0.3.1`.
+The sidebar behavior is powered by the framework region model in `runeframe@^0.3.1`.
 
 ## AI configuration
 

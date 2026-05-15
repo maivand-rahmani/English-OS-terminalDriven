@@ -17,7 +17,7 @@ Current state:
 - V2 backend intelligence layer: complete and effectively frozen unless fixing a real bug
 - V3 TUI migration: core work complete
 - The active TUI lives in `apps/tui-app/`
-- The reusable framework is external npm package `@maivandrahmani/englishos-tui-framework` (current app baseline: 0.2.0)
+- The reusable framework is external npm package `runeframe` (current app baseline: 0.2.0)
 - The old `src/tui/` app is deleted
 - The old in-repo `packages/tui-framework/` package is deleted
 
@@ -56,7 +56,7 @@ Default working rules:
 - Preserve user work and avoid destructive git operations.
 - Do not recreate `src/tui/`.
 - Do not recreate `packages/tui-framework/` in this repo.
-- Import framework APIs only from `@maivandrahmani/englishos-tui-framework`.
+- Import framework APIs only from `runeframe`.
 - Treat `src/core/` and `src/commands/` as the behavioral source of truth.
 - Only modify backend/core logic when the task is a real bug fix, not just a TUI convenience.
 

@@ -6,7 +6,7 @@ English OS now consumes its TUI framework exclusively from npm.
 
 ## Package
 
-- package: `@maivandrahmani/englishos-tui-framework`
+- package: `runeframe`
 - active app dependency: `^0.3.1`
 - active consumer: `apps/tui-app/`
 
@@ -23,7 +23,7 @@ npm install
 Update the framework package explicitly:
 
 ```bash
-npm install @maivandrahmani/englishos-tui-framework@latest -w apps/tui-app
+npm install runeframe@latest -w apps/tui-app
 ```
 
 ## Public imports only
@@ -42,7 +42,7 @@ import {
   useCommandSession,
   CommandBar,
   ProcessOutputPanel,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 ```
 
 Do not import from `dist/*` or any internal package paths.

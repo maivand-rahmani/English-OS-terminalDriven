@@ -11,7 +11,7 @@ English OS is a terminal-native TypeScript application. The same command modules
 1. Direct CLI commands such as `eng start`, `eng review`, and `eng stats`
 2. A full-screen Ink TUI launched by running `eng` with no subcommand
 
-The repo no longer contains a local TUI framework package or the old `src/tui/` app. The active TUI lives in `apps/tui-app/` and consumes the published npm package `@maivandrahmani/englishos-tui-framework`.
+The repo no longer contains a local TUI framework package or the old `src/tui/` app. The active TUI lives in `apps/tui-app/` and consumes the published npm package `runeframe`.
 
 ## Repo Layout
 
@@ -78,7 +78,7 @@ This keeps CLI startup lightweight and ensures the TUI starts from real persiste
 
 The reusable framework is external:
 
-- npm package: `@maivandrahmani/englishos-tui-framework`
+- npm package: `runeframe`
 - current app dependency: `^0.2.0`
 - local `packages/tui-framework/` sources have been removed from this repo
 
@@ -217,6 +217,6 @@ See `docs/dev/TESTING.md` for the active workflow.
 
 - Do not recreate `src/tui/`
 - Do not recreate `packages/tui-framework/` in this repo
-- Import the framework only from `@maivandrahmani/englishos-tui-framework`
+- Import the framework only from `runeframe`
 - Keep command-session hooks below the framework providers
 - Treat `src/core/` and `src/commands/` as the behavioral source of truth unless a real bug requires backend changes

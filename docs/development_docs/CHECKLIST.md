@@ -3,7 +3,7 @@
 > Last updated: 2026-05-14
 > Backend intelligence layer: complete and frozen by default
 > Active frontend package: `apps/tui-app`
-> External framework package: `@maivandrahmani/englishos-tui-framework@^0.3.1`
+> External framework package: `runeframe@^0.3.1`
 
 This file is the active engineering checklist for the current repository state. It replaces the old migration-era task list that assumed the framework still lived inside this repo.
 
@@ -48,7 +48,7 @@ Keep these true unless intentionally changing the architecture:
 
 - [x] `apps/tui-app` remains the only in-repo TUI application package
 - [x] framework code is consumed from npm, not copied locally
-- [x] framework imports come only from `@maivandrahmani/englishos-tui-framework`
+- [x] framework imports come only from `runeframe`
 - [x] `src/core/` and `src/commands/` remain the behavioral source of truth
 - [x] embedded commands are executed through `apps/tui-app/src/commandRunner.ts`
 - [x] TUI refreshes from persisted JSON after command exit

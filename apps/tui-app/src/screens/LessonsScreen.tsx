@@ -7,7 +7,7 @@ import {
   useTheme,
   useScopedInputInRegion,
   useNavigationActions,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { useAppData } from '../context/index.js'
 import type { Lesson, SkillTrack, CefrLevel } from '../types.js'
 
@@ -138,8 +138,8 @@ export function LessonsScreen() {
         </Box>
         <EmptyState
           title="No lessons available"
-          description="Import a content pack to get started: eng content import &lt;pack-path&gt;"
-          hint="Run eng content list to see available packs."
+          description="Install a bundled content pack to get started: eng content install master-pack"
+          hint="Run eng content available to see all installable packs."
         />
       </Box>
     )

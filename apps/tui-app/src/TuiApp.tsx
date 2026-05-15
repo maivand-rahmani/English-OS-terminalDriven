@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { Box, Text, useApp } from 'ink'
 import {
   AppShell,
@@ -18,16 +19,28 @@ import {
   useScopedInputInScope,
   useNavigationActions,
   useNavigationState,
+  HotkeyHintBar,
+  detectCollisions,
+  EventTracer,
+  KeyboardDebugInspector,
+  type Action,
   type CommandSessionAPI,
   type ProcessRunner,
   type ScreenRegistry,
   type SidebarItem,
-} from '@maivandrahmani/englishos-tui-framework'
+  type CollisionWarning,
+  ScopedActionRegistryProvider,
+  useRegisterActions,
+  useActiveActions,
+  useShellSuspension,
+} from 'runeframe'
 import { createCliProcessRunner } from './commandRunner.js'
 import { AppDataProvider } from './context/index.js'
 import type { AppDataFields } from './context/AppDataProvider.js'
 import type {
   AppConfig,
+  AvailableContentPackInfo,
+  ContentPackInfo,
   DailyPlan,
   Lesson,
   Mistake,
@@ -58,10 +71,13 @@ const SECTION_TITLES = {
 }
 
 const SCREEN_ORDER_BY_CATEGORY = {
-  main: ['dashboard', 'plan', 'stats', 'log'],
-  learning: ['lessons', 'review', 'speak', 'write'],
+  main: ['dashboard', 'plan', 'stats', 'log', 'weak-spots', 'content-packs'],
+  learning: ['lessons', 'review', 'speak', 'write', 'practice'],
   system: ['config', 'mode', 'terminal'],
 }
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 type NavigableScreenId =
   | 'dashboard'
@@ -75,6 +91,9 @@ type NavigableScreenId =
   | 'log'
   | 'mode'
   | 'terminal'
+  | 'content-packs'
+  | 'weak-spots'
+  | 'practice'
 
 export interface TuiAppProps extends AppDataFields {
   registry: ScreenRegistry
@@ -164,6 +183,83 @@ async function loadLessons(contentDir: string): Promise<Lesson[]> {
   }
 
   return [...lessons.values()].sort(lessonSort)
+}
+
+async function loadPacks(contentDir: string): Promise<ContentPackInfo[]> {
+  if (!existsSync(contentDir)) {
+    return []
+  }
+
+  const packEntries = await readdir(contentDir, { withFileTypes: true }).catch(() => [])
+  const packs: ContentPackInfo[] = []
+
+  for (const entry of packEntries) {
+    if (!entry.isDirectory()) {
+      continue
+    }
+
+    const manifestPath = join(contentDir, entry.name, 'manifest.json')
+    try {
+      const raw = await readFile(manifestPath, 'utf8')
+      const manifest = JSON.parse(raw)
+      packs.push({
+        packId: manifest.id ?? entry.name,
+        name: manifest.name ?? entry.name,
+        version: manifest.version ?? '0.0.0',
+        levels: manifest.levels ?? [],
+        tracks: manifest.tracks ?? [],
+        lessonCount: manifest.lessonCount ?? 0,
+        description: manifest.description ?? '',
+      })
+    } catch {
+      // skip packs with unreadable or invalid manifests
+    }
+  }
+
+  packs.sort((a, b) => a.packId.localeCompare(b.packId))
+  return packs
+}
+
+async function loadAvailablePacks(contentDir: string): Promise<AvailableContentPackInfo[]> {
+  const candidates = [
+    resolve(__dirname, '../../src/content'),
+    resolve(__dirname, '../../../src/content'),
+    resolve(__dirname, '../../../../english/src/content'),
+  ]
+  const bundledDir = candidates.find((candidate) => existsSync(candidate))
+  if (!bundledDir) {
+    return []
+  }
+
+  const installedPackIds = new Set((await loadPacks(contentDir)).map((pack) => pack.packId))
+  const entries = await readdir(bundledDir, { withFileTypes: true }).catch(() => [])
+  const available: AvailableContentPackInfo[] = []
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    try {
+      const raw = await readFile(join(bundledDir, entry.name, 'manifest.json'), 'utf8')
+      const manifest = JSON.parse(raw)
+      if (typeof manifest.id !== 'string' || typeof manifest.name !== 'string') {
+        continue
+      }
+      available.push({
+        packId: manifest.id,
+        name: manifest.name,
+        version: manifest.version ?? '0.0.0',
+        levels: manifest.levels ?? [],
+        tracks: manifest.tracks ?? [],
+        lessonCount: manifest.lessonCount ?? 0,
+        description: manifest.description ?? '',
+        installed: installedPackIds.has(manifest.id),
+      })
+    } catch {
+      // skip invalid bundled manifest
+    }
+  }
+
+  available.sort((a, b) => a.packId.localeCompare(b.packId))
+  return available
 }
 
 function computeStreak(sessions: StudySession[]): number {
@@ -270,7 +366,13 @@ function sidebarItemsFromRegistry(registry: ScreenRegistry): SidebarItem[] {
             ? 'Practice mistakes'
             : screen.id === 'plan'
               ? "Today's tasks"
-              : undefined,
+              : screen.id === 'content-packs'
+                ? 'Installed content packs'
+                : screen.id === 'weak-spots'
+                  ? 'Skill weaknesses and patterns'
+                  : screen.id === 'practice'
+                    ? 'Practice routes and recommendations'
+                    : undefined,
     }))
 }
 
@@ -306,6 +408,8 @@ async function loadAppSnapshot(
   | 'lessons'
   | 'weeklyStats'
   | 'mistakePatterns'
+  | 'packs'
+  | 'availablePacks'
 >> {
   const profile = existsSync(join(dataDir, 'profile.json'))
     ? await readJsonFile<AppDataFields['profile']>(join(dataDir, 'profile.json'), null)
@@ -324,6 +428,8 @@ async function loadAppSnapshot(
   )
   const aiFeedback = await readJsonFile<unknown[]>(join(dataDir, 'ai-feedback.json'), [])
   const lessons = await loadLessons(contentDir)
+  const packs = await loadPacks(contentDir)
+  const availablePacks = await loadAvailablePacks(contentDir)
 
   return {
     profile,
@@ -334,6 +440,8 @@ async function loadAppSnapshot(
     config,
     aiFeedback,
     lessons,
+    packs,
+    availablePacks,
     weeklyStats: computeWeeklyStats(sessions),
     mistakePatterns: computeMistakePatterns(mistakes),
   }
@@ -382,193 +490,283 @@ function AppShellWithNav({
     setActiveRegion('content')
   }, [currentScreenId, replace, setActiveRegion])
 
+  const handleBack = useCallback(() => {
+    if (canGoBack) {
+      pop()
+      setActiveRegion('content')
+    } else if (currentScreenId !== 'dashboard') {
+      replace('dashboard')
+      setActiveRegion('content')
+    }
+  }, [canGoBack, currentScreenId, pop, replace, setActiveRegion])
+
+  const navActions = useMemo<Action[]>(() => [
+    {
+      id: 'cmd',
+      label: 'Open command line',
+      keys: [':'],
+      handler: openCommandLine,
+      scope: 'navigation',
+      category: 'navigation',
+      visible: commandSession.mode === 'navigation',
+    },
+    {
+      id: 'quit',
+      label: 'Quit',
+      keys: ['q'],
+      handler: () => exit(),
+      scope: 'navigation',
+      category: 'system',
+    },
+    {
+      id: 'back',
+      label: 'Back',
+      keys: ['escape', 'b'],
+      handler: handleBack,
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-dashboard',
+      label: 'Dashboard',
+      keys: ['d'],
+      handler: () => navigateTo('dashboard'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-plan',
+      label: 'Plan',
+      keys: ['p'],
+      handler: () => navigateTo('plan'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-lessons',
+      label: 'Lessons',
+      keys: ['l'],
+      handler: () => navigateTo('lessons'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-stats',
+      label: 'Stats',
+      keys: ['t'],
+      handler: () => navigateTo('stats'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-review',
+      label: 'Review',
+      keys: ['r'],
+      handler: () => navigateTo('review'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-speak',
+      label: 'Speak',
+      keys: ['s'],
+      handler: () => navigateTo('speak'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-write',
+      label: 'Write',
+      keys: ['w'],
+      handler: () => navigateTo('write'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-config',
+      label: 'Config',
+      keys: ['c'],
+      handler: () => navigateTo('config'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-log',
+      label: 'Log',
+      keys: ['g'],
+      handler: () => navigateTo('log'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-weakspots',
+      label: 'Weak Spots',
+      keys: ['h'],
+      handler: () => navigateTo('weak-spots'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-contentpacks',
+      label: 'Content Packs',
+      keys: ['k'],
+      handler: () => navigateTo('content-packs'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-mode',
+      label: 'Mode',
+      keys: ['m'],
+      handler: () => navigateTo('mode'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+    {
+      id: 'nav-terminal',
+      label: 'Terminal',
+      keys: ['x'],
+      handler: () => navigateTo('terminal'),
+      scope: 'navigation',
+      category: 'navigation',
+    },
+  ], [openCommandLine, exit, handleBack, navigateTo, commandSession.mode])
+  useRegisterActions(navActions)
+
   useScopedInputInScope((event) => {
-    const { input, key } = event
-    const lowerInput = input.toLowerCase()
+    const { key } = event
 
-    if (input === ':') {
-      openCommandLine()
-      event.stopPropagation()
-      return true
-    }
-
-    if (lowerInput === 'q') {
-      exit()
-      event.stopPropagation()
-      return true
-    }
-
-    if (key.escape || lowerInput === 'b') {
-      if (canGoBack) {
-        pop()
-        setActiveRegion('content')
-        event.stopPropagation()
-        return true
-      }
-
-      if (currentScreenId !== 'dashboard') {
-        replace('dashboard')
-        setActiveRegion('content')
-        event.stopPropagation()
-        return true
-      }
-
+    if (!key.return) {
       return false
     }
 
-    if (key.return) {
-      if (activeRegionId === 'sidebar') {
-        return false
-      }
+    if (activeRegionId === 'sidebar') {
+      return false
+    }
 
-      if (!isOnboarded) {
+    if (!isOnboarded) {
+      runCommand('start')
+      event.stopPropagation()
+      return true
+    }
+
+    switch (currentScreenId) {
+      case 'dashboard':
+      case 'plan':
         runCommand('start')
         event.stopPropagation()
         return true
-      }
-
-      switch (currentScreenId) {
-        case 'dashboard':
-        case 'plan':
-          runCommand('start')
-          event.stopPropagation()
-          return true
-        case 'speak':
-          runCommand('speak')
-          event.stopPropagation()
-          return true
-        case 'write':
-          runCommand('write')
-          event.stopPropagation()
-          return true
-        case 'stats':
-          runCommand('stats')
-          event.stopPropagation()
-          return true
-        case 'review':
-          runCommand('review --interactive')
-          event.stopPropagation()
-          return true
-        case 'config':
-          runCommand('config')
-          event.stopPropagation()
-          return true
-        case 'log':
-          openCommandLine('log --minutes ')
-          event.stopPropagation()
-          return true
-        case 'terminal':
-          openCommandLine()
-          event.stopPropagation()
-          return true
-        default:
-          return false
-      }
-    }
-
-    switch (lowerInput) {
-      case 'd':
-        navigateTo('dashboard')
+      case 'speak':
+        runCommand('speak')
         event.stopPropagation()
         return true
-      case 'p':
-        navigateTo('plan')
+      case 'write':
+        runCommand('write')
         event.stopPropagation()
         return true
-      case 'l':
-        navigateTo('lessons')
+      case 'stats':
+        runCommand('stats')
         event.stopPropagation()
         return true
-      case 't':
-        navigateTo('stats')
+      case 'review':
+        runCommand('review --interactive')
         event.stopPropagation()
         return true
-      case 'r':
-        navigateTo('review')
+      case 'config':
+        runCommand('config')
         event.stopPropagation()
         return true
-      case 's':
-        navigateTo('speak')
+      case 'log':
+        openCommandLine('log --minutes ')
         event.stopPropagation()
         return true
-      case 'w':
-        navigateTo('write')
-        event.stopPropagation()
-        return true
-      case 'c':
-        navigateTo('config')
-        event.stopPropagation()
-        return true
-      case 'g':
-        navigateTo('log')
-        event.stopPropagation()
-        return true
-      case 'm':
-        navigateTo('mode')
-        event.stopPropagation()
-        return true
-      case 'x':
-        navigateTo('terminal')
+      case 'terminal':
+      case 'weak-spots':
+        openCommandLine()
         event.stopPropagation()
         return true
       default:
         return false
     }
   }, 'navigation', {
-    priority: 20,
+    priority: 10,
     deps: [
-      canGoBack,
       currentScreenId,
-      exit,
       isOnboarded,
-      navigateTo,
       openCommandLine,
-      pop,
-      replace,
       activeRegionId,
-      setActiveRegion,
       runCommand,
     ],
   })
 
-  const shortcuts = commandSession.mode === 'process'
-    ? [
-      { keys: 'Enter', description: 'Send newline', scope: 'process' },
-      { keys: 'Esc', description: 'Stop process', scope: 'process' },
-    ]
-    : commandSession.mode === 'command'
-      ? [
-        { keys: 'Enter', description: 'Run command', scope: 'command' },
-        { keys: 'Esc', description: 'Close command line', scope: 'command' },
-      ]
-      : [
-        { keys: 'Tab', description: 'Switch pane', scope: 'navigation' },
-        { keys: ':', description: 'Command', scope: 'navigation' },
-        { keys: 'Enter', description: 'Primary action', scope: 'navigation' },
-        { keys: 'Esc', description: 'Back', scope: 'navigation' },
-        { keys: 'Q', description: 'Quit', scope: 'navigation' },
-      ]
+  const activeActions = useActiveActions()
+  const activeActionsRef = useRef(activeActions)
+  activeActionsRef.current = activeActions
+  const tracerRef = useRef<EventTracer | null>(null)
+  if (tracerRef.current === null) {
+    tracerRef.current = new EventTracer(200)
+  }
+  const tracer = tracerRef.current
+
+  const allNavKeys = activeActions
+    .filter((a: Action) => a.id.startsWith('nav-') && a.keys && a.keys.length > 0)
+    .map((a: Action) => a.keys![0]!.toUpperCase())
+    .join(' ')
+
+  const sidebarFooterText = allNavKeys
+    ? `Hotkeys: ${allNavKeys}`
+    : 'Hotkeys: D P K L T R S W C G H M X'
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      const actions = activeActionsRef.current
+      const collisions = detectCollisions(actions)
+      if (collisions.length > 0) {
+        console.warn('[ActionCollisions] Detected hotkey collisions:')
+        collisions.forEach((c: CollisionWarning) => console.warn(`  ${c.message}`))
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      tracer.enable()
+    }
+    return () => {
+      tracer.disable()
+    }
+  }, [tracer])
 
   return (
-    <AppShell
-      topBar={<TopBar appName="English OS" screenTitle={currentScreen.title} />}
-      sidebar={(
-        <Sidebar
-          items={sidebarItems}
-          sectionTitles={SECTION_TITLES}
-          categoryOrder={CATEGORY_ORDER}
-          screenOrderByCategory={SCREEN_ORDER_BY_CATEGORY}
-          footer={(
-            <Text dimColor>
-              Hotkeys: D P L T R S W C G M X
-            </Text>
-          )}
-        />
+    <>
+      <AppShell
+        topBar={<TopBar appName="English OS" screenTitle={currentScreen.title} />}
+        sidebar={(
+          <Sidebar
+            items={sidebarItems}
+            sectionTitles={SECTION_TITLES}
+            categoryOrder={CATEGORY_ORDER}
+            screenOrderByCategory={SCREEN_ORDER_BY_CATEGORY}
+            footer={(
+              <Text dimColor>
+                {sidebarFooterText}
+              </Text>
+            )}
+          />
+        )}
+        statusBar={(
+          <StatusBar mode={commandSession.mode} />
+        )}
+      >
+        <AppContentRegion />
+      </AppShell>
+      {commandSession.mode === 'navigation' && (
+        <HotkeyHintBar maxHints={6} />
       )}
-      statusBar={<StatusBar mode={commandSession.mode} shortcuts={shortcuts} />}
-    >
-      <AppContentRegion />
-    </AppShell>
+      {process.env.NODE_ENV === 'development' && (
+        <KeyboardDebugInspector tracer={tracer} />
+      )}
+    </>
   )
 }
 
@@ -594,7 +792,8 @@ function TuiAppSessionLayer({
     terminalStatus: commandSession.status,
     activeCommand: commandSession.activeCommand,
     terminalExitCode: commandSession.exitCode,
-  }), [appFields, commandSession.activeCommand, commandSession.exitCode, commandSession.output, commandSession.status])
+    refreshAppData,
+  }), [appFields, commandSession.activeCommand, commandSession.exitCode, commandSession.output, commandSession.status, refreshAppData])
 
   const prompt = commandSession.mode === 'process' ? 'stdin>' : 'eng>'
   const placeholder = commandSession.mode === 'process'
@@ -653,11 +852,13 @@ function TuiAppRuntime({
         withRegionProvider
         defaultRegion="content"
       >
-        <TuiAppSessionLayer
-          appFields={appFields}
-          refreshAppData={refreshAppData}
-          runner={runner}
-        />
+        <ScopedActionRegistryProvider>
+          <TuiAppSessionLayer
+            appFields={appFields}
+            refreshAppData={refreshAppData}
+            runner={runner}
+          />
+        </ScopedActionRegistryProvider>
       </FrameworkProvider>
     </ScreenProvider>
   )

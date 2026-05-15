@@ -3,7 +3,7 @@ import { Box, Text } from 'ink'
 import {
   ProcessOutputPanel,
   useTheme,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { useAppData } from '../context/index.js'
 
 export function TerminalScreen() {

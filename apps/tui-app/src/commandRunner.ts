@@ -1,15 +1,26 @@
 import { existsSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import type { ProcessRunner, RunningProcess } from '@maivandrahmani/englishos-tui-framework'
+import type { ProcessRunner, RunningProcess } from 'runeframe'
 
-function resolveCliEntry(): string {
-  const builtEntry = fileURLToPath(new URL('../../../dist/cli.js', import.meta.url))
-  if (existsSync(builtEntry)) {
-    return builtEntry
+interface CliLaunchTarget {
+  runner: string
+  entry: string
+}
+
+function resolveCliLaunchTarget(): CliLaunchTarget {
+  const sourceEntry = fileURLToPath(new URL('../../../src/cli.tsx', import.meta.url))
+  const tsxRunner = fileURLToPath(new URL('../../../node_modules/tsx/dist/cli.mjs', import.meta.url))
+  if (existsSync(sourceEntry) && existsSync(tsxRunner)) {
+    return { runner: tsxRunner, entry: sourceEntry }
   }
 
-  return fileURLToPath(new URL('../../../src/cli.tsx', import.meta.url))
+  const builtEntry = fileURLToPath(new URL('../../../dist/cli.js', import.meta.url))
+  if (existsSync(builtEntry)) {
+    return { runner: builtEntry, entry: builtEntry }
+  }
+
+  return { runner: tsxRunner, entry: sourceEntry }
 }
 
 function parseCommandInput(input: string): string[] {
@@ -95,14 +106,17 @@ class CliRunningProcess implements RunningProcess {
 }
 
 class CliProcessRunner implements ProcessRunner {
-  private readonly cliEntry = resolveCliEntry()
+  private readonly launchTarget = resolveCliLaunchTarget()
 
   constructor(private readonly dataDir: string) {}
 
   spawn(command: string): RunningProcess {
+    const args = this.launchTarget.runner === this.launchTarget.entry
+      ? [...process.execArgv, this.launchTarget.entry]
+      : [...process.execArgv, this.launchTarget.runner, this.launchTarget.entry]
     const child = spawn(
       process.execPath,
-      [...process.execArgv, this.cliEntry, '--data-dir', this.dataDir, ...normalizeArgs(command)],
+      [...args, '--data-dir', this.dataDir, ...normalizeArgs(command)],
       {
         stdio: ['pipe', 'pipe', 'pipe'],
         env: process.env,

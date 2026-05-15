@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render } from 'ink-testing-library'
-import { ThemeProvider } from '@maivandrahmani/englishos-tui-framework'
+import { ThemeProvider } from 'runeframe'
 import { AppDataProvider } from '../context/index.js'
 import { ConfigScreen } from './ConfigScreen.js'
 

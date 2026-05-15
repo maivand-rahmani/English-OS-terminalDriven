@@ -6,7 +6,7 @@ import {
   EmptyState,
   useTheme,
   useScopedInputInRegion,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { useAppData } from '../context/index.js'
 
 function checkedItems(

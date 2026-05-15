@@ -4,7 +4,7 @@ import React from 'react'
 import {
   FrameworkProvider,
   ScreenRegistry,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { AppDataProvider } from '../context/index.js'
 import { LessonDetailScreen } from './LessonDetailScreen.js'
 import type { AppData } from '../context/index.js'

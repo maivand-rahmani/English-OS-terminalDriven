@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useState } from 'react'
 import type { ReactNode, Dispatch, SetStateAction } from 'react'
-import type { OutputLine, SessionStatus } from '@maivandrahmani/englishos-tui-framework'
+import type { OutputLine, SessionStatus } from 'runeframe'
 import type {
   Profile, Progress, StudySession, Mistake,
   DailyPlan, WeeklyStats, MistakePattern,
+  ContentPackInfo,
+  AvailableContentPackInfo,
 } from '../types.js'
 
 export interface AppDataFields {
@@ -17,12 +19,15 @@ export interface AppDataFields {
   aiFeedback: unknown[]
   weeklyStats: WeeklyStats
   mistakePatterns: MistakePattern[]
+  packs?: ContentPackInfo[]
+  availablePacks?: AvailableContentPackInfo[]
   dataDir: string
   contentDir: string
   terminalOutput?: OutputLine[]
   terminalStatus?: SessionStatus
   activeCommand?: string | null
   terminalExitCode?: number | null
+  refreshAppData?: () => Promise<void>
 }
 
 export interface AppData extends AppDataFields {
@@ -40,6 +45,8 @@ export function AppDataProvider({ children, ...fields }: AppDataProviderProps) {
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null)
 
   const value: AppData = {
+    packs: [],
+    availablePacks: [],
     ...fields,
     selectedLessonId,
     setSelectedLessonId,

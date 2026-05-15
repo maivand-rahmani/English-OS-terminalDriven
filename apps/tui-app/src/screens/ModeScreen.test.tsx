@@ -4,7 +4,7 @@ import { render } from 'ink-testing-library'
 import {
   FrameworkProvider,
   ScreenRegistry,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { AppDataProvider } from '../context/index.js'
 import { ModeScreen } from './ModeScreen.js'
 

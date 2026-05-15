@@ -1,6 +1,6 @@
 import React from 'react'
 import { Box, Text } from 'ink'
-import { Panel, Badge, EmptyState, useTheme } from '@maivandrahmani/englishos-tui-framework'
+import { Panel, Badge, EmptyState, useTheme } from 'runeframe'
 import { useAppData } from '../context/index.js'
 import type { Mistake, MistakePattern } from '../types.js'
 

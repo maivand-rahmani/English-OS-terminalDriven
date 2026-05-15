@@ -1,5 +1,5 @@
 import React from 'react'
-import { ScreenRegistry } from '@maivandrahmani/englishos-tui-framework'
+import { ScreenRegistry } from 'runeframe'
 import { DashboardScreen } from './screens/DashboardScreen.js'
 import { PlanScreen } from './screens/PlanScreen.js'
 import { LessonsScreen } from './screens/LessonsScreen.js'
@@ -12,6 +12,9 @@ import { TerminalScreen } from './screens/TerminalScreen.js'
 import { LogScreen } from './screens/LogScreen.js'
 import { ModeScreen } from './screens/ModeScreen.js'
 import { LessonDetailScreen } from './screens/LessonDetailScreen.js'
+import { ContentPacksScreen } from './screens/ContentPacksScreen.js'
+import { WeakSpotsScreen } from './screens/WeakSpotsScreen.js'
+import { PracticeScreen } from './screens/PracticeScreen.js'
 
 export function buildRegistry(): ScreenRegistry {
   const registry = new ScreenRegistry()
@@ -102,6 +105,30 @@ export function buildRegistry(): ScreenRegistry {
     component: () => React.createElement(ModeScreen),
     sidebar: true,
     category: 'system',
+  })
+
+  registry.register({
+    id: 'content-packs',
+    title: 'Content Packs',
+    component: () => React.createElement(ContentPacksScreen),
+    sidebar: true,
+    category: 'main',
+  })
+
+  registry.register({
+    id: 'weak-spots',
+    title: 'Weak Spots',
+    component: () => React.createElement(WeakSpotsScreen),
+    sidebar: true,
+    category: 'main',
+  })
+
+  registry.register({
+    id: 'practice',
+    title: 'Practice',
+    component: () => React.createElement(PracticeScreen),
+    sidebar: true,
+    category: 'learning',
   })
 
   registry.register({

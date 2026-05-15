@@ -6,7 +6,7 @@ import {
   useTheme,
   useScopedInputInRegion,
   useNavigationActions,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { useAppData } from '../context/index.js'
 
 interface StudyMode {

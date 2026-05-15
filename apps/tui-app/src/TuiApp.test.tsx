@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, expect, it } from 'vitest'
 import { render } from 'ink-testing-library'
-import type { ProcessRunner, RunningProcess } from '@maivandrahmani/englishos-tui-framework'
+import type { ProcessRunner, RunningProcess } from 'runeframe'
 import { TuiApp } from './TuiApp.js'
 import { buildRegistry } from './registry.js'
 

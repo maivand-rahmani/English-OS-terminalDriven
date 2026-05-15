@@ -4,7 +4,7 @@ import {
   Panel,
   EmptyState,
   useTheme,
-} from '@maivandrahmani/englishos-tui-framework'
+} from 'runeframe'
 import { useAppData } from '../context/index.js'
 
 function SettingRow({ label, value }: { label: string; value: string }) {

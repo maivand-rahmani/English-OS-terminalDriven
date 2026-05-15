@@ -1,6 +1,8 @@
 export type CefrLevel = 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
 
 export type SkillTrack = 'grammar' | 'vocabulary' | 'listening' | 'speaking' | 'writing'
+export type PracticeMode = 'fill_blank' | 'choice' | 'rewrite' | 'translate' | 'express'
+export type PracticeEvaluationMode = 'auto' | 'self-check'
 
 export interface Profile {
   id: string
@@ -84,6 +86,20 @@ export interface LessonChecklistItem {
   required: boolean
 }
 
+export interface LessonExercise {
+  id: string
+  type: 'multiple-choice' | 'fill-blank' | 'rewrite' | 'translate' | 'free-answer' | 'shadowing' | 'monologue' | 'writing'
+  prompt: string
+  answer?: string | string[]
+  expectedAnswers?: string[]
+  evaluationMode?: PracticeEvaluationMode
+  practiceModes?: PracticeMode[]
+  sampleAnswer?: string
+  selfCheckPrompt?: string
+  explanation?: string
+  difficulty?: number
+}
+
 /** Lesson example sentence */
 export interface LessonExample {
   english: string
@@ -104,6 +120,7 @@ export interface Lesson {
   }
   examples: LessonExample[]
   checklist: LessonChecklistItem[]
+  exercises?: LessonExercise[]
   productionTask?: {
     mode: 'speaking' | 'writing'
     prompt: string
@@ -139,6 +156,20 @@ export interface MistakePattern {
   pattern: string
   count: number
   examples: string[]
+}
+
+export interface ContentPackInfo {
+  packId: string
+  name: string
+  version: string
+  levels: string[]
+  tracks: string[]
+  lessonCount: number
+  description: string
+}
+
+export interface AvailableContentPackInfo extends ContentPackInfo {
+  installed: boolean
 }
 
 export interface WeeklyStats {

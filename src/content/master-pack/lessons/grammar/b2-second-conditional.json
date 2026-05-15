@@ -64,23 +64,34 @@
       "prompt": "Which learning move best fits second conditional: notice the pattern, ignore meaning, or avoid comparison?",
       "answer": "notice the pattern",
       "explanation": "Noticing patterns is the first controlled step.",
-      "difficulty": 4
+      "difficulty": 4,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "b2-second-conditional-fill",
       "type": "fill-blank",
       "prompt": "Complete the sentence with a more natural structure for this context.",
-      "answer": "Open response",
       "explanation": "Focus on choosing the structure that matches the communicative goal.",
-      "difficulty": 5
+      "difficulty": 5,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Focus on choosing the structure that matches the communicative goal.",
+      "practiceModes": [
+        "fill_blank"
+      ]
     },
     {
       "id": "b2-second-conditional-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
-      "answer": "Open response",
       "explanation": "Use contrastive correction to stabilise the pattern.",
-      "difficulty": 4
+      "difficulty": 4,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Use contrastive correction to stabilise the pattern.",
+      "practiceModes": [
+        "rewrite"
+      ]
     }
   ],
   "commonMistakes": [

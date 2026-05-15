@@ -4,22 +4,49 @@
   "level": "A2",
   "track": "grammar",
   "estimatedMinutes": 20,
-  "tags": ["present-simple", "tenses", "routines"],
+  "tags": [
+    "present-simple",
+    "tenses",
+    "routines"
+  ],
   "prerequisites": [],
-  "resources": ["present-simple-explained"],
+  "resources": [
+    "present-simple-explained"
+  ],
   "explanation": {
     "english": "Use Present Simple for habits, routines, and general truths. For example: 'I drink coffee every morning.'",
     "russianHint": "Present Simple используется для описания привычек, регулярных действий и общеизвестных фактов."
   },
   "examples": [
-    { "english": "She works in an office.", "note": "third person singular adds -s" },
-    { "english": "They play tennis on Sundays.", "note": "regular action" },
-    { "english": "Water boils at 100°C.", "note": "general truth" }
+    {
+      "english": "She works in an office.",
+      "note": "third person singular adds -s"
+    },
+    {
+      "english": "They play tennis on Sundays.",
+      "note": "regular action"
+    },
+    {
+      "english": "Water boils at 100°C.",
+      "note": "general truth"
+    }
   ],
   "checklist": [
-    { "id": "understand-form", "label": "I understand how to form Present Simple", "required": true },
-    { "id": "know-usage", "label": "I know when to use Present Simple", "required": true },
-    { "id": "can-examples", "label": "I can write 3 examples", "required": true }
+    {
+      "id": "understand-form",
+      "label": "I understand how to form Present Simple",
+      "required": true
+    },
+    {
+      "id": "know-usage",
+      "label": "I know when to use Present Simple",
+      "required": true
+    },
+    {
+      "id": "can-examples",
+      "label": "I can write 3 examples",
+      "required": true
+    }
   ],
   "exercises": [
     {
@@ -27,14 +54,20 @@
       "type": "multiple-choice",
       "prompt": "She ___ to work every day.",
       "answer": "goes",
-      "explanation": "Third person singular: she/he/it + verb-s"
+      "explanation": "Third person singular: she/he/it + verb-s",
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "ps-fb-1",
       "type": "fill-blank",
       "prompt": "They ___ (play) football on Saturdays.",
       "answer": "play",
-      "explanation": "They + base verb (no -s)"
+      "explanation": "They + base verb (no -s)",
+      "practiceModes": [
+        "fill_blank"
+      ]
     }
   ]
 }

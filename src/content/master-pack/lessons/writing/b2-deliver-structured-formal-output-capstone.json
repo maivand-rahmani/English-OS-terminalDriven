@@ -76,16 +76,25 @@
       "id": "b2-presentation-skills-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 8
+      "difficulty": 8,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "b2-presentation-skills-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common presentation skills mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 8
+      "difficulty": 8,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

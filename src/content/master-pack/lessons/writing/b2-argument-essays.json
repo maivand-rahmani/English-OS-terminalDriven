@@ -70,16 +70,25 @@
       "id": "b2-argument-essays-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 4
+      "difficulty": 4,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "b2-argument-essays-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common argument essays mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 4
+      "difficulty": 4,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

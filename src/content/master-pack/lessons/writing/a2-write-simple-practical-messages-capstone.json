@@ -73,16 +73,25 @@
       "id": "a2-basic-adjectives-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 6
+      "difficulty": 6,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "a2-basic-adjectives-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common basic adjectives mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 6
+      "difficulty": 6,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

@@ -75,16 +75,25 @@
       "id": "c1-academic-essays-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 5
+      "difficulty": 5,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "c1-academic-essays-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common academic essays mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 5
+      "difficulty": 5,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

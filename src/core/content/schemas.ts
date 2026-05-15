@@ -49,12 +49,30 @@ export const InputComplexitySchema = z.object({
 
 export type InputComplexity = z.infer<typeof InputComplexitySchema>
 
+export const PracticeModeSchema = z.enum([
+  'fill_blank',
+  'choice',
+  'rewrite',
+  'translate',
+  'express',
+])
+
+export type PracticeMode = z.infer<typeof PracticeModeSchema>
+
+export const PracticeEvaluationModeSchema = z.enum(['auto', 'self-check'])
+export type PracticeEvaluationMode = z.infer<typeof PracticeEvaluationModeSchema>
+
 // A single exercise item within a lesson
 export const ExerciseSchema = z.object({
   id: z.string(),
   type: z.enum(['multiple-choice', 'fill-blank', 'rewrite', 'translate', 'free-answer', 'shadowing', 'monologue', 'writing']),
   prompt: z.string(),
   answer: z.union([z.string(), z.array(z.string())]).optional(),
+  expectedAnswers: z.array(z.string()).optional(),
+  evaluationMode: PracticeEvaluationModeSchema.optional(),
+  practiceModes: z.array(PracticeModeSchema).optional(),
+  sampleAnswer: z.string().optional(),
+  selfCheckPrompt: z.string().optional(),
   explanation: z.string().optional(),
   skillWeights: z.record(z.string(), z.number()).optional(),
   difficulty: z.number().int().min(1).max(10).optional(),

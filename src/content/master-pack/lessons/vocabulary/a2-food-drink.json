@@ -65,22 +65,34 @@
       "prompt": "Choose the best learning goal for food drink: isolated memorisation, contextual use, or avoiding all repetition.",
       "answer": "contextual use",
       "explanation": "Vocabulary grows faster when tied to meaningful context.",
-      "difficulty": 4
+      "difficulty": 4,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "a2-food-drink-translate",
       "type": "translate",
       "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
-      "answer": "Open response",
       "explanation": "Translate meaning, not word-by-word form.",
-      "difficulty": 5
+      "difficulty": 5,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Translate meaning, not word-by-word form.",
+      "practiceModes": [
+        "translate"
+      ]
     },
     {
       "id": "a2-food-drink-free",
       "type": "free-answer",
       "prompt": "Write one collocation or fixed phrase that belongs with food drink.",
       "explanation": "Store words in chunks, not alone.",
-      "difficulty": 4
+      "difficulty": 4,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Store words in chunks, not alone."
     }
   ],
   "commonMistakes": [

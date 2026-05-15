@@ -63,23 +63,34 @@
       "prompt": "Which learning move best fits fronting emphasis: notice the pattern, ignore meaning, or avoid comparison?",
       "answer": "notice the pattern",
       "explanation": "Noticing patterns is the first controlled step.",
-      "difficulty": 5
+      "difficulty": 5,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "c1-fronting-emphasis-fill",
       "type": "fill-blank",
       "prompt": "Complete the sentence with a more natural structure for this context.",
-      "answer": "Open response",
       "explanation": "Focus on choosing the structure that matches the communicative goal.",
-      "difficulty": 6
+      "difficulty": 6,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Focus on choosing the structure that matches the communicative goal.",
+      "practiceModes": [
+        "fill_blank"
+      ]
     },
     {
       "id": "c1-fronting-emphasis-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite the sentence so it sounds clearer and avoids a common learner error.",
-      "answer": "Open response",
       "explanation": "Use contrastive correction to stabilise the pattern.",
-      "difficulty": 5
+      "difficulty": 5,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Use contrastive correction to stabilise the pattern.",
+      "practiceModes": [
+        "rewrite"
+      ]
     }
   ],
   "commonMistakes": [

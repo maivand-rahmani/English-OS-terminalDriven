@@ -64,22 +64,34 @@
       "prompt": "Choose the best learning goal for collocations: isolated memorisation, contextual use, or avoiding all repetition.",
       "answer": "contextual use",
       "explanation": "Vocabulary grows faster when tied to meaningful context.",
-      "difficulty": 7
+      "difficulty": 7,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "b2-collocations-translate",
       "type": "translate",
       "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
-      "answer": "Open response",
       "explanation": "Translate meaning, not word-by-word form.",
-      "difficulty": 8
+      "difficulty": 8,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Translate meaning, not word-by-word form.",
+      "practiceModes": [
+        "translate"
+      ]
     },
     {
       "id": "b2-collocations-free",
       "type": "free-answer",
       "prompt": "Write one collocation or fixed phrase that belongs with collocations.",
       "explanation": "Store words in chunks, not alone.",
-      "difficulty": 7
+      "difficulty": 7,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Store words in chunks, not alone."
     }
   ],
   "commonMistakes": [

@@ -111,7 +111,7 @@ export function register(program: Command, options?: { dataDir?: string }): void
 
         if (hasNoContent) {
           console.log(chalk.yellow('No content packs installed.'))
-          console.log(chalk.yellow("Run 'eng content import' to install lesson packs."))
+          console.log(chalk.yellow("Run 'eng content available' to see bundled packs, then 'eng content install master-pack'."))
           console.log()
         }
 

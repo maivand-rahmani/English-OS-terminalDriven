@@ -70,7 +70,12 @@
       "type": "free-answer",
       "prompt": "After listening, write the main idea in one sentence.",
       "explanation": "Practise gist before detail.",
-      "difficulty": 3
+      "difficulty": 3,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Practise gist before detail."
     },
     {
       "id": "b1-travel-vocabulary-detail",
@@ -78,14 +83,22 @@
       "prompt": "What kind of detail should you listen for first: purpose, random words, or every grammar choice?",
       "answer": "purpose",
       "explanation": "Purpose and structure usually help before isolated details.",
-      "difficulty": 3
+      "difficulty": 3,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "b1-travel-vocabulary-reflect",
       "type": "free-answer",
       "prompt": "Name one signal word or phrase that helped you follow the recording.",
       "explanation": "Notice the cues that organize speech.",
-      "difficulty": 4
+      "difficulty": 4,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Notice the cues that organize speech."
     }
   ],
   "inputComplexity": {

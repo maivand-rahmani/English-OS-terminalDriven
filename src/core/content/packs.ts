@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { ContentPackManifestSchema, LessonSchema, ResourceSchema } from './schemas.js'
 import type { ContentPackManifest, Lesson, Resource } from './schemas.js'
 
@@ -11,6 +12,48 @@ export interface ListPacksResult {
   tracks: string[]
   lessonCount: number
   description: string
+}
+
+export interface AvailablePackResult extends ListPacksResult {
+  sourcePath: string
+  installed: boolean
+}
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
+
+function parseManifestAtPath(manifestPath: string): ListPacksResult | null {
+  try {
+    const raw = readFileSync(manifestPath, 'utf-8')
+    const parsed = JSON.parse(raw)
+    const manifest = ContentPackManifestSchema.parse(parsed)
+    return {
+      packId: manifest.id,
+      name: manifest.name,
+      version: manifest.version,
+      levels: manifest.levels,
+      tracks: manifest.tracks,
+      lessonCount: manifest.lessonCount,
+      description: manifest.description,
+    }
+  } catch {
+    return null
+  }
+}
+
+export function resolveBundledContentDir(): string | null {
+  const candidates = [
+    resolve(__dirname, '../../content'),
+    resolve(__dirname, '../../../src/content'),
+  ]
+
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) {
+      return candidate
+    }
+  }
+
+  return null
 }
 
 export function discoverPacks(contentDir: string): ListPacksResult[] {
@@ -27,22 +70,43 @@ export function discoverPacks(contentDir: string): ListPacksResult[] {
     if (!entry.isDirectory()) continue
 
     const manifestPath = join(contentDir, entry.name, 'manifest.json')
-    try {
-      const raw = readFileSync(manifestPath, 'utf-8')
-      const parsed = JSON.parse(raw)
-      const manifest = ContentPackManifestSchema.parse(parsed)
-
-      packs.push({
-        packId: manifest.id,
-        name: manifest.name,
-        version: manifest.version,
-        levels: manifest.levels,
-        tracks: manifest.tracks,
-        lessonCount: manifest.lessonCount,
-        description: manifest.description,
-      })
-    } catch {
+    const manifest = parseManifestAtPath(manifestPath)
+    if (manifest) {
+      packs.push(manifest)
     }
+  }
+
+  packs.sort((a, b) => a.packId.localeCompare(b.packId))
+  return packs
+}
+
+export function discoverBundledPacks(contentDir?: string): AvailablePackResult[] {
+  const bundledDir = resolveBundledContentDir()
+  if (!bundledDir) {
+    return []
+  }
+
+  let entries
+  try {
+    entries = readdirSync(bundledDir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+
+  const installedPackIds = new Set(contentDir ? discoverPacks(contentDir).map((pack) => pack.packId) : [])
+  const packs: AvailablePackResult[] = []
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    const sourcePath = join(bundledDir, entry.name)
+    const manifest = parseManifestAtPath(join(sourcePath, 'manifest.json'))
+    if (!manifest) continue
+
+    packs.push({
+      ...manifest,
+      sourcePath,
+      installed: installedPackIds.has(manifest.packId),
+    })
   }
 
   packs.sort((a, b) => a.packId.localeCompare(b.packId))

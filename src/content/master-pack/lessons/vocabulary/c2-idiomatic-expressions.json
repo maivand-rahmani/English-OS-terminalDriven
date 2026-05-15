@@ -65,22 +65,34 @@
       "prompt": "Choose the best learning goal for idiomatic expressions: isolated memorisation, contextual use, or avoiding all repetition.",
       "answer": "contextual use",
       "explanation": "Vocabulary grows faster when tied to meaningful context.",
-      "difficulty": 6
+      "difficulty": 6,
+      "practiceModes": [
+        "choice"
+      ]
     },
     {
       "id": "c2-idiomatic-expressions-translate",
       "type": "translate",
       "prompt": "Translate one idea from your first language into natural English using the target vocabulary.",
-      "answer": "Open response",
       "explanation": "Translate meaning, not word-by-word form.",
-      "difficulty": 7
+      "difficulty": 7,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Translate meaning, not word-by-word form.",
+      "practiceModes": [
+        "translate"
+      ]
     },
     {
       "id": "c2-idiomatic-expressions-free",
       "type": "free-answer",
       "prompt": "Write one collocation or fixed phrase that belongs with idiomatic expressions.",
       "explanation": "Store words in chunks, not alone.",
-      "difficulty": 6
+      "difficulty": 6,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Store words in chunks, not alone."
     }
   ],
   "commonMistakes": [

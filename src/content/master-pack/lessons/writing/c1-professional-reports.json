@@ -70,16 +70,25 @@
       "id": "c1-professional-reports-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 6
+      "difficulty": 6,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "c1-professional-reports-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common professional reports mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 6
+      "difficulty": 6,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

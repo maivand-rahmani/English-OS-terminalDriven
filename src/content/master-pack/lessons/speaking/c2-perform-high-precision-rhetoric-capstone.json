@@ -83,7 +83,12 @@
       "type": "free-answer",
       "prompt": "Write two phrases you want to sound more natural with when discussing rhetorical devices.",
       "explanation": "Name the phrases before freer speaking.",
-      "difficulty": 8
+      "difficulty": 8,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Name the phrases before freer speaking."
     }
   ],
   "productionTask": {

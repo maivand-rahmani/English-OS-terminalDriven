@@ -149,6 +149,8 @@ Examples:
   ${chalk.green('eng review')}                    Review due mistakes
   ${chalk.green('eng config')}                    View current settings
   ${chalk.green('eng content list')}              List installed content packs
+  ${chalk.green('eng content available')}         List bundled packs you can install
+  ${chalk.green('eng content install master-pack')} Install a bundled pack by ID
 `)
 
 program.parse()

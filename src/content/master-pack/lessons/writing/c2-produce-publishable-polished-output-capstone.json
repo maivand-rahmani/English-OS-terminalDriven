@@ -76,16 +76,25 @@
       "id": "c2-publishable-writing-rewrite",
       "type": "rewrite",
       "prompt": "Rewrite a short message so that the language sounds more precise and natural.",
-      "answer": "Open response",
       "explanation": "Improve clarity, cohesion, and accuracy.",
-      "difficulty": 9
+      "difficulty": 9,
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Improve clarity, cohesion, and accuracy.",
+      "practiceModes": [
+        "rewrite"
+      ]
     },
     {
       "id": "c2-publishable-writing-free",
       "type": "free-answer",
       "prompt": "List two editing checks that help you avoid a common publishable writing mistake.",
       "explanation": "Turn error patterns into revision habits.",
-      "difficulty": 9
+      "difficulty": 9,
+      "practiceModes": [
+        "express"
+      ],
+      "evaluationMode": "self-check",
+      "selfCheckPrompt": "Turn error patterns into revision habits."
     }
   ],
   "productionTask": {

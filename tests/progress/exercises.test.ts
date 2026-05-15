@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest'
-import { checkAnswer, scoreRound } from '../../src/core/progress/exercises.js'
+import {
+  checkAnswer,
+  countExercisesByMode,
+  getExerciseDisplayPrompt,
+  getExerciseEvaluationMode,
+  getExerciseOptions,
+  getExercisePracticeModes,
+  recommendPracticeMode,
+  scoreRound,
+  supportsPracticeMode,
+} from '../../src/core/progress/exercises.js'
 import type { Exercise } from '../../src/core/content/schemas.js'
 
 function makeExercise(overrides: Partial<Exercise> = {}): Exercise {
@@ -92,6 +102,13 @@ describe('checkAnswer', () => {
     expect(Array.isArray(result.expected)).toBe(true)
     expect(result.expected).toHaveLength(1)
   })
+
+  it('prefers expectedAnswers over answer when provided', () => {
+    const ex = makeExercise({ answer: 'wrong', expectedAnswers: ['goes'] })
+    const result = checkAnswer(ex, 'goes')
+    expect(result.correct).toBe(true)
+    expect(result.expected).toEqual(['goes'])
+  })
 })
 
 describe('scoreRound', () => {
@@ -120,5 +137,54 @@ describe('scoreRound', () => {
   it('incorrect answer resets streak regardless of current streak', () => {
     const result = scoreRound(false, 5)
     expect(result.delta).toBe(-1)
+  })
+})
+
+describe('practice mode helpers', () => {
+  it('maps exercise type to default practice mode', () => {
+    expect(getExercisePracticeModes(makeExercise())).toEqual(['fill_blank'])
+    expect(getExercisePracticeModes(makeExercise({ type: 'multiple-choice' }))).toEqual(['choice'])
+    expect(getExercisePracticeModes(makeExercise({ type: 'rewrite' }))).toEqual(['rewrite'])
+    expect(getExercisePracticeModes(makeExercise({ type: 'translate' }))).toEqual(['translate'])
+    expect(getExercisePracticeModes(makeExercise({ type: 'free-answer' }))).toEqual(['express'])
+  })
+
+  it('uses explicit practice modes when provided', () => {
+    const ex = makeExercise({ practiceModes: ['express'] })
+    expect(getExercisePracticeModes(ex)).toEqual(['express'])
+    expect(supportsPracticeMode(ex, 'express')).toBe(true)
+  })
+
+  it('derives self-check evaluation mode for free-answer', () => {
+    const ex = makeExercise({ type: 'free-answer', answer: undefined })
+    expect(getExerciseEvaluationMode(ex)).toBe('self-check')
+  })
+
+  it('counts exercises by mode and recommends first available mode', () => {
+    const exercises = [
+      makeExercise({ type: 'rewrite' }),
+      makeExercise({ type: 'translate' }),
+      makeExercise({ type: 'free-answer', answer: undefined }),
+    ]
+    const counts = countExercisesByMode(exercises)
+    expect(counts.rewrite).toBe(1)
+    expect(counts.translate).toBe(1)
+    expect(counts.express).toBe(1)
+    expect(recommendPracticeMode(exercises)).toBe('rewrite')
+  })
+
+  it('extracts inline multiple-choice options and cleans the display prompt', () => {
+    const ex = makeExercise({
+      type: 'multiple-choice',
+      prompt: 'Choose the best goal: isolated memorisation, contextual use, or no repetition.',
+      answer: 'contextual use',
+    })
+
+    expect(getExerciseOptions(ex)).toEqual([
+      'isolated memorisation',
+      'contextual use',
+      'no repetition',
+    ])
+    expect(getExerciseDisplayPrompt(ex)).toBe('Choose the best goal.')
   })
 })

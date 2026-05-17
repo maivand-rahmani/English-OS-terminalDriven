@@ -198,6 +198,25 @@ describe('LessonDetailScreen (V3)', () => {
     expect(frame).toContain('Select a lesson from the Lessons screen to view details')
   })
 
+  it('delegates left/right arrows to RegionProvider (screen owns only Up/Down/Enter)', () => {
+    mockUseAppData.mockReturnValue(makeAppData({
+      profile: createProfile(),
+      progress: createProgress(),
+      lessons: createLessons(),
+      selectedLessonId: 'b1-present-perfect',
+    }))
+    const { lastFrame } = render(
+      <Wrapper>
+        <LessonDetailScreen />
+      </Wrapper>,
+    )
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('[↑↓] Select item')
+    expect(frame).toContain('[Enter] Toggle')
+    expect(frame).not.toContain('[←]')
+    expect(frame).not.toContain('[→]')
+  })
+
   it('renders EmptyState when lesson not found', () => {
     mockUseAppData.mockReturnValue(makeAppData({
       profile: createProfile(),

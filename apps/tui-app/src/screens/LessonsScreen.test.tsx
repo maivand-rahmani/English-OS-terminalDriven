@@ -206,6 +206,25 @@ describe('LessonsScreen', () => {
     expect(frame).toContain('Selected:')
   })
 
+  it('delegates left/right arrows to RegionProvider (screen owns only Up/Down/Enter)', () => {
+    const { lastFrame } = render(
+      <Wrapper>
+        <AppDataProvider {...propsWith({
+          profile: createProfile(),
+          progress: createProgress(),
+          lessons: createLessons(),
+        })}>
+          <LessonsScreen />
+        </AppDataProvider>
+      </Wrapper>,
+    )
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('[↑↓] Navigate')
+    expect(frame).toContain('[Enter] Open')
+    expect(frame).not.toContain('[←]')
+    expect(frame).not.toContain('[→]')
+  })
+
   it('shows navigation footer', () => {
     const { lastFrame } = render(
       <Wrapper>

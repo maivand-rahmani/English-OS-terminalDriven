@@ -89,6 +89,38 @@ describe('ModeScreen (V3)', () => {
     expect(frame).toContain('Output Mode')
   })
 
+  it('delegates left/right arrows to RegionProvider (screen owns only Up/Down/Enter)', () => {
+    const { lastFrame } = render(
+      <Wrapper>
+        <AppDataProvider
+          {...defaults()}
+          mistakes={[]}
+          plan={{
+            date: '2026-05-14',
+            generated: '2026-05-14T10:00:00.000Z',
+            estimatedMinutes: 30,
+            tasks: [
+              {
+                id: 't1',
+                type: 'practice',
+                description: 'Practice',
+                estimatedMinutes: 10,
+                priority: 'medium',
+              },
+            ],
+          }}
+        >
+          <ModeScreen />
+        </AppDataProvider>
+      </Wrapper>,
+    )
+    const frame = lastFrame() ?? ''
+    expect(frame).toContain('[↑↓] Select mode')
+    expect(frame).toContain('[Enter] Open')
+    expect(frame).not.toContain('[←]')
+    expect(frame).not.toContain('[→]')
+  })
+
   it('shows footer shortcuts', () => {
     const { lastFrame } = render(
       <Wrapper>

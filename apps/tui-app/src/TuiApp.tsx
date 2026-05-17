@@ -757,6 +757,8 @@ function AppShellWithNav({
         statusBar={(
           <StatusBar mode={commandSession.mode} />
         )}
+        sidebarPosition="fixed"
+        scrollContent
       >
         <AppContentRegion />
       </AppShell>
@@ -844,6 +846,12 @@ function TuiAppRuntime({
   registry: ScreenRegistry
   defaultScreen: string
 }) {
+  // ScreenProvider wraps FrameworkProvider because runeframe's navigation hooks
+  // (useNavigationState, useNavigationActions) depend on screen context being
+  // available before FrameworkProvider mounts its internal NavigationProvider.
+  // Without this outer ScreenProvider, hooks called during the initial render
+  // throw because no ScreenContext exists yet. This is a known framework layering
+  // requirement as of runeframe 0.4.6.
   return (
     <ScreenProvider registry={registry} defaultScreen={defaultScreen}>
       <FrameworkProvider

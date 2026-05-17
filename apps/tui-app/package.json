@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "runeframe": "^0.4.4",
+    "runeframe": "0.4.6",
     "ink": "^7.0.2",
     "react": "^19.2.5"
   }

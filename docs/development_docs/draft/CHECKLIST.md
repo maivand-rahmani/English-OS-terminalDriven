@@ -1,7 +1,8 @@
 > Last updated: 2026-05-10
 
-> Historical draft only. The active repository checklist now lives in `docs/development_docs/CHECKLIST.md`.
+> Historical draft only. The active TUI checklist now lives in `apps/tui-app/docs/CHECKLIST.md`.
 > Use this file for archive/reference, not for current implementation planning.
+> Some paths below are historical and do not reflect the current doc layout.
 
 # English OS 2.0 — Development Checklist
 
@@ -392,11 +393,11 @@ Use this checklist as the implementation tracker for English OS 2.0.
 - [x] Root README explains API key setup.
 - [x] Root README shows command examples.
 - [x] Root README explains offline mode.
-- [x] Developer docs explain architecture (docs/dev/ARCHITECTURE.md).
-- [x] Developer docs explain scoring (docs/dev/SCORING.md).
-- [x] Developer docs explain content format (docs/dev/CONTENT_FORMAT.md).
-- [x] Developer docs explain AI provider (docs/dev/AI_PROVIDER.md).
-- [x] Developer docs explain testing (docs/dev/TESTING.md).
+- [x] Developer docs explain architecture (now consolidated under `apps/tui-app/docs/` and `docs/core/ENGINE.md`).
+- [x] Developer docs explain scoring (now consolidated under `docs/core/ENGINE.md`).
+- [x] Developer docs explain content format (now consolidated under `docs/core/ENGINE.md`).
+- [x] Developer docs explain AI provider (now consolidated under `docs/core/ENGINE.md`).
+- [x] Developer docs explain testing (now under `apps/tui-app/docs/TESTING.md`).
 
 ## 23. V1.0 Acceptance (Complete ✓)
 
@@ -1325,4 +1326,3 @@ The system succeeds when:
 - Treat lessons as concept containers
 
 > The differentiator is NOT AI. The differentiator is concept architecture, curriculum intelligence, adaptive planning, educational systems design, and scalable content infrastructure.
-

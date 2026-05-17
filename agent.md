@@ -1,10 +1,10 @@
-> Last updated: 2026-05-10
+> Last updated: 2026-05-17
 
 # English OS 2.0 Agent Guide
 
 ## Purpose
 
-English OS 2.0 is a fully terminal-driven English learning system. It should feel like a focused personal operating system for learning English: structured, stylish, fast, and useful every day.
+English OS 2.0 is an English learning system built on a local CLI/core engine. Its current terminal UI is documented as a beta prototype, and the next primary product direction is the web app.
 
 Version 1.0 delivered the full learning system engine — complete and verified. Version 2.0 is now in active development: transforming the engine into a concept-driven, adaptive, curriculum-rich educational operating system.
 
@@ -16,13 +16,13 @@ The product teaches through five independent CEFR-aligned tracks:
 - Speaking
 - Writing
 
-The learner progresses from A2 to C2 through concrete topics, checklists, practice evidence, logs, mistakes, AI feedback, and weekly reviews. The terminal is not a thin wrapper around lessons. It is the whole product experience.
+The learner progresses from A2 to C2 through concrete topics, checklists, practice evidence, logs, mistakes, AI feedback, and weekly reviews. The terminal experience remains an important prototype and engine surface, but it is no longer the only intended product experience.
 
 ## Product Promise
 
 The app helps the learner study English in a clear daily rhythm:
 
-1. Open the terminal.
+1. Open the learning app surface.
 2. See today's plan.
 3. Study one or more lessons.
 4. Practice grammar, vocabulary, listening, speaking, and writing.
@@ -42,14 +42,16 @@ The system must reduce confusion. The learner should always know:
 
 ## Core Principles
 
-### Terminal First
+### Engine First
 
-Everything must work from the terminal. Do not design this as a web app with a CLI wrapper.
+Everything important should continue to work through the local engine and CLI.
 
-The app should support both:
+The project currently supports:
 
-- A full-screen interactive TUI when running `eng`.
-- Direct commands such as `eng start`, `eng lesson <lesson-id>`, `eng speak`, `eng log`, and `eng stats`.
+- Direct commands such as `eng start`, `eng lesson <lesson-id>`, `eng speak`, `eng log`, and `eng stats`
+- A full-screen interactive TUI when running `eng`, documented as beta and not production-ready
+
+The planned web app should reuse the same product rules and learning model instead of replacing them with a separate logic stack.
 
 ### Local First
 
@@ -73,7 +75,7 @@ The interface should be primarily English to create daily exposure. Russian can 
 - Onboarding.
 - Error explanations when the learner is A2 or B1.
 
-Avoid turning the app into a Russian-language course. The terminal should gently push the learner into English.
+Avoid turning the app into a Russian-language course. The product should gently push the learner into English.
 
 ### Daily Output Is Mandatory
 
@@ -134,7 +136,7 @@ AI should not do:
 
 ## Style Requirements
 
-The UI should feel like a calm terminal dashboard, not a noisy game.
+The current TUI should feel like a calm terminal dashboard, not a noisy game. Future web work should preserve the same clarity and seriousness.
 
 Use:
 
@@ -203,12 +205,13 @@ Scores should not jump wildly after one session. Use small increments and show w
 
 When implementing this project:
 
-- Keep the app terminal-only.
+- Keep the CLI/core engine local-first and reusable.
 - Preserve local-first behavior.
 - Do not require AI for core flows.
 - Keep curriculum data structured and validated.
 - Make every command useful in non-interactive mode.
-- Make the TUI beautiful but readable in small terminals.
+- Treat the TUI as a documented beta frontend, not the main long-term product surface.
+- Make the TUI readable in small terminals when touching it.
 - Add tests for scoring and storage before adding complex features.
 - Treat AI output as untrusted input and validate it.
 - Never store API keys in project files.

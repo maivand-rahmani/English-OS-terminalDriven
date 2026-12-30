@@ -70,3 +70,10 @@ eng review
 eng content list
 eng config
 ```
+
+## Author
+
+Built by **[Maivand Rahmani](https://maivand.dev)**.
+
+- Portfolio: [maivand.dev](https://maivand.dev)
+- GitHub: [@maivand-rahmani](https://github.com/maivand-rahmani)

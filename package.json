@@ -1,6 +1,7 @@
 {
   "name": "english-os",
   "version": "1.0.0",
+  "author": { "name": "Maivand Rahmani", "url": "https://maivand.dev" },
   "description": "English OS 2.0 — terminal-driven English learning",
   "private": true,
   "workspaces": [
